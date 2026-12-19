@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="pl-rand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b8a9ff"/><stop offset=".55" stop-color="#6d5dfc"/><stop offset="1" stop-color="#5fd4ff"/>
+    </linearGradient>
+    <radialGradient id="pl-grund" cx=".35" cy=".25" r=".9">
+      <stop offset="0" stop-color="#2a2763"/><stop offset=".6" stop-color="#151638"/><stop offset="1" stop-color="#0a0c22"/>
+    </radialGradient>
+    <linearGradient id="pl-licht" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfd8ff"/><stop offset="1" stop-color="#8fa2ff"/>
+    </linearGradient>
+    <filter id="pl-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <path d="M48 4 L84 18 Q88 20 88 25 L88 60 Q88 72 76 80 L52 93 Q48 95 44 93 L20 80 Q8 72 8 60 L8 25 Q8 20 12 18 Z"
+        fill="url(#pl-grund)" stroke="url(#pl-rand)" stroke-width="2.4"/>
+  <path d="M48 10 L80 22.5 Q82.5 23.5 82.5 26.5 L82.5 59 Q82.5 69 72.5 75.5 L50.5 87.5 Q48 89 45.5 87.5 L23.5 75.5 Q13.5 69 13.5 59 L13.5 26.5 Q13.5 23.5 16 22.5 Z"
+        stroke="rgba(184,169,255,.25)" stroke-width="1"/>
+  <g filter="url(#pl-glow)" stroke="url(#pl-licht)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="48" cy="50" r="19"/>
+    <path d="M48 34 L48 37 M48 63 L48 66 M32 50 L35 50 M61 50 L64 50" stroke-width="2.2"/>
+    <path d="M55.5 42.5 L51 53 L40.5 57.5 L45 47 Z" fill="url(#pl-licht)" stroke-width="1.6"/>
+    <circle cx="48" cy="50" r="2" fill="#0a0c22" stroke="none"/>
+  </g>
+  <path d="M69 22.6 L69.952 25.048 L72.4 26 L69.952 26.952 L69 29.4 L68.048 26.952 L65.6 26 L68.048 25.048 Z" fill="#e8c98f"/>
+  <path d="M27 66.4 L27.728 68.272 L29.6 69 L27.728 69.728 L27 71.6 L26.272 69.728 L24.4 69 L26.272 68.272 Z" fill="#e8c98f"/>
+  <path d="M66 26 L27 69" stroke="rgba(232,201,143,.35)" stroke-width="1" stroke-dasharray="2 4"/>
+</svg>
