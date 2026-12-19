@@ -1,0 +1,892 @@
+{
+ "stand": "19.12.2026",
+ "bosse": [
+  {
+   "slug": "chillhowl",
+   "name": "Chillhowl",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 1,
+   "von": 9,
+   "stufe": 1,
+   "dauer": "3–5 Min.",
+   "setup": "2 · 2 · 6",
+   "kurz": "Ein riesiger Yeti in der verschneiten Shimmering Cavern – meist der erste Boss über den Winterquell-Eingang. Einfach, aber er schlägt hart zu.",
+   "blick": [
+    "Tanks wechseln sich wegen der Bitter-Cold-Stapel ab.",
+    "Immer mindestens 5 Meter auseinander stehen.",
+    "Wenn der Sog endet, musst du 20+ Meter vom Boss weg sein.",
+    "Boss am Rand tanken, damit die Frostpfützen nicht die Raummitte füllen."
+   ],
+   "rollen": {
+    "t": [
+     "Bitter-Cold-Stapel per Spott-Wechsel ausgleichen.",
+     "Boss am Raumrand positionieren.",
+     "Verteidigungs-Cooldowns für hohe Stapel aufheben."
+    ],
+    "h": [
+     "Nach jedem Rime Slam den Tank gezielt heilen.",
+     "Raid im Blizzard hochhalten.",
+     "Nach dem Smash Flächenheilung bereithalten."
+    ],
+    "d": [
+     "Verteilt stehen, Schneebällen ausweichen.",
+     "Zum Ende des Sogs 20+ Meter weg.",
+     "Fernkämpfer dürfen den Blizzard verlassen, wenn die Heiler kämpfen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/barrow-deeps/chillhowl.html",
+   "wappen": "https://lunarversum.de/forever/bilder/chillhowl.png",
+   "skizze": "https://lunarversum.de/forever/bilder/chillhowl-aufstellung.png"
+  },
+  {
+   "slug": "elder-tangleclaw",
+   "name": "Elder Tangleclaw",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 2,
+   "von": 9,
+   "stufe": 3,
+   "dauer": "4–6 Min.",
+   "setup": "1–2 · 2 · 6–7",
+   "kurz": "Ein Furbolg-Schamane, der ganze Kampf dreht sich um seine Totems. Erster Boss über den Blackmaw-Hold-Eingang.",
+   "blick": [
+    "Totems sofort umhauen – der Boss kommt ganz zuletzt.",
+    "Totems nehmen nur Einzelziel-Schaden.",
+    "Immer 5 Meter Abstand wegen Kettenblitz.",
+    "Bei 30 % kommen alle vier Totems gleichzeitig – Cooldowns aufheben."
+   ],
+   "rollen": {
+    "t": [
+     "Wind-Stapel mit Verteidigung überstehen.",
+     "Steinelementare vom Erd-Totem einsammeln.",
+     "Ein Tank reicht oft – das bringt einen DPS mehr für die Totems."
+    ],
+    "h": [
+     "Raid hochheilen, solange das Feuer-Totem lebt.",
+     "Tank während Wind-Totem gezielt stützen.",
+     "Cooldowns für 30 % und für den Fall, dass der andere Heiler gefangen ist."
+    ],
+    "d": [
+     "Sofort auf neue Totems wechseln.",
+     "Prioritätsliste einhalten.",
+     "Verteilt stehen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/barrow-deeps/elder-tangleclaw.html",
+   "wappen": "https://lunarversum.de/forever/bilder/elder-tangleclaw.png",
+   "skizze": "https://lunarversum.de/forever/bilder/elder-tangleclaw-aufstellung.png"
+  },
+  {
+   "slug": "khalith-the-dreadspinner",
+   "name": "Khalith the Dreadspinner",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 3,
+   "von": 9,
+   "stufe": 3,
+   "dauer": "ca. 4 Min.",
+   "setup": "1 · 2 · 7",
+   "kurz": "Zwei Spinnen auf einmal: Khalith jagt Spieler, Broodweaver Arrax wird getankt. Beide sollten fast gleichzeitig sterben.",
+   "blick": [
+    "Khalith lässt sich nicht tanken – sie verfolgt einen Spieler.",
+    "Der Verfolgte zieht Khalith über Arrax, damit beide Schaden bekommen.",
+    "Khalith dauerhaft verlangsamen.",
+    "Stirbt eine Spinne, rastet die andere aus – gleichmäßig Schaden machen."
+   ],
+   "rollen": {
+    "t": [
+     "Arrax in der Raummitte halten.",
+     "Für Dreadful Pierce Verteidigung bereithalten.",
+     "Kein Tankwechsel nötig."
+    ],
+    "h": [
+     "Flächenheilung für Ruinous Blight.",
+     "Gift reinigen, nachdem alle wieder Leben haben.",
+     "Schamanen mit Giftreinigungstotem sind Gold wert (wirkt nur auf die Gruppe)."
+    ],
+    "d": [
+     "Khalith dauerhaft verlangsamen (Frostblitz, Erschütternder Schuss …).",
+     "Beide Spinnen gleichmäßig runterholen.",
+     "Gift entfernen, wo möglich."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/barrow-deeps/khalith-the-dreadspinner.html",
+   "wappen": "https://lunarversum.de/forever/bilder/khalith-the-dreadspinner.png",
+   "skizze": "https://lunarversum.de/forever/bilder/khalith-the-dreadspinner-aufstellung.png"
+  },
+  {
+   "slug": "well-of-sorrow",
+   "name": "Well of Sorrow",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 4,
+   "von": 9,
+   "stufe": 4,
+   "dauer": "3–4 Min.",
+   "setup": "1 · 2 · 7",
+   "kurz": "Ein reiner Schadens-Check mit riesigem Lebenspool und Wutanfall nach 4 Minuten. Wer Vaelastrasz aus Pechschwingenhort kennt, fühlt sich zu Hause.",
+   "blick": [
+    "Nach 4 Minuten Wutanfall – also alles auf Schaden auslegen.",
+    "Ein Tank, dafür ein 7. DPS.",
+    "Mit Power Overwhelming kostenlos zaubern und Vollgas geben.",
+    "Immer jemand in Nahkampfreichweite!"
+   ],
+   "rollen": {
+    "t": [
+     "Boss halten, Tränen sofort einsammeln.",
+     "Nach Hydraulic Press notfalls Heiltrank.",
+     "Immer in Nahkampfreichweite bleiben."
+    ],
+    "h": [
+     "Raid vor Merciless Flood auffüllen.",
+     "Tank beim Tränen-Spawn genau beobachten.",
+     "Spieler mit hohen Stapeln im Blick behalten."
+    ],
+    "d": [
+     "Mit dem Buff maximalen Schaden machen.",
+     "8 Meter Abstand untereinander.",
+     "Stapel abbauen ist erlaubt – kein Fehler, sondern Werkzeug."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/barrow-deeps/well-of-sorrow.html",
+   "wappen": "https://lunarversum.de/forever/bilder/well-of-sorrow.png",
+   "skizze": "https://lunarversum.de/forever/bilder/well-of-sorrow-aufstellung.png"
+  },
+  {
+   "slug": "amethrax",
+   "name": "Amethrax",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 5,
+   "von": 9,
+   "stufe": 3,
+   "dauer": "3–5 Min.",
+   "setup": "2 · 2 · 6",
+   "kurz": "Ein Kristallwesen und vor allem ein Tank-Kampf. Der Raum füllt sich mit gefährlichen Kristallen – je schneller der Kill, desto entspannter.",
+   "blick": [
+    "Tank mit dem Rücken zur Wand, Raid hinter dem Boss.",
+    "Tankwechsel nach jedem Crystal Breaker.",
+    "Nach jedem Unstable Amethyst zieht der Raid im Uhrzeigersinn weiter.",
+    "Läuft der Raum voll, wird es eng – das ist das Zeitlimit."
+   ],
+   "rollen": {
+    "t": [
+     "Rücken zur Wand, Boss am Rand.",
+     "Nach jedem Breaker sofort spotten.",
+     "Erster Tank nimmt Treffer 1 und 3 – mit Verteidigung."
+    ],
+    "h": [
+     "Aktiven Tank bei jedem Breaker auffangen.",
+     "Raid vor Geode Pulse voll haben."
+    ],
+    "d": [
+     "Hinter dem Boss bleiben.",
+     "Mit dem Raid im Uhrzeigersinn ziehen.",
+     "Ansonsten: Vollgas."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/barrow-deeps/amethrax.html",
+   "wappen": "https://lunarversum.de/forever/bilder/amethrax.png",
+   "skizze": "https://lunarversum.de/forever/bilder/amethrax-aufstellung.png"
+  },
+  {
+   "slug": "dellynar-songwood",
+   "name": "Del'lynar Songwood",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 6,
+   "von": 9,
+   "stufe": 2,
+   "dauer": "3–5 Min.",
+   "setup": "2 · 2 · 6",
+   "kurz": "Ein Arkan-Magier im Vord'anaar-Gefängnis. Einfache Mechaniken, die aber keinen einzigen Fehler verzeihen.",
+   "blick": [
+    "Raid in zwei gleiche Gruppen teilen (je 1 Tank, 1 Heiler, 3 DPS).",
+    "Arcane Orb immer mit mindestens drei Spielern abfangen – Gruppen wechseln sich ab.",
+    "Nach zwei Orbs: auf die andere Raumseite rennen.",
+    "Kill vor 10 % sichern."
+   ],
+   "rollen": {
+    "t": [
+     "Nach jedem Orb spotten.",
+     "Gezielter Tank tritt einen Schritt vom Boss weg, damit seine Gruppe dazwischen passt.",
+     "Boss mittig halten."
+    ],
+    "h": [
+     "Orb- und Advance-Schaden wegheilen.",
+     "Cooldowns auf das Runic-Tempest-Ziel."
+    ],
+    "d": [
+     "In der eigenen Gruppe bleiben.",
+     "Orb nur in der eigenen Runde abfangen.",
+     "Beim Advance sofort loslaufen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/barrow-deeps/dellynar-songwood.html",
+   "wappen": "https://lunarversum.de/forever/bilder/dellynar-songwood.png",
+   "skizze": "https://lunarversum.de/forever/bilder/dellynar-songwood-aufstellung.png"
+  },
+  {
+   "slug": "ravus-and-darlissa",
+   "name": "Ravus und Darlissa",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 7,
+   "von": 9,
+   "stufe": 4,
+   "dauer": "4–5 Min.",
+   "setup": "2 · 3 · 5",
+   "kurz": "Zwei Dämonen mit gemeinsamem Lebenspool – egal, wen ihr schlagt. Gefährlich wird der Liebeszauber, der Spieler zu ihrem „Seelenverwandten“ treibt.",
+   "blick": [
+    "Beide Bosse weit auseinander halten.",
+    "Bezauberte Spieler betäuben, einfrieren oder verlangsamen – kommen sie einem Boss zu nah, sterben sie.",
+    "Ein dritter Heiler macht den Kampf deutlich entspannter.",
+    "Tank-Cooldowns sind Pflicht."
+   ],
+   "rollen": {
+    "t": [
+     "Bosse getrennt und weit hinten im Raum halten.",
+     "Verteidigung für Ravish planen."
+    ],
+    "h": [
+     "Tank-Schaden hat Vorrang.",
+     "Spieler in der Nova-Reichweite auffangen."
+    ],
+    "d": [
+     "Bezauberte sofort kontrollieren – keine Schaden-über-Zeit-Effekte auf sie.",
+     "Bomben an den Rand tragen.",
+     "Gemeinsamer Lebenspool: einfach auf das nächste Ziel."
+    ]
+   },
+   "hinweis": "Am 16.12. wurde das Leben der beiden um 40 % gesenkt – ältere Videos wirken deshalb deutlich schwerer.",
+   "url": "https://lunarversum.de/forever/barrow-deeps/ravus-and-darlissa.html",
+   "wappen": "https://lunarversum.de/forever/bilder/ravus-and-darlissa.png",
+   "skizze": "https://lunarversum.de/forever/bilder/ravus-and-darlissa-aufstellung.png"
+  },
+  {
+   "slug": "sonya-darkhallow",
+   "name": "Sonya Darkhallow",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 8,
+   "von": 9,
+   "stufe": 4,
+   "dauer": "4–6 Min.",
+   "setup": "2 · 2 · 6",
+   "kurz": "Die Herrin des Gefängnisses und ein großer Sprung im Schwierigkeitsgrad: vier Phasen, drei dunkle Zwischenphasen und ein Avatar am Ende.",
+   "blick": [
+    "Nach jedem Shadow Strike Tankwechsel – sonst stirbt der Tank an der Rüstungssenkung.",
+    "Fernkämpfer und Heiler verteilt wegen Fan of Knives.",
+    "In den Zwischenphasen: Fallen meiden, nach jedem Teleport gemeinsam weiterziehen.",
+    "Ab 25 %: Avatar sofort töten – Cooldowns dafür aufheben."
+   ],
+   "rollen": {
+    "t": [
+     "Spott-Wechsel nach jedem Shadow Strike.",
+     "In Phase 4: Tank B hält den Avatar nahe bei Sonya."
+    ],
+    "h": [
+     "Fan-of-Knives-Opfer wegen der Blutung schnell heilen.",
+     "In Phase 4 Spieler mit Schattenkugeln priorisieren."
+    ],
+    "d": [
+     "Fernkämpfer verteilt.",
+     "Strahlen niemals durch die Gruppe ziehen.",
+     "Avatar hat absolute Priorität."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/barrow-deeps/sonya-darkhallow.html",
+   "wappen": "https://lunarversum.de/forever/bilder/sonya-darkhallow.png",
+   "skizze": "https://lunarversum.de/forever/bilder/sonya-darkhallow-aufstellung.png"
+  },
+  {
+   "slug": "umbrinoth",
+   "name": "Umbrinoth",
+   "raid": "Barrow Deeps",
+   "raid_slug": "barrow-deeps",
+   "thema": "barrow",
+   "nr": 9,
+   "von": 9,
+   "stufe": 0,
+   "dauer": "unbekannt",
+   "setup": "noch offen",
+   "kurz": "Der versteckte Boss der Barrow Deeps. Erreichbar, indem ihr nach dem Sieg über Sonya ihren Leichnam wiederbelebt.",
+   "blick": [
+    "Zu diesem Boss gibt es noch kaum Erfahrungswerte.",
+    "Die Fähigkeiten deuten auf viel Bewegung und Teamarbeit hin.",
+    "Mark of Doom: Entfernen lässt das Ziel explodieren – Ziel vorher aus der Gruppe!"
+   ],
+   "rollen": {
+    "t": [
+     "Infernal Slash vom Raid wegdrehen."
+    ],
+    "h": [
+     "Mark-of-Doom-Ziele vor dem Entfernen absichern."
+    ],
+    "d": [
+     "Wichtel und Höllenbestien im Blick behalten."
+    ]
+   },
+   "hinweis": "Erste Einschätzung auf Basis der bekannten Fähigkeiten – eine erprobte Taktik gibt es noch nicht.",
+   "url": "https://lunarversum.de/forever/barrow-deeps/umbrinoth.html",
+   "wappen": "https://lunarversum.de/forever/bilder/umbrinoth.png",
+   "skizze": "https://lunarversum.de/forever/bilder/umbrinoth-aufstellung.png"
+  },
+  {
+   "slug": "bandalar",
+   "name": "Bandalar",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 1,
+   "von": 13,
+   "stufe": 3,
+   "dauer": "3–4 Min.",
+   "setup": "2–3 · 4–5 · 12–14",
+   "kurz": "Der Zentaur Bandalar bewacht den Rootspire und ist der erste Boss. Danach öffnen sich die drei Wege des Raids.",
+   "blick": [
+    "Kampf „auf Schienen“ – die Timer sind sehr vorhersehbar.",
+    "Treants von Add-Tanks zum Boss ziehen und mitspalten.",
+    "Wurzeln sofort entfernen – kurz danach kommt Heaven's Wrath.",
+    "Heaven's Wrath: 10 Meter raus, auch als Nahkämpfer."
+   ],
+   "rollen": {
+    "t": [
+     "Haupttank dreht den Boss weg und nutzt Cooldowns für Wild Slash.",
+     "1–2 Add-Tanks sammeln alle Treants und ziehen sie zum Boss."
+    ],
+    "h": [
+     "Heiler vorab fest auf Tanks verteilen.",
+     "Wurzeln entfernen.",
+     "Paladine: Segen des Schutzes, wenn ein Heiler Treant-Aggro bekommt."
+    ],
+    "d": [
+     "Fernkämpfer/Heiler 10 Meter verteilt auf der unteren Plattformhälfte.",
+     "Nahkämpfer hinter dem Boss.",
+     "Nach dem Spawn auf die Treants wechseln."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/bandalar.html",
+   "wappen": "https://lunarversum.de/forever/bilder/bandalar.png",
+   "skizze": "https://lunarversum.de/forever/bilder/bandalar-aufstellung.png"
+  },
+  {
+   "slug": "ancient-of-decay",
+   "name": "Ancient of Decay",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 2,
+   "von": 13,
+   "stufe": 3,
+   "dauer": "3–4 Min.",
+   "setup": "2–3 · 4–5 · 12–14",
+   "kurz": "Ein verfaulter Uralter im Verdant Labyrinth. Kein harter Schadens-Check – es geht um saubere Positionierung und Reinigungen an der richtigen Stelle.",
+   "blick": [
+    "Boss vom Raid weg ausrichten – nur der Tank darf den Atem abbekommen.",
+    "Tankwechsel, bevor Rotting Breath über 2 Stapel geht.",
+    "Mycosis nur am vereinbarten Platz entfernen!",
+    "Bei Putrefaction gemeinsam auf einen freien Weg, möglichst wenig laufen."
+   ],
+   "rollen": {
+    "t": [
+     "Boss weg vom Raid drehen.",
+     "Wechsel alle 1–2 Atem-Stapel.",
+     "Ein dritter Tank hilft, wenn die Debuff-Stapel zu hoch werden."
+    ],
+    "h": [
+     "Tanks trotz Heilungssenkung stabil halten.",
+     "Bei Putrefaction gruppiert bleiben."
+    ],
+    "d": [
+     "Mit Mycosis an den Reinigungsplatz.",
+     "Bei Putrefaction an den markierten Spielern sammeln."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/ancient-of-decay.html",
+   "wappen": "https://lunarversum.de/forever/bilder/ancient-of-decay.png",
+   "skizze": "https://lunarversum.de/forever/bilder/ancient-of-decay-aufstellung.png"
+  },
+  {
+   "slug": "time-lost-battalion",
+   "name": "Time-Lost Battalion",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 3,
+   "von": 13,
+   "stufe": 2,
+   "dauer": "4–5 Min.",
+   "setup": "2–3 · 4–5 · 12–14",
+   "kurz": "Drei Bosse aus anderen Zeiten im Verdant Labyrinth: Vaelorian, Basaltus und Astraea – sie lösen sich gegenseitig ab.",
+   "blick": [
+    "Neuer Boss kommt, wenn der aktuelle bei 50 % ist – der alte geht bei 40 %.",
+    "Zweite Runde: Wechsel jeweils bei 10 %.",
+    "Erst auf den neuen Boss wechseln, wenn der alte inaktiv ist.",
+    "Stärkster Tank auf Basaltus."
+   ],
+   "rollen": {
+    "t": [
+     "Tank 1 hält den aktiven Boss, Tank 2 die Adds – und übernimmt den nächsten Boss.",
+     "Nach Metamorphosis spotten.",
+     "Felsbrocken ausweichen."
+    ],
+    "h": [
+     "Fel Kindling schnell reinigen, Fluch entfernen.",
+     "Durch die Aegis heilen.",
+     "Arcane Bloom erst außerhalb reinigen."
+    ],
+    "d": [
+     "Adds schnell töten.",
+     "Verteilt stehen.",
+     "Bei Astraeas Schild alles reinhauen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/time-lost-battalion.html",
+   "wappen": "https://lunarversum.de/forever/bilder/time-lost-battalion.png",
+   "skizze": "https://lunarversum.de/forever/bilder/time-lost-battalion-aufstellung.png"
+  },
+  {
+   "slug": "sylvestris-dusksong",
+   "name": "Sylvestris Dusksong",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 4,
+   "von": 13,
+   "stufe": 2,
+   "dauer": "5–6 Min.",
+   "setup": "2 · 4–5 · 13–14",
+   "kurz": "Die Jägerin kämpft mit ihrem Hippogreif Stormwraith – beide teilen sich das Leben. Letzter Boss im Verdant Labyrinth, danach wartet das Finale.",
+   "blick": [
+    "Von Anfang an locker verteilen (Fernkampf 11+ Meter).",
+    "Charged Shot: Spott WÄHREND des Zaubers, nicht danach.",
+    "Ruination sofort entfernen – sonst stirbt das Ziel.",
+    "Nahkämpfer in zwei Gruppen links und rechts, auf maximaler Reichweite."
+   ],
+   "rollen": {
+    "t": [
+     "P1: Wechsel bei jedem Charged Shot.",
+     "P2: Wechsel bei 2–3 Rupture-Stapeln.",
+     "P3: Jeder Tank einen Boss, Tausch bei Charged Shot."
+    ],
+    "h": [
+     "Feste Haupttank-Heiler, der Rest auf den Raid.",
+     "Nach Ricochet und Pfeilhagel auffüllen."
+    ],
+    "d": [
+     "Pfeilhagel verlassen.",
+     "Ruination entfernen (Magier/Druiden).",
+     "In P3 beide Bosse zusammen spalten – aber nicht direkt vor einem Storm Leap stapeln."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/sylvestris-dusksong.html",
+   "wappen": "https://lunarversum.de/forever/bilder/sylvestris-dusksong.png",
+   "skizze": "https://lunarversum.de/forever/bilder/sylvestris-dusksong-aufstellung.png"
+  },
+  {
+   "slug": "old-gloomlurker",
+   "name": "Old Gloomlurker",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 5,
+   "von": 13,
+   "stufe": 1,
+   "dauer": "ca. 3 Min.",
+   "setup": "2 · 4 · 14",
+   "kurz": "Ein Nebelungeheuer in der Undergrove. Der Trick: Der Nebel verbirgt alles, was weiter als 23 Meter entfernt ist.",
+   "blick": [
+    "Vorher Markierungen am Arenarand setzen.",
+    "Horror-Spawn laut ansagen – zwei Heiler gehen mit den DPS mit.",
+    "Boss vom Horror wegziehen, sonst heilt er sich.",
+    "Nach Mournful Blow sofort spotten."
+   ],
+   "rollen": {
+    "t": [
+     "Boss mittig halten und vom Horror wegziehen.",
+     "Spott nach jedem Mournful Blow.",
+     "Den Horror nicht tanken."
+    ],
+    "h": [
+     "Zwei Heiler mit den DPS zum Horror, zwei bei den Tanks.",
+     "Wail und Agony wegheilen."
+    ],
+    "d": [
+     "Horror suchen und ansagen.",
+     "Alles auf den Horror."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/old-gloomlurker.html",
+   "wappen": "https://lunarversum.de/forever/bilder/old-gloomlurker.png",
+   "skizze": "https://lunarversum.de/forever/bilder/old-gloomlurker-aufstellung.png"
+  },
+  {
+   "slug": "gharalis-the-abyssal",
+   "name": "Gharalis the Abyssal",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 6,
+   "von": 13,
+   "stufe": 2,
+   "dauer": "2–4 Min.",
+   "setup": "2 · 4 · 14",
+   "kurz": "Ein riesiges Krokilisk in der Undergrove, besessen von Kathris. Der Kampf wechselt zwischen Gharalis und der Geisterin.",
+   "blick": [
+    "Vor dem Kampf vier Perlen von Elune aus dem tiefen Wasser holen – Druiden in Wassergestalt sind ideal.",
+    "Die Underdusk-Rudel NICHT anziehen – sie töten jeden.",
+    "Reeking Miasma nur durch kurzes Eintauchen ins Wasser loswerden.",
+    "Kathris in 30 Sekunden auf 40 % bringen."
+   ],
+   "rollen": {
+    "t": [
+     "Wechsel nach jedem Biss.",
+     "Boss nah am Wasser halten.",
+     "Kathris an der Leiche halten, damit ihr Gharalis schnell wieder aufnehmt."
+    ],
+    "h": [
+     "Blutungen und Boiling Scream heilen.",
+     "Miasma-Ziele priorisieren.",
+     "Nahe am Wasser stehen."
+    ],
+    "d": [
+     "Nahkämpfer nah am Wasser.",
+     "Pfützen meiden.",
+     "Alles auf Kathris in ihrer Phase."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/gharalis-the-abyssal.html",
+   "wappen": "https://lunarversum.de/forever/bilder/gharalis-the-abyssal.png",
+   "skizze": "https://lunarversum.de/forever/bilder/gharalis-the-abyssal-aufstellung.png"
+  },
+  {
+   "slug": "kathris-the-haunted",
+   "name": "Kathris the Haunted",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 7,
+   "von": 13,
+   "stufe": 4,
+   "dauer": "3–4 Min.",
+   "setup": "2 · 4 · 14",
+   "kurz": "Die Geisterin aus dem Gharalis-Kampf – diesmal ernsthaft. Ein Schadens-Check mit Zwischenphasen bei 30, 20 und 10 %, die jedes Mal härter werden.",
+   "blick": [
+    "Shriek muss IMMER unterbrochen werden.",
+    "Tortured Mind: alle sieben Flüche schnell entfernen – sonst Gedankenkontrolle.",
+    "Geister dürfen Kathris nicht erreichen – betäuben und töten.",
+    "Tankwechsel nach jedem Shrouding Bolt."
+   ],
+   "rollen": {
+    "t": [
+     "Wechsel bei jedem Shrouding Bolt.",
+     "Off-Tank hilft in den Zwischenphasen bei den Geistern."
+    ],
+    "h": [
+     "Durch Haunt, Soul Rip und Geister-Schaden heilen."
+    ],
+    "d": [
+     "Shriek unterbrechen, Flüche entfernen.",
+     "In Zwischenphasen weg vom Boss, Geister fokussieren und betäuben."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/kathris-the-haunted.html",
+   "wappen": "https://lunarversum.de/forever/bilder/kathris-the-haunted.png",
+   "skizze": "https://lunarversum.de/forever/bilder/kathris-the-haunted-aufstellung.png"
+  },
+  {
+   "slug": "anara-chillwind",
+   "name": "Anara Chillwind",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 8,
+   "von": 13,
+   "stufe": 3,
+   "dauer": "2–3 Min.",
+   "setup": "2 · 4–5 · 13–14",
+   "kurz": "Eine Nachtelfen-Priesterin in den verschneiten Southern Peaks. Wenige Mechaniken – aber jede davon ist gnadenlos.",
+   "blick": [
+    "Lunar Mark NICHT sofort entfernen – erst hinter den Raid Richtung Brücke.",
+    "Nach Starfall gemeinsam im Uhrzeigersinn weiter.",
+    "Tank-Debuffs auf der anderen Seite des Rings entfernen.",
+    "Vor Singularity weit verteilen."
+   ],
+   "rollen": {
+    "t": [
+     "Boss außen am inneren Ring rechts der Brücke.",
+     "Wechsel bei Lunar/Umbral Fire."
+    ],
+    "h": [
+     "Durch Lunar Cascade heilen oder unter die Brücke.",
+     "Feste Reinigungs-Zuständige absprechen."
+    ],
+    "d": [
+     "Locker gestapelt außerhalb des Rings.",
+     "Nach Starfall mit dem Raid ziehen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/anara-chillwind.html",
+   "wappen": "https://lunarversum.de/forever/bilder/anara-chillwind.png",
+   "skizze": "https://lunarversum.de/forever/bilder/anara-chillwind-aufstellung.png"
+  },
+  {
+   "slug": "elder-minderel",
+   "name": "Elder Minderel",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 9,
+   "von": 13,
+   "stufe": 3,
+   "dauer": "6–7 Min.",
+   "setup": "2–3 · 4 · 13–14",
+   "kurz": "Ein langer Add-Kampf in den Southern Peaks. Zuerst heilt ihr den Bären Ala'ro frei, dann wird Minderel angreifbar.",
+   "blick": [
+    "Phase 1: Ala'ro auf 100 % heilen.",
+    "Huntressen getrennt halten – zusammen werden sie stärker.",
+    "Druid of the Claw kiten und verlangsamen – er tötet jeden, den er erreicht.",
+    "Phase 2: Gift, Krankheit und Fluch sofort entfernen."
+   ],
+   "rollen": {
+    "t": [
+     "P1: Huntressen und Sentinels.",
+     "P2: Einer auf Minderel (Wechsel bei Faerie Fire), einer auf Adds.",
+     "Ein dritter Tank für die Talons hilft am Anfang."
+    ],
+    "h": [
+     "P1: Heilung zwischen Tanks und Ala'ro aufteilen.",
+     "P2: Reinigen, HoTs auf Mondfeuer-Ziele.",
+     "Schamanen: Gift- und Krankheitsreinigungstotems."
+    ],
+    "d": [
+     "Fernkampf auf die Talons.",
+     "Claws verlangsamen und fokussieren.",
+     "Mitreinigen, wo möglich."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/elder-minderel.html",
+   "wappen": "https://lunarversum.de/forever/bilder/elder-minderel.png",
+   "skizze": "https://lunarversum.de/forever/bilder/elder-minderel-aufstellung.png"
+  },
+  {
+   "slug": "tracker-stillwind",
+   "name": "Tracker Stillwind",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 10,
+   "von": 13,
+   "stufe": 4,
+   "dauer": "3–4 Min.",
+   "setup": "2 · 5–6 · 12–13",
+   "kurz": "Der letzte Boss der Southern Peaks wechselt alle 45 Sekunden zwischen Feuer- und Frostwaffen. Reaktion schlägt Komplexität.",
+   "blick": [
+    "Ganzer Kampf: Biting Chill trifft alle – Dauerheilung.",
+    "Feuer: Nahkämpfer nie vor den Boss, Multi-Shot ausweichen.",
+    "Frost: Off-Tank löst eine Frostfalle aus, der Raid stellt sich hinein, wenn der Wind kommt.",
+    "Nicht zu weit von der Mitte – der Wind schiebt euch vom Berg."
+   ],
+   "rollen": {
+    "t": [
+     "Off-Tank löst die Falle für den Sturm aus.",
+     "Wechsel bei Pierce Armor."
+    ],
+    "h": [
+     "Raidweiten Frostschaden durchheilen.",
+     "Die vier Barb-Ziele und den Tank stabil halten."
+    ],
+    "d": [
+     "Aus Multi-Shot raus.",
+     "Fallen nicht zu früh auslösen.",
+     "Beim Sturm in der Falle stehen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/tracker-stillwind.html",
+   "wappen": "https://lunarversum.de/forever/bilder/tracker-stillwind.png",
+   "skizze": "https://lunarversum.de/forever/bilder/tracker-stillwind-aufstellung.png"
+  },
+  {
+   "slug": "council-of-thorns",
+   "name": "Council of Thorns",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 11,
+   "von": 13,
+   "stufe": 4,
+   "dauer": "5–6 Min.",
+   "setup": "4 · 4–5 · 11–12",
+   "kurz": "Vier Druiden mit gemeinsamem Lebenspool – jeder mit einer 20-Meter-Aura, die die anderen stärkt. Also: alle getrennt tanken.",
+   "blick": [
+    "Vier Tanks, jeder Boss an einen festen Platz.",
+    "Baelin hinter eine Säule – keine Sichtlinie zu den anderen.",
+    "Mave's Tranquility muss jedes Mal unterbrochen werden.",
+    "Kein Ziel mit Barkskin angreifen – auf Treants wechseln."
+   ],
+   "rollen": {
+    "t": [
+     "Ein Tank pro Boss.",
+     "Paladin mit Weihe auf Sendariel wegen der Treants.",
+     "Alternative: Mave und Sendariel zusammen spalten."
+    ],
+    "h": [
+     "Eigene Heiler für Baelin- und Starsong-Tank.",
+     "Hurricane meiden."
+    ],
+    "d": [
+     "Nahkämpfer auf Sendariel, Fernkampf in der Mitte.",
+     "Bei Barkskin auf Treants.",
+     "Gift entfernen, Tranquility unterbrechen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/council-of-thorns.html",
+   "wappen": "https://lunarversum.de/forever/bilder/council-of-thorns.png",
+   "skizze": "https://lunarversum.de/forever/bilder/council-of-thorns-aufstellung.png"
+  },
+  {
+   "slug": "nythus-the-dreambound",
+   "name": "Nythus the Dreambound",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 12,
+   "von": 13,
+   "stufe": 3,
+   "dauer": "4–5 Min.",
+   "setup": "2 · 4 · 14",
+   "kurz": "Ein in Albträume gefangener Hüter. Der Kampf endet bei 10 %, wenn Nythus freundlich wird.",
+   "blick": [
+    "Wer bei Ende von Crushing Brambles noch festhängt, stirbt – Ranken schnell zerstören.",
+    "Zwei Fernkämpfer ködern Emerald Lightning in der Raummitte.",
+    "Raid steht rechts vom Boss.",
+    "Verwundbare Phase nach Unstable Dream mit allen Cooldowns nutzen."
+   ],
+   "rollen": {
+    "t": [
+     "Haupttank: Boss zur linken Wand.",
+     "Off-Tank steht beim Raid rechts.",
+     "Eigene Ranke angreifen, wenn gefangen."
+    ],
+    "h": [
+     "Köder, Gefangene und den Raid heilen."
+    ],
+    "d": [
+     "Rechts stapeln, Ranken flächig wegmachen.",
+     "Cooldowns in der verwundbaren Phase."
+    ]
+   },
+   "hinweis": "Einige Mechaniken scheinen noch fehlerhaft zu sein (z. B. kommt Unstable Dream oft nur einmal) – Änderungen sind wahrscheinlich.",
+   "url": "https://lunarversum.de/forever/hyjal-summit/nythus-the-dreambound.html",
+   "wappen": "https://lunarversum.de/forever/bilder/nythus-the-dreambound.png",
+   "skizze": "https://lunarversum.de/forever/bilder/nythus-the-dreambound-aufstellung.png"
+  },
+  {
+   "slug": "the-wild-king",
+   "name": "The Wild King",
+   "raid": "Hyjal Summit",
+   "raid_slug": "hyjal-summit",
+   "thema": "hyjal",
+   "nr": 13,
+   "von": 13,
+   "stufe": 5,
+   "dauer": "6–8 Min.",
+   "setup": "2–3 · 5 · 12–13",
+   "kurz": "Valdrus Blackthorne, der Wilde König – mit Abstand der schwerste Boss in Hyjal Summit. Er wechselt zwischen drei Tiergestalten und vereint sie ab 45 %.",
+   "blick": [
+    "Gestalt wechselt alle 30 Sekunden zufällig.",
+    "Ab 65 % kommen Wild Spirits – wer verfolgt wird, rennt weit weg.",
+    "Kettenblitz darf nur den Tank treffen.",
+    "Schamanen mit Erdung, Erdstoß und Giftreinigung sind Gold wert."
+   ],
+   "rollen": {
+    "t": [
+     "Wechsel bei Dire Laceration – ein dritter Tank entlastet.",
+     "Bei maximaler Reichweite auf gegenüberliegenden Seiten.",
+     "Boss nur in Spinnengestalt verschieben."
+    ],
+    "h": [
+     "Mana sparen – vermeidbaren Schaden vermeiden die Spieler selbst.",
+     "Reinigungen eher den DPS überlassen."
+    ],
+    "d": [
+     "Geister haben Priorität – nie gierig sein.",
+     "Nahkämpfer laufen nicht quer durch den Raum, sondern ziehen Geister durch den Boss.",
+     "Gift und Furcht schnell entfernen."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/hyjal-summit/the-wild-king.html",
+   "wappen": "https://lunarversum.de/forever/bilder/the-wild-king.png",
+   "skizze": "https://lunarversum.de/forever/bilder/the-wild-king-aufstellung.png"
+  },
+  {
+   "slug": "onyxia",
+   "name": "Onyxia",
+   "raid": "Onyxias Hort",
+   "raid_slug": "onyxias-lair",
+   "thema": "onyxia",
+   "nr": 1,
+   "von": 1,
+   "stufe": 2,
+   "dauer": "5–8 Min.",
+   "setup": "2–4 · 6–8 · 30",
+   "kurz": "Die Brutmutter der Schwarzen Drachen. Drei Phasen: Boden, Luft mit Welpen und wieder Boden mit Furcht und Lava.",
+   "blick": [
+    "Niemand außer dem Tank vor ihr – niemand hinter ihr.",
+    "Zweiter Tank muss Platz 2 in der Bedrohung halten.",
+    "Deep Breath: weiter weglaufen, als ihr denkt.",
+    "Phase 3: Erst Schaden machen, wenn der Tank sie sicher hat."
+   ],
+   "rollen": {
+    "t": [
+     "Haupttank kontrolliert die Ausrichtung.",
+     "Zweiter Tank hält Bedrohung für Knock Away.",
+     "Welpen-Tanks je Seite in Phase 2."
+    ],
+    "h": [
+     "Phase 1: viel Tankheilung.",
+     "Phase 2: Feuerball-Opfer auffangen, Tanks nicht vorheilen (Welpen-Aggro).",
+     "Phase 3: Furcht-Ausfälle abfangen."
+    ],
+    "d": [
+     "Nahkampf seitlich, Fernkampf links.",
+     "Phase 2: erste Welpenwelle mit, dann Onyxia.",
+     "Erst Schaden machen, wenn die Bedrohung steht."
+    ]
+   },
+   "hinweis": "",
+   "url": "https://lunarversum.de/forever/onyxias-lair/onyxia.html",
+   "wappen": "https://lunarversum.de/forever/bilder/onyxia.png",
+   "skizze": "https://lunarversum.de/forever/bilder/onyxia-aufstellung.png"
+  }
+ ]
+}

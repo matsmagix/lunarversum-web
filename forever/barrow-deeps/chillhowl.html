@@ -66,6 +66,30 @@
       </div>
       <h2 class="guide-titel">💀 Häufige Wipe-Gründe</h2>
       <ul class="wipe-liste"><li>Zu nah am Boss, wenn Furious Smash kommt.</li><li>Spieler stehen zu eng – Stalagmiten treffen mehrere.</li><li>Pfützen füllen die Mitte, weil der Boss mittig getankt wird.</li></ul>
+      <h2 class="guide-titel" id="beute">🎁 Beute</h2>
+      <div class="beute-filter">
+        <div class="filter-knoepfe">
+          <button type="button" class="filter-knopf aktiv" data-kat="alle">Alle</button><button type="button" class="filter-knopf" data-kat="cloth">Stoff</button><button type="button" class="filter-knopf" data-kat="leather">Leder</button><button type="button" class="filter-knopf" data-kat="mail">Kette</button><button type="button" class="filter-knopf" data-kat="plate">Platte</button><button type="button" class="filter-knopf" data-kat="schmuck">Schmuck &amp; Umhang</button><button type="button" class="filter-knopf" data-kat="waffe">Waffen</button><button type="button" class="filter-knopf" data-kat="tier">Tier</button>
+        </div>
+        <label class="klassen-wahl">Für Klasse: <select class="klasse-filter">
+          <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
+        </select></label>
+      </div>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="plate" data-gruppe="" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <b>Chillhowl&#x27;s Dominion</b></td><td>Hände</td><td>Platte</td><td>75</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Auroral Epaulets</b></td><td>Schulter</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Corrupted Chillhowl Shard</b></td><td>Brosche (Splitter)</td><td>Quest</td><td>–</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Crown of the Hollow Queen</b></td><td>Kopf</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Crystalstring Hornbow</b></td><td>Distanz</td><td>Bogen</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Deepscar Knucklebreaker</b></td><td>Einhand</td><td>Streitkolben</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Deepwell Armguards</b></td><td>Handgelenke</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Eskhandar&#x27;s Pelt</b></td><td>Rücken</td><td>–</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Legguards of Bitter Cold</b></td><td>Beine</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Snowrunners</b></td><td>Füße</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Winterhide Cinch</b></td><td>Taille</td><td>Leder</td><td>65</td></tr>
+      </tbody></table></div>
+      <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
       <div class="boss-navi"><a class="kachel" href="index.html"><span>← Zurück</span><b>Raid-Übersicht</b></a><a class="kachel rechts" href="elder-tangleclaw.html"><span>Nächster Boss →</span><b>Elder Tangleclaw</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Barrow Deeps</a></h3>
@@ -91,5 +115,6 @@
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
 <script src="../../effekte.js"></script>
+<script src="../../beute.js"></script>
 </body>
 </html>

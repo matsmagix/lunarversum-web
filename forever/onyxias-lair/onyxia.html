@@ -71,6 +71,41 @@
       </div>
       <h2 class="guide-titel">💀 Häufige Wipe-Gründe</h2>
       <ul class="wipe-liste"><li>Jemand steht in Deep Breath.</li><li>Tail Sweep schleudert Spieler in die Eier.</li><li>Onyxia dreht sich nach Knock Away zum Raid.</li><li>Keine Furchtabdeckung in Phase 3.</li></ul>
+      <h2 class="guide-titel" id="beute">🎁 Beute</h2>
+      <div class="beute-filter">
+        <div class="filter-knoepfe">
+          <button type="button" class="filter-knopf aktiv" data-kat="alle">Alle</button><button type="button" class="filter-knopf" data-kat="cloth">Stoff</button><button type="button" class="filter-knopf" data-kat="leather">Leder</button><button type="button" class="filter-knopf" data-kat="mail">Kette</button><button type="button" class="filter-knopf" data-kat="plate">Platte</button><button type="button" class="filter-knopf" data-kat="schmuck">Schmuck &amp; Umhang</button><button type="button" class="filter-knopf" data-kat="waffe">Waffen</button><button type="button" class="filter-knopf" data-kat="tier">Tier</button>
+        </div>
+        <label class="klassen-wahl">Für Klasse: <select class="klasse-filter">
+          <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
+        </select></label>
+      </div>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="cloth" data-gruppe="" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <b>Black Court Bindings</b></td><td>Handgelenke</td><td>Stoff</td><td>75</td></tr>
+        <tr data-kat="tier" data-gruppe="Harbinger"><td><b>Corrupted Helm of the Harbinger</b></td><td>Kopf</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Sentinel"><td><b>Corrupted Helm of the Sentinel</b></td><td>Kopf</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Warden"><td><b>Corrupted Helm of the Warden</b></td><td>Kopf</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Ancient Cornerstone Grimoire</b></td><td>Nebenhand</td><td>–</td><td>–</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Bracers of Royal Authority</b></td><td>Handgelenke</td><td>Platte</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Deathbringer</b></td><td>Einhand</td><td>Axt</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Deceit</b></td><td>Waffenhand</td><td>Dolch</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Dragonslayer&#x27;s Javelin</b></td><td>Wurfwaffe</td><td>–</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Eskhandar&#x27;s Collar</b></td><td>Hals</td><td>–</td><td>–</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Grips of Influence</b></td><td>Hände</td><td>Leder</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Head of Onyxia</b></td><td>Quest</td><td>Quest</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Key to the Kingdom</b></td><td>Zweihand</td><td>Stab</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Matron&#x27;s Call</b></td><td>Waffenhand</td><td>Streitkolben</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Onyxia Hide Backpack</b></td><td>Tasche</td><td>–</td><td>–</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Prestor&#x27;s Stride</b></td><td>Beine</td><td>Kette</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Regent&#x27;s Veil</b></td><td>Rücken</td><td>–</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Ring of Binding</b></td><td>Finger</td><td>–</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Sapphiron Drape</b></td><td>Rücken</td><td>–</td><td>–</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Sash of the Broodmother</b></td><td>Taille</td><td>Stoff</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Shard of the Scale</b></td><td>Schmuckstück</td><td>–</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Vis&#x27;kag the Bloodletter</b></td><td>Einhand</td><td>Schwert</td><td>–</td></tr>
+      </tbody></table></div>
+      <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
       <div class="boss-navi"><a class="kachel" href="index.html"><span>← Zurück</span><b>Raid-Übersicht</b></a><a class="kachel rechts" href="../index.html"><span>Alle Raids →</span><b>WoW Forever</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Onyxias Hort</a></h3>
@@ -85,5 +120,6 @@
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
 <script src="../../effekte.js"></script>
+<script src="../../beute.js"></script>
 </body>
 </html>

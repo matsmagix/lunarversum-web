@@ -66,6 +66,37 @@
       </div>
       <h2 class="guide-titel">💀 Häufige Wipe-Gründe</h2>
       <ul class="wipe-liste"><li>Underdusk-Rudel beim Perlensammeln angezogen.</li><li>Miasma nicht im Wasser entfernt.</li><li>Kathris nicht in 30 Sekunden auf 40 %.</li></ul>
+      <h2 class="guide-titel" id="beute">🎁 Beute</h2>
+      <div class="beute-filter">
+        <div class="filter-knoepfe">
+          <button type="button" class="filter-knopf aktiv" data-kat="alle">Alle</button><button type="button" class="filter-knopf" data-kat="cloth">Stoff</button><button type="button" class="filter-knopf" data-kat="leather">Leder</button><button type="button" class="filter-knopf" data-kat="mail">Kette</button><button type="button" class="filter-knopf" data-kat="plate">Platte</button><button type="button" class="filter-knopf" data-kat="schmuck">Schmuck &amp; Umhang</button><button type="button" class="filter-knopf" data-kat="waffe">Waffen</button><button type="button" class="filter-knopf" data-kat="tier">Tier</button>
+        </div>
+        <label class="klassen-wahl">Für Klasse: <select class="klasse-filter">
+          <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
+        </select></label>
+      </div>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="schmuck" data-gruppe="" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <b>Gharalis&#x27; Nightmare</b></td><td>Hals</td><td>–</td><td>75</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Abysswalker Greathammer</b></td><td>Zweihand</td><td>Streitkolben</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Bands of the Abyss</b></td><td>Handgelenke</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Boots of Gentle Rain</b></td><td>Füße</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Cincture of Possession</b></td><td>Taille</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Dawnbloom Bracers</b></td><td>Handgelenke</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Halberd of Regret</b></td><td>Zweihand</td><td>Stangenwaffe</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Helm of the Empty Vessel</b></td><td>Kopf</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Leggings of Borrowed Flesh</b></td><td>Beine</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Loop of Lingering Echoes</b></td><td>Finger</td><td>–</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Monolith Sabatons</b></td><td>Füße</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Pauldrons of the Hollow God</b></td><td>Schulter</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Rothide Handguards</b></td><td>Hände</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Soulwake Gauntlets</b></td><td>Hände</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Specterskin Bracers</b></td><td>Handgelenke</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Stagspeaker Sash</b></td><td>Taille</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Sunken Spaulders</b></td><td>Schulter</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Totem of The Undergrove</b></td><td>Relikt</td><td>Totem</td><td>65</td></tr>
+      </tbody></table></div>
+      <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
       <div class="boss-navi"><a class="kachel" href="old-gloomlurker.html"><span>← Vorheriger Boss</span><b>Old Gloomlurker</b></a><a class="kachel rechts" href="kathris-the-haunted.html"><span>Nächster Boss →</span><b>Kathris the Haunted</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Hyjal Summit</a></h3>
@@ -97,5 +128,6 @@
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
 <script src="../../effekte.js"></script>
+<script src="../../beute.js"></script>
 </body>
 </html>

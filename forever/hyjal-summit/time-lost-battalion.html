@@ -67,6 +67,37 @@
       </div>
       <h2 class="guide-titel">💀 Häufige Wipe-Gründe</h2>
       <ul class="wipe-liste"><li>Vom Felsbrocken getroffen.</li><li>Fluch nicht entfernt – Spieler steht fest, wenn der Brocken kommt.</li><li>Zu früher Wechsel auf den neuen Boss.</li></ul>
+      <h2 class="guide-titel" id="beute">🎁 Beute</h2>
+      <div class="beute-filter">
+        <div class="filter-knoepfe">
+          <button type="button" class="filter-knopf aktiv" data-kat="alle">Alle</button><button type="button" class="filter-knopf" data-kat="cloth">Stoff</button><button type="button" class="filter-knopf" data-kat="leather">Leder</button><button type="button" class="filter-knopf" data-kat="mail">Kette</button><button type="button" class="filter-knopf" data-kat="plate">Platte</button><button type="button" class="filter-knopf" data-kat="schmuck">Schmuck &amp; Umhang</button><button type="button" class="filter-knopf" data-kat="waffe">Waffen</button><button type="button" class="filter-knopf" data-kat="tier">Tier</button>
+        </div>
+        <label class="klassen-wahl">Für Klasse: <select class="klasse-filter">
+          <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
+        </select></label>
+      </div>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Astral Veil</b></td><td>Rücken</td><td>–</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Basaltus&#x27; Seal</b></td><td>Finger</td><td>–</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Belt of Endless Marches</b></td><td>Taille</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Echoesworn Brigandine</b></td><td>Brust</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Footwraps of the Fallen Watch</b></td><td>Füße</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Girdle of Living Granite</b></td><td>Taille</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Greathelm of the Colossus</b></td><td>Kopf</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Legguards of the Last Stand</b></td><td>Beine</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Legionstriders</b></td><td>Füße</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Moonscribe Trousers</b></td><td>Beine</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Pauldrons of Zin-Azshari</b></td><td>Schulter</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Phantom Commander Cloak</b></td><td>Rücken</td><td>–</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Rumination</b></td><td>Einhand</td><td>Schwert</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Spiritbound Wristguards</b></td><td>Handgelenke</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Spritewing Mantle</b></td><td>Schulter</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Starcaller Cord</b></td><td>Taille</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Vaelorian&#x27;s Clutches</b></td><td>Hände</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Wraithfang Knives</b></td><td>Wurfwaffe</td><td>–</td><td>65</td></tr>
+      </tbody></table></div>
+      <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
       <div class="boss-navi"><a class="kachel" href="ancient-of-decay.html"><span>← Vorheriger Boss</span><b>Ancient of Decay</b></a><a class="kachel rechts" href="sylvestris-dusksong.html"><span>Nächster Boss →</span><b>Sylvestris Dusksong</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Hyjal Summit</a></h3>
@@ -98,5 +129,6 @@
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
 <script src="../../effekte.js"></script>
+<script src="../../beute.js"></script>
 </body>
 </html>

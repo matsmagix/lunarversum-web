@@ -71,6 +71,33 @@
       </div>
       <h2 class="guide-titel">💀 Häufige Wipe-Gründe</h2>
       <ul class="wipe-liste"><li>Jemand tritt in eine Falle, während die Barrage kommt.</li><li>Fehlender Tankwechsel nach Shadow Strike.</li><li>Raben-Strahl läuft durch die Gruppe.</li><li>Avatar lebt zu lange.</li></ul>
+      <h2 class="guide-titel" id="beute">🎁 Beute</h2>
+      <div class="beute-filter">
+        <div class="filter-knoepfe">
+          <button type="button" class="filter-knopf aktiv" data-kat="alle">Alle</button><button type="button" class="filter-knopf" data-kat="cloth">Stoff</button><button type="button" class="filter-knopf" data-kat="leather">Leder</button><button type="button" class="filter-knopf" data-kat="mail">Kette</button><button type="button" class="filter-knopf" data-kat="plate">Platte</button><button type="button" class="filter-knopf" data-kat="schmuck">Schmuck &amp; Umhang</button><button type="button" class="filter-knopf" data-kat="waffe">Waffen</button><button type="button" class="filter-knopf" data-kat="tier">Tier</button>
+        </div>
+        <label class="klassen-wahl">Für Klasse: <select class="klasse-filter">
+          <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
+        </select></label>
+      </div>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="tier" data-gruppe="Harbinger"><td><b>Corrupted Leggings of the Harbinger</b></td><td>Beine</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Sentinel"><td><b>Corrupted Leggings of the Sentinel</b></td><td>Beine</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Warden"><td><b>Corrupted Leggings of the Warden</b></td><td>Beine</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>–</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Bracers of Elsewhere</b></td><td>Handgelenke</td><td>Kette</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Bracers of Unending Watch</b></td><td>Handgelenke</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Footpads of Final Judgment</b></td><td>Füße</td><td>–</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Hunter&#x27;s Trophy</b></td><td>Hals</td><td>–</td><td>–</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Nightwarden Bindings</b></td><td>Handgelenke</td><td>Leder</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Quel&#x27;Shalla, the Perfect Darkness</b></td><td>Einhand</td><td>–</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Signet of Darkhallow</b></td><td>Finger</td><td>–</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Sonya&#x27;s Darkened Glaive</b></td><td>Einhand</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Talons of the Iron Raven</b></td><td>Hände</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Waistguard of the Inexorable</b></td><td>Taille</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><b>Warden&#x27;s Resolve</b></td><td>Brust</td><td>–</td><td>–</td></tr>
+      </tbody></table></div>
+      <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
       <div class="boss-navi"><a class="kachel" href="ravus-and-darlissa.html"><span>← Vorheriger Boss</span><b>Ravus und Darlissa</b></a><a class="kachel rechts" href="umbrinoth.html"><span>Nächster Boss →</span><b>Umbrinoth</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Barrow Deeps</a></h3>
@@ -96,5 +123,6 @@
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
 <script src="../../effekte.js"></script>
+<script src="../../beute.js"></script>
 </body>
 </html>

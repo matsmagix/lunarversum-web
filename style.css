@@ -592,3 +592,45 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
   background: rgba(18, 24, 46, .75); color: var(--text) !important; font-weight: 700; }
 .zurueck-knopf:hover { border-color: rgba(139, 125, 255, .6); background: rgba(139, 125, 255, .15); text-decoration: none; }
 @media (max-width: 600px) { .brotkrumen-pfad .krumen { display: none; } }
+
+/* 🎁 Beute */
+.beute-filter { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.filter-knoepfe { display: flex; flex-wrap: wrap; gap: 6px; }
+.beute-filter .filter-knopf { padding: 6px 12px; font-size: .85rem; }
+.klassen-wahl { color: var(--leise); font-size: .9rem; display: flex; gap: 8px; align-items: center; }
+.klassen-wahl select, .planer select, .planer input { background: #0f1430; color: var(--text); border: 1px solid var(--rand); border-radius: 10px; padding: 7px 10px; font: inherit; }
+.tabelle-huelle { overflow-x: auto; border-radius: 14px; border: 1px solid var(--rand); }
+.beute-tabelle { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--karte); }
+.beute-tabelle th { text-align: left; padding: 10px 14px; color: var(--leise); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; background: rgba(139, 125, 255, .08); }
+.beute-tabelle td { padding: 9px 14px; border-top: 1px solid var(--rand); white-space: nowrap; }
+.beute-tabelle td:first-child { white-space: normal; }
+.beute-tabelle tr.chase td { background: rgba(232, 201, 143, .07); }
+.selten { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 800; color: #1a1300; background: linear-gradient(100deg, #fde68a, #e8c98f); margin-right: 4px; }
+.beute-leer { color: var(--leise); }
+
+/* 🗓️ Raidplaner */
+.planer { display: grid; gap: 18px; }
+.planer-karte { padding: 20px 22px; border-radius: 18px; border: 1px solid var(--rand); background: var(--karte); }
+.planer-karte h2 { margin: 0 0 12px; font-family: Georgia, serif; font-size: 1.3rem; }
+.planer-kopf { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.planer-kopf label { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.planer-zaehler { display: flex; flex-direction: column; gap: 2px; margin-left: auto; font-size: .9rem; text-align: right; }
+.planer-zaehler .leise { color: var(--leise); font-size: .82rem; }
+.planer-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px; }
+.planer-neu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.planer-neu input { flex: 1 1 120px; min-width: 0; }
+.planer-neu .knopf-haupt { padding: 7px 16px; }
+.kader-liste { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; }
+.spieler-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 999px; font-size: .88rem;
+  background: rgba(10, 13, 30, .8); border: 1px solid color-mix(in srgb, var(--k) 55%, transparent); color: var(--k); }
+.spieler-chip i { font-style: normal; font-size: .8rem; }
+.spieler-chip button { border: 0; background: rgba(255, 255, 255, .08); color: var(--leise); border-radius: 50%; width: 20px; height: 20px; cursor: pointer; line-height: 1; }
+.spieler-chip button:hover { color: #fff; background: rgba(239, 68, 68, .5); }
+.planer-aktionen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.planer-meldung { color: #4ade80; font-weight: 600; }
+.aufgaben-liste { display: grid; gap: 8px; }
+.aufgabe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 200px); gap: 10px; align-items: center; padding: 6px 10px; border-radius: 10px; background: rgba(139, 125, 255, .06); }
+.gruppen-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.gruppe { padding: 12px; border-radius: 14px; border: 1px solid var(--rand); background: rgba(10, 13, 30, .5); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.gruppe h3 { margin: 0 0 4px; font-size: .9rem; color: var(--gold); }
+@media (max-width: 860px) { .planer-raster { grid-template-columns: 1fr; } .planer-zaehler { margin-left: 0; text-align: left; } }

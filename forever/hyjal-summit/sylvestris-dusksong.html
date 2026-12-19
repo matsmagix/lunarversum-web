@@ -70,6 +70,37 @@
       </div>
       <h2 class="guide-titel">💀 Häufige Wipe-Gründe</h2>
       <ul class="wipe-liste"><li>Ruination nicht rechtzeitig entfernt.</li><li>Spott erst nach dem Charged Shot.</li><li>Raid steht zu eng bei Ricochet oder Storm Leap.</li></ul>
+      <h2 class="guide-titel" id="beute">🎁 Beute</h2>
+      <div class="beute-filter">
+        <div class="filter-knoepfe">
+          <button type="button" class="filter-knopf aktiv" data-kat="alle">Alle</button><button type="button" class="filter-knopf" data-kat="cloth">Stoff</button><button type="button" class="filter-knopf" data-kat="leather">Leder</button><button type="button" class="filter-knopf" data-kat="mail">Kette</button><button type="button" class="filter-knopf" data-kat="plate">Platte</button><button type="button" class="filter-knopf" data-kat="schmuck">Schmuck &amp; Umhang</button><button type="button" class="filter-knopf" data-kat="waffe">Waffen</button><button type="button" class="filter-knopf" data-kat="tier">Tier</button>
+        </div>
+        <label class="klassen-wahl">Für Klasse: <select class="klasse-filter">
+          <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
+        </select></label>
+      </div>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="plate" data-gruppe=""><td><b>Aerieguard Breastplate</b></td><td>Brust</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Belt of Restorative Gales</b></td><td>Taille</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Cuirass of the Broken Oath</b></td><td>Brust</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Dusksong Dungarees</b></td><td>Beine</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Eskhandar&#x27;s Right Claw</b></td><td>Waffenhand</td><td>Faustwaffe</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Featherstorm Longbow</b></td><td>Distanz</td><td>Bogen</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Girdle of Soothing Winds</b></td><td>Taille</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Great-Horn Gauntlets</b></td><td>Hände</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Huntmaster&#x27;s Gauntlets</b></td><td>Hände</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Libram of the Wild Sky</b></td><td>Relikt</td><td>Buchband</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Nighthunt Signet</b></td><td>Finger</td><td>–</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Roostkeeper&#x27;s Visage</b></td><td>Kopf</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Shockseed Amulet</b></td><td>Hals</td><td>–</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><b>Skywarden Pendant</b></td><td>Hals</td><td>–</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Stormwraith&#x27;s Talon</b></td><td>Einhand</td><td>Faustwaffe</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Summitrider Footpads</b></td><td>Füße</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Tempestwing Circlet</b></td><td>Kopf</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe=""><td><b>Thundercrest Pauldrons</b></td><td>Schulter</td><td>Platte</td><td>65</td></tr>
+      </tbody></table></div>
+      <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
       <div class="boss-navi"><a class="kachel" href="time-lost-battalion.html"><span>← Vorheriger Boss</span><b>Time-Lost Battalion</b></a><a class="kachel rechts" href="old-gloomlurker.html"><span>Nächster Boss →</span><b>Old Gloomlurker</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Hyjal Summit</a></h3>
@@ -101,5 +132,6 @@
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
 <script src="../../effekte.js"></script>
+<script src="../../beute.js"></script>
 </body>
 </html>

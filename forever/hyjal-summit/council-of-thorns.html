@@ -65,6 +65,27 @@
       </div>
       <h2 class="guide-titel">💀 Häufige Wipe-Gründe</h2>
       <ul class="wipe-liste"><li>Tranquility nicht unterbrochen.</li><li>Tank mit zu wenig Leben bei Maul oder Starsurge.</li><li>Angriffe auf Barkskin-Ziele.</li></ul>
+      <h2 class="guide-titel" id="beute">🎁 Beute</h2>
+      <div class="beute-filter">
+        <div class="filter-knoepfe">
+          <button type="button" class="filter-knopf aktiv" data-kat="alle">Alle</button><button type="button" class="filter-knopf" data-kat="cloth">Stoff</button><button type="button" class="filter-knopf" data-kat="leather">Leder</button><button type="button" class="filter-knopf" data-kat="mail">Kette</button><button type="button" class="filter-knopf" data-kat="plate">Platte</button><button type="button" class="filter-knopf" data-kat="schmuck">Schmuck &amp; Umhang</button><button type="button" class="filter-knopf" data-kat="waffe">Waffen</button><button type="button" class="filter-knopf" data-kat="tier">Tier</button>
+        </div>
+        <label class="klassen-wahl">Für Klasse: <select class="klasse-filter">
+          <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
+        </select></label>
+      </div>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="leather" data-gruppe=""><td><b>Ashleaf Treads</b></td><td>Füße</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Footwraps of Serenity</b></td><td>Füße</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><b>Gloves of Flourishing Grace</b></td><td>Hände</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><b>Leggings of Ancient Council</b></td><td>Beine</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Nightsaber Leggings</b></td><td>Beine</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Rootbinder&#x27;s Boots</b></td><td>Füße</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><b>Sacred Glade Talwar</b></td><td>Einhand</td><td>Schwert</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><b>Starsong Circlet</b></td><td>Kopf</td><td>Leder</td><td>65</td></tr>
+      </tbody></table></div>
+      <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
       <div class="boss-navi"><a class="kachel" href="tracker-stillwind.html"><span>← Vorheriger Boss</span><b>Tracker Stillwind</b></a><a class="kachel rechts" href="nythus-the-dreambound.html"><span>Nächster Boss →</span><b>Nythus the Dreambound</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Hyjal Summit</a></h3>
@@ -96,5 +117,6 @@
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
 <script src="../../effekte.js"></script>
+<script src="../../beute.js"></script>
 </body>
 </html>
