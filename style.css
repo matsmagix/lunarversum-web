@@ -647,7 +647,7 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
   background: linear-gradient(120deg, rgba(139, 125, 255, .10), rgba(95, 212, 255, .05)); }
 .char-form, .char-info { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .char-form[hidden], .char-info[hidden] { display: none; }
-.char-label { font-weight: 600; margin-right: 4px; }
+.char-label { font-weight: 600; flex-basis: 100%; }
 .char-box input, .char-box select { background: #0f1430; color: var(--text); border: 1px solid var(--rand); border-radius: 10px; padding: 7px 10px; font: inherit; }
 .char-box input { width: 130px; }
 .knopf-haupt.klein { padding: 7px 16px; font-size: .9rem; }

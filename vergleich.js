@@ -51,7 +51,7 @@
 
   const $ = (s) => box.querySelector(s);
   const form = $(".char-form"), info = $(".char-info"), meldung = $(".char-meldung");
-  const eName = $("#char-name"), eNach = $("#char-nachname"), eRegion = $("#char-region"), eSpec = $("#char-spec");
+  const eName = $("#char-name"), eNach = $("#char-nachname"), eRegion = $("#char-region"), eRegel = $("#char-regelsatz"), eSpec = $("#char-spec");
   let char = null, itemWerte = {}, gespeichert = {};
   try { gespeichert = JSON.parse(localStorage.getItem("lv-char") || "{}"); } catch (e) {}
 
@@ -175,20 +175,20 @@
     eSpec.value = wahl;
   }
 
-  async function laden(name, nachname, region) {
+  async function laden(name, nachname, region, regelsatz) {
     zeigeMeldung("⏳ Hole deinen Charakter von Blizzard …");
     try {
-      const r = await fetch(`${QUELLE}/wow/charakter?name=${encodeURIComponent(name)}&nachname=${encodeURIComponent(nachname)}&region=${region}`);
+      const r = await fetch(`${QUELLE}/wow/charakter?name=${encodeURIComponent(name)}&nachname=${encodeURIComponent(nachname)}&region=${region}&regelsatz=${encodeURIComponent(regelsatz || "")}`);
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.fehler || "Das hat leider nicht geklappt.");
       char = d;
       await itemsLaden(region);
       if (gespeichert.name !== name || gespeichert.nachname !== nachname) delete gespeichert.spec;
-      Object.assign(gespeichert, { name, nachname, region });
+      Object.assign(gespeichert, { name, nachname, region, regelsatz });
       speichern();
       specsFuellen();
       const k = KLASSEN[char.klasse];
-      $(".char-titel").textContent = `${char.name} · ${k ? k.de : char.klasse || "?"} · Stufe ${char.stufe || "?"}` + (char.regelsatz ? ` · ${char.regelsatz}` : "") + ` · ${(char.region || "eu").toUpperCase()}`;
+      $(".char-titel").textContent = `${char.name} · ${k ? k.de : char.klasse || "?"} · Stufe ${char.stufe || "?"}` + (char.regelsatz || regelsatz ? ` · ${char.regelsatz || regelsatz}` : "") + ` · ${(char.region || "eu").toUpperCase()}`;
       form.hidden = true; info.hidden = false;
       zeigeMeldung("");
       const filter = document.querySelector(".klasse-filter");
@@ -205,7 +205,7 @@
     ev.preventDefault();
     const n = eName.value.trim(), nn = eNach.value.trim();
     if (!n || !nn) return zeigeMeldung("Bitte Vor- und Nachnamen eingeben – in WoW Forever hat jeder Charakter beides.", true);
-    laden(n, nn, eRegion.value);
+    laden(n, nn, eRegion.value, eRegel.value);
   });
   eSpec.addEventListener("change", () => { gespeichert.spec = eSpec.value; speichern(); zeichnen(); });
   $("#char-weg").addEventListener("click", () => {
@@ -213,11 +213,11 @@
     form.hidden = false; info.hidden = true; zeigeMeldung(""); zeichnen();
   });
   $("#char-neu").addEventListener("click", () => {
-    if (gespeichert.name) laden(gespeichert.name, gespeichert.nachname, gespeichert.region || "eu");
+    if (gespeichert.name) laden(gespeichert.name, gespeichert.nachname, gespeichert.region || "eu", gespeichert.regelsatz);
   });
 
   if (gespeichert.name && gespeichert.nachname) {
-    eName.value = gespeichert.name; eNach.value = gespeichert.nachname; eRegion.value = gespeichert.region || "eu";
-    laden(gespeichert.name, gespeichert.nachname, gespeichert.region || "eu");
+    eName.value = gespeichert.name; eNach.value = gespeichert.nachname; eRegion.value = gespeichert.region || "eu"; eRegel.value = gespeichert.regelsatz || "Normal";
+    laden(gespeichert.name, gespeichert.nachname, gespeichert.region || "eu", gespeichert.regelsatz);
   }
 })();
