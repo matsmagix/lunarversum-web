@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fuechslein einrichten – Lunarversum</title>
+  <meta name="description" content="Schritt für Schritt: So holst du den Discord-Bot fuechslein auf deinen Server und richtest ihn in 5 Minuten ein.">
+  <meta name="theme-color" content="#8b7dff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lunarversum">
+  <meta property="og:title" content="fuechslein einrichten – Lunarversum">
+  <meta property="og:description" content="Schritt für Schritt: So holst du den Discord-Bot fuechslein auf deinen Server und richtest ihn in 5 Minuten ein.">
+  <meta property="og:url" content="https://lunarversum.de/bot-anleitung.html">
+  <meta property="og:image" content="https://lunarversum.de/vorschau.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_DE">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<span class="sternschnuppe"></span><span class="sternschnuppe"></span><span class="sternschnuppe"></span>
+<header>
+  <a class="logo" href="/"><span class="mini-mond" data-mondphase="klein"></span>Lunarversum</a>
+  <nav><a href="/">Start</a><a href="/#projekte">Projekte</a><a href="gaming.html">Gaming</a><a href="twitch.html">Twitch</a><a href="ueber.html">Über mich</a></nav>
+</header>
+
+<main class="anleitung">
+  <nav class="brotkrumen-pfad" aria-label="Brotkrümel"><a href="/">Start</a> › <span>fuechslein einrichten</span></nav>
+
+  <section class="held klein">
+    <div class="vorzeile">Discord-Bot</div>
+    <h1>🧭 <span>fuechslein</span> einrichten</h1>
+    <p>In 5 Minuten auf deinem Server. Du brauchst dafür nur das Recht <b>„Server verwalten“</b> – als Server-Besitzer hast du es automatisch.</p>
+    <div class="anleitung-knoepfe">
+      <a class="knopf-haupt" href="https://bot.lunarversum.de/einladen">➕ Zu Discord hinzufügen</a>
+      <a class="knopf-leise" href="https://bot.lunarversum.de/befehle">📜 Alle Befehle</a>
+    </div>
+  </section>
+
+  <ol class="schritt-liste">
+    <li class="schritt-karte">
+      <h2>Bot einladen</h2>
+      <p>Klick auf <a href="https://bot.lunarversum.de/einladen">„Zu Discord hinzufügen“</a>, wähl deinen Server aus und bestätige.
+        <b>Lass alle vorgeschlagenen Berechtigungen angehakt</b> – fuechslein braucht sie für seine Funktionen. Administrator-Rechte braucht er nicht.</p>
+      <details><summary>Welche Rechte und wofür?</summary>
+        <ul class="klein-liste">
+          <li>Kanäle ansehen, Nachrichten senden, Verlauf anzeigen, Links einbetten, Dateien anhängen, Reaktionen</li>
+          <li>Rollen verwalten – für Rollen-Menüs, Verifizierung, Gruppen- und Shop-Rollen</li>
+          <li>Ausdrücke verwalten &amp; erstellen – für Emotes</li>
+          <li>Kanäle verwalten &amp; Mitglieder verschieben – für Sprachräume und Tickets</li>
+          <li>Nachrichten verwalten &amp; Mitglieder moderieren – für Moderation und Timeouts</li>
+          <li>Verbinden, Sprechen, Sprachaktivierung – für das Radio</li>
+          <li>Mitglieder kicken – für Raid-Schutz und Verifizierung</li>
+          <li>Events verwalten – für <code>/event</code></li>
+        </ul>
+      </details>
+    </li>
+
+    <li class="schritt-karte">
+      <h2>Bot-Rolle nach oben schieben</h2>
+      <p>Der häufigste Stolperstein: Discord lässt einen Bot nur Rollen vergeben, die <b>unter</b> seiner eigenen Rolle stehen.</p>
+      <p><b>Servereinstellungen → Rollen</b> → die Rolle <code>fuechslein</code> mit der Maus über alle Rollen ziehen, die er verteilen soll – dann <b>Speichern</b>.</p>
+    </li>
+
+    <li class="schritt-karte">
+      <h2>Einrichtungs-Assistent starten</h2>
+      <p>Tippe in einem Kanal <code>/einrichtung</code>. Der Assistent geht mit dir durch:</p>
+      <ul>
+        <li>🎨 <b>Theme</b> – Persönlichkeit: Normal, Zauberer, Pirat oder Weltraum</li>
+        <li>🧩 <b>Module</b> – ein Paket wählen und einzeln anpassen</li>
+        <li>🔑 <b>Berechtigungen</b> – fuechslein prüft, ob ihm etwas fehlt</li>
+        <li>📯 <b>Kanäle</b> – Ankündigungen, Log, Emotes, Twitch, Sprachräume</li>
+      </ul>
+      <p class="leise-text">Jeder Schritt lässt sich überspringen. <code>/einrichtung</code> zeigt später die offenen Schritte, <code>/einrichtung alle:True</code> geht alles nochmal durch.</p>
+    </li>
+
+    <li class="schritt-karte">
+      <h2>Module wählen</h2>
+      <p>Nimm ein Paket als Startpunkt. Ausgeschaltete Module verschwinden samt ihren Befehlen. Ändern kannst du das jederzeit mit <code>/module</code> oder im Dashboard.</p>
+      <div class="paket-raster">
+        <div class="paket"><h3>🧱 Basis</h3><p>Das Wichtigste für jeden Server.</p>
+          <details><summary>Module</summary><p class="klein-text">Moderation &amp; Log, Verifizierung &amp; Raid-Schutz, Willkommen &amp; Abschied, Rollen-Menüs, Tickets, Geplante Nachrichten, Statistiken</p></details></div>
+        <div class="paket"><h3>💬 Community</h3><p>Basis + KI-Chat, Level, Münzen, Events …</p>
+          <details><summary>Module</summary><p class="klein-text">Alles aus Basis + KI-Chat &amp; Bilder, Community, Events, Level &amp; XP, Münzen &amp; Shop, Abzeichen, Gewinnspiele, Ruhmeshalle, Emotes, Sprachräume</p></details></div>
+        <div class="paket"><h3>🎮 Gaming</h3><p>Basis + Spiele, Radio, Twitch &amp; YouTube …</p>
+          <details><summary>Module</summary><p class="klein-text">Alles aus Basis + KI-Chat &amp; Bilder, Spiele, Wort-Rätsel &amp; Schatzsuche, Level &amp; XP, Münzen &amp; Shop, Abzeichen, Haustiere, Gruppen &amp; Punkte, Sprachräume, Radio, Twitch-Alarm, YouTube-Alarm</p></details></div>
+        <div class="paket"><h3>🌙 Komplett</h3><p>Alle Funktionen inklusive tägliche News.</p></div>
+      </div>
+    </li>
+
+    <li class="schritt-karte">
+      <h2>Wichtige Funktionen einstellen</h2>
+      <div class="befehl-liste">
+        <div><code>/willkommen einrichten</code><span>Begrüßung, Startrolle, Abschied</span></div>
+        <div><code>/verifizierung einrichten</code><span>Knopf oder Rechenaufgabe gegen Bots</span></div>
+        <div><code>/rollenmenü erstellen</code><span>Mitglieder wählen ihre Rollen selbst</span></div>
+        <div><code>/ticket einrichten</code><span>Support-Tickets per Knopf</span></div>
+        <div><code>/levelsystem …</code><span>Level-Kanal und Belohnungsrollen</span></div>
+        <div><code>/twitch hinzufügen</code><span>Meldung, wenn ein Streamer live geht</span></div>
+        <div><code>/news einrichten</code><span>Tägliche Nachrichten in einem Kanal</span></div>
+        <div><code>/sprache</code><span>Deutsch oder Englisch</span></div>
+      </div>
+    </li>
+
+    <li class="schritt-karte">
+      <h2>Bequem im Browser weitermachen</h2>
+      <p>Im <a href="https://bot.lunarversum.de/login">Dashboard</a> meldest du dich mit Discord an und stellst alles per Klick ein – Module, Kanäle, Level, Rollen-Menüs, Tickets und mehr.</p>
+    </li>
+  </ol>
+
+  <div class="abschnitt-titel">🛠️ Wenn etwas nicht klappt</div>
+  <div class="faq-liste">
+    <details class="faq-karte"><summary>Die Befehle tauchen nicht auf</summary>
+      <p>Discord neu laden (<b>Strg+R</b> bzw. App neu starten). Prüfe mit <code>/module</code>, ob das Modul eingeschaltet ist. Unter <b>Servereinstellungen → Integrationen → fuechslein</b> kann außerdem eingeschränkt sein, wer welche Befehle sieht.</p></details>
+    <details class="faq-karte"><summary>„Fehlende Berechtigung“ oder Rollen werden nicht vergeben</summary>
+      <p>Fast immer die Rollen-Reihenfolge (Schritt 2): Die Bot-Rolle muss über den Rollen stehen, die er vergeben soll. Fehlende Rechte zeigt <code>/einrichtung</code> im Schritt „Berechtigungen“.</p></details>
+    <details class="faq-karte"><summary>Das Radio ist stumm</summary>
+      <p>Rechtsklick auf den Bot im Sprachkanal: Er darf nicht <b>server-stummgeschaltet</b> sein. Außerdem braucht er dort <b>Verbinden</b>, <b>Sprechen</b> und <b>Sprachaktivierung verwenden</b>.</p></details>
+    <details class="faq-karte"><summary>Emotes werden nicht angelegt</summary>
+      <p>fuechslein braucht „Ausdrücke verwalten“ und „Ausdrücke erstellen“, und auf dem Server müssen noch Emoji-Plätze frei sein.</p></details>
+    <details class="faq-karte"><summary>Die KI antwortet nicht mehr</summary>
+      <p>Damit es fair bleibt, gibt es Grenzen: 20 KI-Antworten pro Person und Stunde, 5 Bilder pro Person und Tag und 300 Anfragen pro Server und Tag. Der Bot sagt dir, wann es weitergeht.</p></details>
+    <details class="faq-karte"><summary>Was passiert, wenn ich den Bot entferne?</summary>
+      <p>Die Einstellungen deines Servers werden noch 30 Tage aufgehoben – lädst du ihn in der Zeit wieder ein, ist alles noch da. Danach werden sie gelöscht.</p></details>
+  </div>
+</main>
+<footer>
+  <a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a>
+  <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
+</footer>
+<script src="effekte.js"></script>
+</body>
+</html>

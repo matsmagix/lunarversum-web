@@ -669,3 +669,38 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .du-detail .minus { color: #ff9a9a; }
 .char-box input, .char-box select { box-sizing: border-box; min-width: 0; }
 @media (max-width: 640px) { .char-box input { width: calc(50% - 4px); flex: 1 1 calc(50% - 4px); } .char-label { flex-basis: 100%; } }
+
+/* 🧭 Bot-Anleitung */
+.anleitung-knoepfe { display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; margin-top: 18px; }
+.anleitung-knoepfe a { padding: 10px 20px; border-radius: 999px; font-weight: 700; }
+.schritt-liste { list-style: none; padding: 0; margin: 10px auto 0; max-width: 900px; counter-reset: schritt; display: grid; gap: 20px; }
+.schritt-karte { position: relative; padding: 24px 26px 22px 78px; border-radius: 18px; border: 1px solid var(--rand); background: var(--karte); backdrop-filter: blur(10px); }
+.schritt-karte::before { counter-increment: schritt; content: counter(schritt); position: absolute; left: 22px; top: 22px; width: 38px; height: 38px;
+  border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--akzent), var(--akzent2));
+  box-shadow: 0 6px 18px rgba(139, 125, 255, .35); }
+.schritt-karte h2 { margin: 6px 0 10px; font-size: 1.3rem; }
+.schritt-karte p { margin: 8px 0; line-height: 1.6; }
+.schritt-karte ul { margin: 8px 0; padding-left: 20px; line-height: 1.7; }
+.schritt-karte a { color: var(--akzent2); }
+.anleitung code { background: rgba(160, 175, 255, .12); padding: 2px 7px; border-radius: 7px; font-size: .9em; color: var(--mond); }
+.anleitung details summary { cursor: pointer; color: var(--akzent2); font-weight: 600; margin-top: 8px; }
+.klein-liste, .klein-text { font-size: .9rem; color: var(--leise); }
+.leise-text { color: var(--leise); font-size: .92rem; }
+.paket-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 12px; margin-top: 12px; align-items: start; }
+.paket { padding: 14px 16px; border-radius: 14px; border: 1px solid var(--rand); background: rgba(139, 125, 255, .06); }
+.paket h3 { margin: 0 0 4px; font-size: 1rem; }
+.paket p { margin: 0; font-size: .9rem; color: var(--leise); }
+.befehl-liste { display: grid; gap: 2px; }
+.befehl-liste div { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rand); align-items: center; }
+.befehl-liste div:last-child { border-bottom: 0; }
+.befehl-liste span { color: var(--leise); font-size: .92rem; }
+.faq-liste { display: grid; gap: 10px; max-width: 900px; margin: 0 auto; }
+.faq-karte { padding: 14px 20px; border-radius: 14px; border: 1px solid var(--rand); background: var(--karte); }
+.faq-karte summary { margin: 0 !important; }
+.faq-karte p { margin: 10px 0 0; color: var(--leise); line-height: 1.6; }
+.anleitung-kachel { background: linear-gradient(135deg, rgba(139, 125, 255, .18), rgba(95, 212, 255, .06)), var(--karte); }
+@media (max-width: 640px) {
+  .schritt-karte { padding: 64px 18px 18px; }
+  .schritt-karte::before { left: 18px; top: 16px; }
+  .befehl-liste div { grid-template-columns: 1fr; gap: 2px; }
+}
