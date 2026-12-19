@@ -634,3 +634,10 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .gruppe { padding: 12px; border-radius: 14px; border: 1px solid var(--rand); background: rgba(10, 13, 30, .5); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .gruppe h3 { margin: 0 0 4px; font-size: .9rem; color: var(--gold); }
 @media (max-width: 860px) { .planer-raster { grid-template-columns: 1fr; } .planer-zaehler { margin-left: 0; text-align: left; } }
+.wh-hinweis { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 14px; margin-bottom: 10px;
+  border-radius: 12px; border: 1px dashed rgba(232, 201, 143, .45); background: rgba(232, 201, 143, .06); font-size: .9rem; color: var(--leise); }
+.wh-hinweis[hidden] { display: none; }
+.knopf-leise.klein { padding: 5px 12px; font-size: .85rem; }
+.beute-tabelle a.wh-link { color: var(--text); }
+.beute-tabelle a.wh-link:hover { color: #c9b8ff; }
+.beute-tabelle a.wh-suche { color: var(--text); text-decoration: underline dotted rgba(255,255,255,.3); }

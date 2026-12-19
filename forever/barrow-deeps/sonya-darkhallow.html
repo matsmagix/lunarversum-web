@@ -80,24 +80,26 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
+      <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
+        <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
       <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
-        <tr data-kat="tier" data-gruppe="Harbinger"><td><b>Corrupted Leggings of the Harbinger</b></td><td>Beine</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>–</td></tr>
-        <tr data-kat="tier" data-gruppe="Sentinel"><td><b>Corrupted Leggings of the Sentinel</b></td><td>Beine</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>–</td></tr>
-        <tr data-kat="tier" data-gruppe="Warden"><td><b>Corrupted Leggings of the Warden</b></td><td>Beine</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>–</td></tr>
-        <tr data-kat="mail" data-gruppe=""><td><b>Bracers of Elsewhere</b></td><td>Handgelenke</td><td>Kette</td><td>–</td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><b>Bracers of Unending Watch</b></td><td>Handgelenke</td><td>–</td><td>–</td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><b>Footpads of Final Judgment</b></td><td>Füße</td><td>–</td><td>–</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><b>Hunter&#x27;s Trophy</b></td><td>Hals</td><td>–</td><td>–</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><b>Nightwarden Bindings</b></td><td>Handgelenke</td><td>Leder</td><td>–</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><b>Quel&#x27;Shalla, the Perfect Darkness</b></td><td>Einhand</td><td>–</td><td>–</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><b>Signet of Darkhallow</b></td><td>Finger</td><td>–</td><td>–</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><b>Sonya&#x27;s Darkened Glaive</b></td><td>Einhand</td><td>–</td><td>–</td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><b>Talons of the Iron Raven</b></td><td>Hände</td><td>–</td><td>–</td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><b>Waistguard of the Inexorable</b></td><td>Taille</td><td>–</td><td>–</td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><b>Warden&#x27;s Resolve</b></td><td>Brust</td><td>–</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Harbinger"><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Corrupted%20Leggings%20of%20the%20Harbinger" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Corrupted Leggings of the Harbinger</b></a></td><td>Beine</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Sentinel"><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Corrupted%20Leggings%20of%20the%20Sentinel" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Corrupted Leggings of the Sentinel</b></a></td><td>Beine</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Warden"><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Corrupted%20Leggings%20of%20the%20Warden" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Corrupted Leggings of the Warden</b></a></td><td>Beine</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>–</td></tr>
+        <tr data-kat="mail" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Bracers%20of%20Elsewhere" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Bracers of Elsewhere</b></a></td><td>Handgelenke</td><td>Kette</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Bracers%20of%20Unending%20Watch" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Bracers of Unending Watch</b></a></td><td>Handgelenke</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Footpads%20of%20Final%20Judgment" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Footpads of Final Judgment</b></a></td><td>Füße</td><td>–</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Hunter%27s%20Trophy" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Hunter&#x27;s Trophy</b></a></td><td>Hals</td><td>–</td><td>–</td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Nightwarden%20Bindings" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Nightwarden Bindings</b></a></td><td>Handgelenke</td><td>Leder</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Quel%27Shalla%2C%20the%20Perfect%20Darkness" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Quel&#x27;Shalla, the Perfect Darkness</b></a></td><td>Einhand</td><td>–</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Signet%20of%20Darkhallow" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Signet of Darkhallow</b></a></td><td>Finger</td><td>–</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Sonya%27s%20Darkened%20Glaive" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Sonya&#x27;s Darkened Glaive</b></a></td><td>Einhand</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Talons%20of%20the%20Iron%20Raven" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Talons of the Iron Raven</b></a></td><td>Hände</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Waistguard%20of%20the%20Inexorable" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Waistguard of the Inexorable</b></a></td><td>Taille</td><td>–</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Warden%27s%20Resolve" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Warden&#x27;s Resolve</b></a></td><td>Brust</td><td>–</td><td>–</td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
-      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch).</p>
+      <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
       <div class="boss-navi"><a class="kachel" href="ravus-and-darlissa.html"><span>← Vorheriger Boss</span><b>Ravus und Darlissa</b></a><a class="kachel rechts" href="umbrinoth.html"><span>Nächster Boss →</span><b>Umbrinoth</b></a></div>
     </article>
     <aside class="boss-liste"><h3><a href="index.html">Barrow Deeps</a></h3>

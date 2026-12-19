@@ -30,3 +30,29 @@
   klasse.addEventListener("change", filtern);
   try { const k = localStorage.getItem("lv-klasse"); if (k) { klasse.value = k; filtern(); } } catch (e) {}
 })();
+
+// 🔍 Wowhead-Vorschau: lädt erst nach Zustimmung (Datenschutz), danach automatisch
+(function () {
+  if (!document.querySelector(".wh-link")) return;
+  const hinweis = document.querySelector(".wh-hinweis");
+  function laden() {
+    if (window.__whGeladen) return;
+    window.__whGeladen = true;
+    window.whTooltips = { colorLinks: true, iconizeLinks: true, renameLinks: false };
+    const s = document.createElement("script");
+    s.src = "https://wow.zamimg.com/js/tooltips.js";
+    s.onload = () => { try { window.$WowheadPower && window.$WowheadPower.refreshLinks(); } catch (e) {} };
+    document.head.appendChild(s);
+    if (hinweis) hinweis.hidden = true;
+  }
+  let an = false;
+  try { an = localStorage.getItem("lv-wowhead") === "1"; } catch (e) {}
+  if (an) laden();
+  else if (hinweis) {
+    hinweis.hidden = false;
+    document.getElementById("wh-an").addEventListener("click", () => {
+      try { localStorage.setItem("lv-wowhead", "1"); } catch (e) {}
+      laden();
+    });
+  }
+})();
