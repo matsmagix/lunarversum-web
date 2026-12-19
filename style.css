@@ -562,3 +562,24 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
   .boss-navi { grid-template-columns: 1fr; }
   .brotkrumen-pfad { margin-bottom: -40px; }
 }
+
+/* 🗺️ Aufstellungs-Skizzen */
+.legende { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 14px; font-size: .85rem; color: var(--leise); }
+.legende span { display: inline-flex; align-items: center; gap: 6px; }
+.legende i { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-style: normal; font-size: .68rem; font-weight: 800; color: #0a0c22; }
+.legende .lb { background: var(--akzent); color: #fff; }
+.legende .lz { background: rgba(239, 68, 68, .35); border: 1px solid rgba(239, 68, 68, .8); }
+.legende .ls { background: rgba(74, 222, 128, .15); border: 1px dashed rgba(74, 222, 128, .8); }
+.skizzen { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.skizze-karte { margin: 0; padding: 14px; border-radius: 16px; border: 1px solid var(--rand); background: var(--karte); }
+.skizze-karte figcaption { margin-bottom: 8px; }
+.skizze-karte p { margin: 10px 2px 0; color: var(--leise); font-size: .92rem; }
+.skizze { width: 100%; height: auto; display: block; border-radius: 12px; background: #080b1c; }
+.skizze .raum { fill: url(#raster); stroke: rgba(160, 175, 255, .28); stroke-width: 2; }
+.skizze .wand { stroke: rgba(232, 201, 143, .7); stroke-width: 5; stroke-linecap: round; }
+.skizze .ztext { font: 600 10px system-ui, sans-serif; fill: #e2e8f0; paint-order: stroke; stroke: #080b1c; stroke-width: 3px; }
+.skizze .ztext.gross { font-size: 11px; fill: #f4d99b; }
+.skizze .bname { font: 700 10.5px system-ui, sans-serif; fill: #fff; paint-order: stroke; stroke: #080b1c; stroke-width: 3px; }
+.skizze .pw, .skizze .pr, .skizze .pg, .skizze .pl { fill: none; stroke-width: 2.4; stroke-dasharray: 6 4; }
+.skizze .pw { stroke: #e2e8f0; } .skizze .pr { stroke: #f87171; } .skizze .pg { stroke: #4ade80; } .skizze .pl { stroke: #a78bfa; }
+.skizze .bossmk { filter: drop-shadow(0 0 8px rgba(255, 255, 255, .35)); }
