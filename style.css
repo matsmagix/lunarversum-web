@@ -360,3 +360,42 @@ a.kachel:hover .deko { animation-play-state: paused; }
 .player { aspect-ratio: 16 / 9; }
 .player iframe { width: 100%; height: 100%; border: 0; display: block; }
 @media (max-width: 560px) { .aktualisiert { width: 100%; margin-left: 0; } nav a[href="/#projekte"] { display: none; } }
+
+/* ============================================================
+   🙋 Über mich
+   ============================================================ */
+.profil { display: flex; align-items: center; gap: clamp(28px, 5vw, 64px); padding: clamp(48px, 8vw, 96px) 0 30px; }
+.profil-bild { position: relative; flex: none; width: clamp(170px, 22vw, 240px); aspect-ratio: 1; animation: schweben 8s ease-in-out infinite; }
+.profil-bild img { position: relative; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+  border: 4px solid #0b1026; box-shadow: 0 0 60px 10px rgba(139, 125, 255, .3), 0 20px 50px rgba(0, 0, 0, .55); }
+.profil-ring { position: absolute; inset: -12px; border-radius: 50%;
+  background: conic-gradient(from 0deg, #8b7dff, #5fd4ff, #e8c98f, #8b7dff); animation: kreisen 8s linear infinite; filter: blur(1px); opacity: .85; }
+.profil-ring::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--bg); }
+.profil-mond { position: absolute; right: 2%; bottom: 4%; width: 54px; height: 54px; display: grid; place-items: center; font-size: 28px;
+  border-radius: 50%; background: #0b1026; border: 3px solid #0b1026; box-shadow: 0 0 18px rgba(200, 210, 255, .45); }
+.profil h1 { font-family: Georgia, serif; font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.05; margin: 14px 0 14px; }
+.profil h1 span { background: linear-gradient(100deg, #cfd8ff, #9d8cff 55%, #5fd4ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.profil-text p { color: var(--leise); font-size: 1.12rem; max-width: 600px; margin: 0; }
+.profil-text p b { color: var(--text); }
+.profil > * { animation: auftauchen .8s cubic-bezier(.2, .7, .2, 1) both; }
+.profil-text { animation-delay: .12s; }
+.mini-kachel { min-height: 0; justify-content: flex-start; gap: 14px; }
+.mini-kachel h2 { font-size: 1.45rem; }
+.mini-icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 28px;
+  background: linear-gradient(135deg, rgba(139, 125, 255, .25), rgba(95, 212, 255, .15)); border: 1px solid var(--rand); transition: transform .3s; }
+a.mini-kachel:hover .mini-icon { transform: rotate(-8deg) scale(1.08); }
+.kontakt-karte { padding: 28px; border-radius: 18px; border: 1px solid var(--rand);
+  background: radial-gradient(500px 220px at 100% 0%, rgba(139, 125, 255, .2), transparent 70%), var(--karte); }
+.kontakt-karte p { margin: 0 0 16px; color: var(--leise); }
+.kontakt-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; }
+.kontakt-knoepfe a:hover { text-decoration: none; }
+/* Foto auf der Über-mich-Kachel der Startseite */
+.ueber-foto { position: absolute; right: 28px; top: 28px; width: 84px; height: 84px; border-radius: 50%; object-fit: cover; z-index: -1;
+  border: 3px solid #1c1a36; box-shadow: 0 0 0 2px rgba(232, 201, 143, .35), 0 0 30px rgba(232, 201, 143, .2); transition: transform .3s; }
+a.kachel:hover .ueber-foto { transform: scale(1.06) rotate(-3deg); }
+.ueber-kachel h2, .ueber-kachel p { padding-right: 96px; }
+@media (max-width: 700px) {
+  .profil { flex-direction: column; text-align: center; }
+  .profil .held-pillen { justify-content: center; margin-left: auto; margin-right: auto; }
+  .profil-text p { margin: 0 auto; }
+}

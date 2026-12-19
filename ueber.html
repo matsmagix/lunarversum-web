@@ -4,29 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Über mich – Lunarversum</title>
+  <meta name="description" content="Wer hinter dem Lunarversum steckt: Mats, Entwickler des Discord-Bots fuechslein.">
   <meta name="theme-color" content="#050812">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<span class="sternschnuppe"></span><span class="sternschnuppe"></span><span class="sternschnuppe"></span>
 <header>
   <a class="logo" href="/"><span class="mini-mond"></span>Lunarversum</a>
   <nav><a href="/">Start</a><a href="/#projekte">Projekte</a><a href="twitch.html">Twitch</a><a class="aktiv" href="ueber.html">Über mich</a></nav>
 </header>
-<main>
-  <div class="text">
-    <h1>Über mich</h1>
-    <!-- ✏️ Diesen Text kannst du frei anpassen -->
-    <p>Hi, ich bin <b>Mats</b> 👋 Das Lunarversum ist mein Zuhause im Netz für alle meine Projekte.</p>
-    <p>Mein erstes Projekt hier ist <a href="https://bot.lunarversum.de">fuechslein</a>, ein Discord-Bot für die
-       Community auf meinem Server – weitere Projekte folgen.</p>
 
-    <h2>Kontakt</h2>
-    <p>E-Mail: <a href="mailto:mathias.roehrig@googlemail.com">mathias.roehrig@googlemail.com</a></p>
-    <!-- Optional, z. B.: <p>Discord: <a href="https://discord.gg/DEIN-LINK">Fuchsbau beitreten</a></p> -->
-    <!-- Optional, z. B.: <p>GitHub: <a href="https://github.com/matsmagix">matsmagix</a></p> -->
+<main>
+  <!-- ===== Profil ===== -->
+  <section class="profil">
+    <div class="profil-bild">
+      <div class="profil-ring"></div>
+      <img src="mats.jpg" alt="Foto von Mats" width="240" height="240">
+      <span class="profil-mond">🌙</span>
+    </div>
+    <div class="profil-text">
+      <div class="vorzeile">Über mich</div>
+      <h1>Hi, ich bin <span>Mats</span> 👋</h1>
+      <!-- ✏️ Diesen Text kannst du frei anpassen -->
+      <p>Das Lunarversum ist mein kleines Zuhause im Netz. Hier sammle ich alles, woran ich baue – angefangen
+        mit meinem Discord-Bot <b>fuechslein</b>. Weitere Projekte sind schon in Planung.</p>
+      <div class="held-pillen">
+        <span class="pille">📍 Osthessen</span>
+        <span class="pille">🦊 Entwickler von fuechslein</span>
+        <span class="pille">📺 Twitch-Zuschauer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Was ich mache ===== -->
+  <div class="abschnitt-titel">✨ Was ich mache</div>
+  <div class="kacheln">
+    <a class="kachel drittel mini-kachel" href="https://bot.lunarversum.de">
+      <div class="mini-icon">🦊</div>
+      <div><h2>Discord-Bot <span class="pfeil">→</span></h2>
+        <p>fuechslein bringt KI-Chat, Spiele, Level, Radio und vieles mehr auf Discord-Server.</p></div>
+    </a>
+    <a class="kachel drittel mini-kachel" href="/">
+      <div class="mini-icon">🌙</div>
+      <div><h2>Lunarversum <span class="pfeil">→</span></h2>
+        <p>Diese Webseite – mein Portal, auf dem alle Projekte zusammenkommen.</p></div>
+    </a>
+    <a class="kachel drittel mini-kachel" href="twitch.html">
+      <div class="mini-icon">📺</div>
+      <div><h2>Twitch-Tipps <span class="pfeil">→</span></h2>
+        <p>Kanäle, die ich selbst gerne schaue – mit Live-Anzeige.</p></div>
+    </a>
+  </div>
+
+  <!-- ===== Kontakt ===== -->
+  <div class="abschnitt-titel" id="kontakt">💬 Kontakt</div>
+  <div class="kontakt-karte">
+    <p>Fragen zum Bot, Ideen oder einfach Hallo sagen? Schreib mir gern!</p>
+    <div class="kontakt-knoepfe">
+      <a class="knopf-haupt" href="mailto:mathias.roehrig@googlemail.com">✉️ E-Mail schreiben</a>
+      <a class="knopf-leise" href="https://github.com/matsmagix" target="_blank" rel="noopener">💻 GitHub</a>
+      <!-- ✏️ Optional – Link eintragen und die Zeile einkommentieren:
+      <a class="knopf-leise" href="https://discord.gg/DEIN-LINK" target="_blank" rel="noopener">🎮 Discord-Server</a>
+      <a class="knopf-leise" href="https://www.twitch.tv/DEIN-NAME" target="_blank" rel="noopener">📺 Mein Twitch</a>
+      -->
+    </div>
   </div>
 </main>
-<footer><a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a></footer>
+
+<footer>
+  <a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a>
+  <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
+</footer>
+<script src="effekte.js"></script>
 </body>
 </html>
