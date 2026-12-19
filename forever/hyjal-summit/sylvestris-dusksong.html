@@ -79,27 +79,44 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
+      <div class="char-box">
+        <form class="char-form">
+          <span class="char-label">⚔️ Vergleich mit deinem Charakter:</span>
+          <input id="char-name" placeholder="Vorname" maxlength="12" autocomplete="off" aria-label="Vorname">
+          <input id="char-nachname" placeholder="Nachname" maxlength="12" autocomplete="off" aria-label="Nachname">
+          <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
+          <button type="submit" class="knopf-haupt klein">Vergleichen</button>
+        </form>
+        <div class="char-info" hidden>
+          <span class="char-titel"></span>
+          <label>Spezialisierung: <select id="char-spec"></select></label>
+          <button type="button" class="knopf-leise klein" id="char-neu" title="Ausrüstung neu laden">↻</button>
+          <button type="button" class="knopf-leise klein" id="char-weg" title="Charakter entfernen">✕</button>
+          <p class="char-erklaerung">Spalte „Für dich“: Schätzung nach den Werten deiner Spezialisierung, kein Simulator. Verzauberungen und Set-Boni zählen nicht. Tipp: Klick auf eine Zeile zeigt den Vergleich im Detail.</p>
+        </div>
+        <p class="char-meldung" hidden></p>
+      </div>
       <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
         <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
-      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278296" target="_blank" rel="noopener"><b>Aerieguard Breastplate</b></a></td><td>Brust</td><td>Platte</td><td>65</td></tr>
-        <tr data-kat="cloth" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278272" target="_blank" rel="noopener"><b>Belt of Restorative Gales</b></a></td><td>Taille</td><td>Stoff</td><td>65</td></tr>
-        <tr data-kat="mail" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278275" target="_blank" rel="noopener"><b>Cuirass of the Broken Oath</b></a></td><td>Brust</td><td>Kette</td><td>65</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278294" target="_blank" rel="noopener"><b>Dusksong Dungarees</b></a></td><td>Beine</td><td>Leder</td><td>65</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=18203" target="_blank" rel="noopener"><b>Eskhandar&#x27;s Right Claw</b></a></td><td>Waffenhand</td><td>Faustwaffe</td><td>65</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278219" target="_blank" rel="noopener"><b>Featherstorm Longbow</b></a></td><td>Distanz</td><td>Bogen</td><td>65</td></tr>
-        <tr data-kat="mail" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278295" target="_blank" rel="noopener"><b>Girdle of Soothing Winds</b></a></td><td>Taille</td><td>Kette</td><td>65</td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278537" target="_blank" rel="noopener"><b>Great-Horn Gauntlets</b></a></td><td>Hände</td><td>Platte</td><td>65</td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278277" target="_blank" rel="noopener"><b>Huntmaster&#x27;s Gauntlets</b></a></td><td>Hände</td><td>Platte</td><td>65</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278278" target="_blank" rel="noopener"><b>Libram of the Wild Sky</b></a></td><td>Relikt</td><td>Buchband</td><td>65</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278547" target="_blank" rel="noopener"><b>Nighthunt Signet</b></a></td><td>Finger</td><td>–</td><td>65</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278273" target="_blank" rel="noopener"><b>Roostkeeper&#x27;s Visage</b></a></td><td>Kopf</td><td>Leder</td><td>65</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278546" target="_blank" rel="noopener"><b>Shockseed Amulet</b></a></td><td>Hals</td><td>–</td><td>65</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278298" target="_blank" rel="noopener"><b>Skywarden Pendant</b></a></td><td>Hals</td><td>–</td><td>65</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278220" target="_blank" rel="noopener"><b>Stormwraith&#x27;s Talon</b></a></td><td>Einhand</td><td>Faustwaffe</td><td>65</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278274" target="_blank" rel="noopener"><b>Summitrider Footpads</b></a></td><td>Füße</td><td>Leder</td><td>65</td></tr>
-        <tr data-kat="cloth" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278280" target="_blank" rel="noopener"><b>Tempestwing Circlet</b></a></td><td>Kopf</td><td>Stoff</td><td>65</td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278297" target="_blank" rel="noopener"><b>Thundercrest Pauldrons</b></a></td><td>Schulter</td><td>Platte</td><td>65</td></tr>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th><th class="du">Für dich</th></tr></thead><tbody>
+        <tr data-kat="plate" data-gruppe="" data-id="278296"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278296" target="_blank" rel="noopener"><b>Aerieguard Breastplate</b></a></td><td>Brust</td><td>Platte</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278272"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278272" target="_blank" rel="noopener"><b>Belt of Restorative Gales</b></a></td><td>Taille</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278275"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278275" target="_blank" rel="noopener"><b>Cuirass of the Broken Oath</b></a></td><td>Brust</td><td>Kette</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278294"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278294" target="_blank" rel="noopener"><b>Dusksong Dungarees</b></a></td><td>Beine</td><td>Leder</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="18203"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=18203" target="_blank" rel="noopener"><b>Eskhandar&#x27;s Right Claw</b></a></td><td>Waffenhand</td><td>Faustwaffe</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278219"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278219" target="_blank" rel="noopener"><b>Featherstorm Longbow</b></a></td><td>Distanz</td><td>Bogen</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278295"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278295" target="_blank" rel="noopener"><b>Girdle of Soothing Winds</b></a></td><td>Taille</td><td>Kette</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278537"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278537" target="_blank" rel="noopener"><b>Great-Horn Gauntlets</b></a></td><td>Hände</td><td>Platte</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278277"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278277" target="_blank" rel="noopener"><b>Huntmaster&#x27;s Gauntlets</b></a></td><td>Hände</td><td>Platte</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278278"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278278" target="_blank" rel="noopener"><b>Libram of the Wild Sky</b></a></td><td>Relikt</td><td>Buchband</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278547"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278547" target="_blank" rel="noopener"><b>Nighthunt Signet</b></a></td><td>Finger</td><td>–</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278273"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278273" target="_blank" rel="noopener"><b>Roostkeeper&#x27;s Visage</b></a></td><td>Kopf</td><td>Leder</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278546"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278546" target="_blank" rel="noopener"><b>Shockseed Amulet</b></a></td><td>Hals</td><td>–</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278298"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278298" target="_blank" rel="noopener"><b>Skywarden Pendant</b></a></td><td>Hals</td><td>–</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278220"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278220" target="_blank" rel="noopener"><b>Stormwraith&#x27;s Talon</b></a></td><td>Einhand</td><td>Faustwaffe</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278274"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278274" target="_blank" rel="noopener"><b>Summitrider Footpads</b></a></td><td>Füße</td><td>Leder</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278280"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278280" target="_blank" rel="noopener"><b>Tempestwing Circlet</b></a></td><td>Kopf</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278297"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278297" target="_blank" rel="noopener"><b>Thundercrest Pauldrons</b></a></td><td>Schulter</td><td>Platte</td><td>65</td><td class="du"></td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
       <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
@@ -135,5 +152,6 @@
 </footer>
 <script src="../../effekte.js"></script>
 <script src="../../beute.js"></script>
+<script src="../../vergleich.js"></script>
 </body>
 </html>

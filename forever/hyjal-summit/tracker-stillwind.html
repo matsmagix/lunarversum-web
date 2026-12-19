@@ -79,17 +79,34 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
+      <div class="char-box">
+        <form class="char-form">
+          <span class="char-label">⚔️ Vergleich mit deinem Charakter:</span>
+          <input id="char-name" placeholder="Vorname" maxlength="12" autocomplete="off" aria-label="Vorname">
+          <input id="char-nachname" placeholder="Nachname" maxlength="12" autocomplete="off" aria-label="Nachname">
+          <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
+          <button type="submit" class="knopf-haupt klein">Vergleichen</button>
+        </form>
+        <div class="char-info" hidden>
+          <span class="char-titel"></span>
+          <label>Spezialisierung: <select id="char-spec"></select></label>
+          <button type="button" class="knopf-leise klein" id="char-neu" title="Ausrüstung neu laden">↻</button>
+          <button type="button" class="knopf-leise klein" id="char-weg" title="Charakter entfernen">✕</button>
+          <p class="char-erklaerung">Spalte „Für dich“: Schätzung nach den Werten deiner Spezialisierung, kein Simulator. Verzauberungen und Set-Boni zählen nicht. Tipp: Klick auf eine Zeile zeigt den Vergleich im Detail.</p>
+        </div>
+        <p class="char-meldung" hidden></p>
+      </div>
       <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
         <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
-      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
-        <tr data-kat="tier" data-gruppe="Harbinger"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279042" target="_blank" rel="noopener"><b>Corrupted Boots of the Harbinger</b></a></td><td>Füße</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>65</td></tr>
-        <tr data-kat="tier" data-gruppe="Sentinel"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279041" target="_blank" rel="noopener"><b>Corrupted Boots of the Sentinel</b></a></td><td>Füße</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>65</td></tr>
-        <tr data-kat="tier" data-gruppe="Warden"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279040" target="_blank" rel="noopener"><b>Corrupted Boots of the Warden</b></a></td><td>Füße</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>65</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278412" target="_blank" rel="noopener"><b>Cloak of the Unerring</b></a></td><td>Rücken</td><td>–</td><td>65</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278390" target="_blank" rel="noopener"><b>Godhunter Grips</b></a></td><td>Hände</td><td>Leder</td><td>65</td></tr>
-        <tr data-kat="mail" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278410" target="_blank" rel="noopener"><b>Spaulders of the King&#x27;s Hunt</b></a></td><td>Schulter</td><td>Kette</td><td>65</td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=16665" target="_blank" rel="noopener"><b>Tome of Tranquilizing Shot</b></a></td><td>Buch (Jäger)</td><td>Quest</td><td>60</td></tr>
-        <tr data-kat="cloth" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278389" target="_blank" rel="noopener"><b>Wildweave Pants</b></a></td><td>Beine</td><td>Stoff</td><td>65</td></tr>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th><th class="du">Für dich</th></tr></thead><tbody>
+        <tr data-kat="tier" data-gruppe="Harbinger" data-id="279042"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279042" target="_blank" rel="noopener"><b>Corrupted Boots of the Harbinger</b></a></td><td>Füße</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="tier" data-gruppe="Sentinel" data-id="279041"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279041" target="_blank" rel="noopener"><b>Corrupted Boots of the Sentinel</b></a></td><td>Füße</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="tier" data-gruppe="Warden" data-id="279040"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279040" target="_blank" rel="noopener"><b>Corrupted Boots of the Warden</b></a></td><td>Füße</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278412"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278412" target="_blank" rel="noopener"><b>Cloak of the Unerring</b></a></td><td>Rücken</td><td>–</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278390"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278390" target="_blank" rel="noopener"><b>Godhunter Grips</b></a></td><td>Hände</td><td>Leder</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278410"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278410" target="_blank" rel="noopener"><b>Spaulders of the King&#x27;s Hunt</b></a></td><td>Schulter</td><td>Kette</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="sonst" data-gruppe="" data-id="16665"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=16665" target="_blank" rel="noopener"><b>Tome of Tranquilizing Shot</b></a></td><td>Buch (Jäger)</td><td>Quest</td><td>60</td><td class="du"></td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278389"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278389" target="_blank" rel="noopener"><b>Wildweave Pants</b></a></td><td>Beine</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
       <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
@@ -125,5 +142,6 @@
 </footer>
 <script src="../../effekte.js"></script>
 <script src="../../beute.js"></script>
+<script src="../../vergleich.js"></script>
 </body>
 </html>

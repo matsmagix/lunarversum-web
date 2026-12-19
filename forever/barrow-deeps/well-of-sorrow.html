@@ -74,20 +74,37 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
+      <div class="char-box">
+        <form class="char-form">
+          <span class="char-label">⚔️ Vergleich mit deinem Charakter:</span>
+          <input id="char-name" placeholder="Vorname" maxlength="12" autocomplete="off" aria-label="Vorname">
+          <input id="char-nachname" placeholder="Nachname" maxlength="12" autocomplete="off" aria-label="Nachname">
+          <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
+          <button type="submit" class="knopf-haupt klein">Vergleichen</button>
+        </form>
+        <div class="char-info" hidden>
+          <span class="char-titel"></span>
+          <label>Spezialisierung: <select id="char-spec"></select></label>
+          <button type="button" class="knopf-leise klein" id="char-neu" title="Ausrüstung neu laden">↻</button>
+          <button type="button" class="knopf-leise klein" id="char-weg" title="Charakter entfernen">✕</button>
+          <p class="char-erklaerung">Spalte „Für dich“: Schätzung nach den Werten deiner Spezialisierung, kein Simulator. Verzauberungen und Set-Boni zählen nicht. Tipp: Klick auf eine Zeile zeigt den Vergleich im Detail.</p>
+        </div>
+        <p class="char-meldung" hidden></p>
+      </div>
       <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
         <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
-      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
-        <tr data-kat="cloth" data-gruppe="" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <a class="wh-link" href="https://www.wowhead.com/forever/item=279495" target="_blank" rel="noopener"><b>Leggings of Overwhelming Power</b></a></td><td>Beine</td><td>Stoff</td><td>75</td></tr>
-        <tr data-kat="mail" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278931" target="_blank" rel="noopener"><b>Breastplate of the Drowned Moon</b></a></td><td>Brust</td><td>Kette</td><td>68</td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=277178" target="_blank" rel="noopener"><b>Corrupted Sorrowful Shard</b></a></td><td>Brosche (Splitter)</td><td>Quest</td><td>–</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278661" target="_blank" rel="noopener"><b>Hexcalibur</b></a></td><td>Zweihand</td><td>Schwert</td><td>70</td></tr>
-        <tr data-kat="cloth" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Manaflow%20Bracers" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Manaflow Bracers</b></a></td><td>Handgelenke</td><td>Stoff</td><td>68</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Moonmist%20Mask" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Moonmist Mask</b></a></td><td>Kopf</td><td>Leder</td><td>68</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278927" target="_blank" rel="noopener"><b>Purified Loop</b></a></td><td>Finger</td><td>–</td><td>68</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278933" target="_blank" rel="noopener"><b>Riptide Pendant</b></a></td><td>Hals</td><td>–</td><td>68</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278667" target="_blank" rel="noopener"><b>Sorrow&#x27;s Reflection</b></a></td><td>Distanz</td><td>Zauberstab</td><td>70</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Stillwater%20Striders" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Stillwater Striders</b></a></td><td>Füße</td><td>Leder</td><td>68</td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278932" target="_blank" rel="noopener"><b>Undertow Legplates</b></a></td><td>Beine</td><td>Platte</td><td>68</td></tr>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th><th class="du">Für dich</th></tr></thead><tbody>
+        <tr data-kat="cloth" data-gruppe="" data-id="279495" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <a class="wh-link" href="https://www.wowhead.com/forever/item=279495" target="_blank" rel="noopener"><b>Leggings of Overwhelming Power</b></a></td><td>Beine</td><td>Stoff</td><td>75</td><td class="du"></td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278931"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278931" target="_blank" rel="noopener"><b>Breastplate of the Drowned Moon</b></a></td><td>Brust</td><td>Kette</td><td>68</td><td class="du"></td></tr>
+        <tr data-kat="sonst" data-gruppe="" data-id="277178"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=277178" target="_blank" rel="noopener"><b>Corrupted Sorrowful Shard</b></a></td><td>Brosche (Splitter)</td><td>Quest</td><td>–</td><td class="du"></td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278661"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278661" target="_blank" rel="noopener"><b>Hexcalibur</b></a></td><td>Zweihand</td><td>Schwert</td><td>70</td><td class="du"></td></tr>
+        <tr data-kat="cloth" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Manaflow%20Bracers" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Manaflow Bracers</b></a></td><td>Handgelenke</td><td>Stoff</td><td>68</td><td class="du"></td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Moonmist%20Mask" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Moonmist Mask</b></a></td><td>Kopf</td><td>Leder</td><td>68</td><td class="du"></td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278927"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278927" target="_blank" rel="noopener"><b>Purified Loop</b></a></td><td>Finger</td><td>–</td><td>68</td><td class="du"></td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278933"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278933" target="_blank" rel="noopener"><b>Riptide Pendant</b></a></td><td>Hals</td><td>–</td><td>68</td><td class="du"></td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278667"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278667" target="_blank" rel="noopener"><b>Sorrow&#x27;s Reflection</b></a></td><td>Distanz</td><td>Zauberstab</td><td>70</td><td class="du"></td></tr>
+        <tr data-kat="leather" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Stillwater%20Striders" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Stillwater Striders</b></a></td><td>Füße</td><td>Leder</td><td>68</td><td class="du"></td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278932"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278932" target="_blank" rel="noopener"><b>Undertow Legplates</b></a></td><td>Beine</td><td>Platte</td><td>68</td><td class="du"></td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
       <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
@@ -117,5 +134,6 @@
 </footer>
 <script src="../../effekte.js"></script>
 <script src="../../beute.js"></script>
+<script src="../../vergleich.js"></script>
 </body>
 </html>

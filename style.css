@@ -553,7 +553,7 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .boss-liste a.aktiv { background: rgba(139, 125, 255, .2); color: var(--text); }
 .boss-liste img { width: 30px; height: 30px; flex: none; }
 @media (max-width: 960px) {
-  .guide-raster { grid-template-columns: 1fr; }
+  .guide-raster { grid-template-columns: minmax(0, 1fr); }
   .boss-liste { position: static; }
   .rollen { grid-template-columns: 1fr; }
 }
@@ -570,7 +570,7 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .legende .lb { background: var(--akzent); color: #fff; }
 .legende .lz { background: rgba(239, 68, 68, .35); border: 1px solid rgba(239, 68, 68, .8); }
 .legende .ls { background: rgba(74, 222, 128, .15); border: 1px dashed rgba(74, 222, 128, .8); }
-.skizzen { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.skizzen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px; }
 .skizze-karte { margin: 0; padding: 14px; border-radius: 16px; border: 1px solid var(--rand); background: var(--karte); }
 .skizze-karte figcaption { margin-bottom: 8px; }
 .skizze-karte p { margin: 10px 2px 0; color: var(--leise); font-size: .92rem; }
@@ -641,3 +641,31 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .beute-tabelle a.wh-link { color: var(--text); }
 .beute-tabelle a.wh-link:hover { color: #c9b8ff; }
 .beute-tabelle a.wh-suche { color: var(--text); text-decoration: underline dotted rgba(255,255,255,.3); }
+
+/* ⚔️ Ausrüstungs-Vergleich */
+.char-box { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(139, 125, 255, .35);
+  background: linear-gradient(120deg, rgba(139, 125, 255, .10), rgba(95, 212, 255, .05)); }
+.char-form, .char-info { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.char-form[hidden], .char-info[hidden] { display: none; }
+.char-label { font-weight: 600; margin-right: 4px; }
+.char-box input, .char-box select { background: #0f1430; color: var(--text); border: 1px solid var(--rand); border-radius: 10px; padding: 7px 10px; font: inherit; }
+.char-box input { width: 130px; }
+.knopf-haupt.klein { padding: 7px 16px; font-size: .9rem; }
+.char-titel { font-weight: 700; margin-right: 6px; }
+.char-info label { color: var(--leise); font-size: .9rem; }
+.char-erklaerung { flex-basis: 100%; margin: 4px 0 0; font-size: .82rem; color: var(--leise); }
+.char-meldung { margin: 8px 0 0; font-size: .9rem; color: var(--leise); }
+.char-meldung.fehler { color: #ff9a9a; }
+.beute-tabelle .du { display: none; }
+.beute-tabelle.mit-du .du { display: table-cell; white-space: nowrap; }
+.du-wert { font-weight: 700; padding: 2px 8px; border-radius: 999px; font-size: .88rem; }
+.du-wert.gruen { color: #7ef0a8; background: rgba(60, 200, 120, .14); }
+.du-wert.rot { color: #ff9a9a; background: rgba(255, 90, 90, .12); }
+.du-wert.grau { color: var(--leise); }
+.beute-tabelle tr.klickbar { cursor: pointer; }
+.beute-tabelle tr.klickbar:hover td { background: rgba(139, 125, 255, .07); }
+.beute-tabelle tr.du-detail td { background: rgba(139, 125, 255, .08); font-size: .9rem; line-height: 1.7; }
+.du-detail .plus { color: #7ef0a8; }
+.du-detail .minus { color: #ff9a9a; }
+.char-box input, .char-box select { box-sizing: border-box; min-width: 0; }
+@media (max-width: 640px) { .char-box input { width: calc(50% - 4px); flex: 1 1 calc(50% - 4px); } .char-label { flex-basis: 100%; } }

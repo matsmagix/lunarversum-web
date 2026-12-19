@@ -78,20 +78,37 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
+      <div class="char-box">
+        <form class="char-form">
+          <span class="char-label">⚔️ Vergleich mit deinem Charakter:</span>
+          <input id="char-name" placeholder="Vorname" maxlength="12" autocomplete="off" aria-label="Vorname">
+          <input id="char-nachname" placeholder="Nachname" maxlength="12" autocomplete="off" aria-label="Nachname">
+          <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
+          <button type="submit" class="knopf-haupt klein">Vergleichen</button>
+        </form>
+        <div class="char-info" hidden>
+          <span class="char-titel"></span>
+          <label>Spezialisierung: <select id="char-spec"></select></label>
+          <button type="button" class="knopf-leise klein" id="char-neu" title="Ausrüstung neu laden">↻</button>
+          <button type="button" class="knopf-leise klein" id="char-weg" title="Charakter entfernen">✕</button>
+          <p class="char-erklaerung">Spalte „Für dich“: Schätzung nach den Werten deiner Spezialisierung, kein Simulator. Verzauberungen und Set-Boni zählen nicht. Tipp: Klick auf eine Zeile zeigt den Vergleich im Detail.</p>
+        </div>
+        <p class="char-meldung" hidden></p>
+      </div>
       <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
         <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
-      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
-        <tr data-kat="cloth" data-gruppe="" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <a class="wh-link" href="https://www.wowhead.com/forever/item=278505" target="_blank" rel="noopener"><b>Shackles of Lost Sisters</b></a></td><td>Handgelenke</td><td>Stoff</td><td>75</td></tr>
-        <tr data-kat="tier" data-gruppe="Harbinger"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279030" target="_blank" rel="noopener"><b>Corrupted Pauldrons of the Harbinger</b></a></td><td>Schulter</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>65</td></tr>
-        <tr data-kat="tier" data-gruppe="Sentinel"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279029" target="_blank" rel="noopener"><b>Corrupted Pauldrons of the Sentinel</b></a></td><td>Schulter</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>65</td></tr>
-        <tr data-kat="tier" data-gruppe="Warden"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279028" target="_blank" rel="noopener"><b>Corrupted Pauldrons of the Warden</b></a></td><td>Schulter</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>65</td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278474" target="_blank" rel="noopener"><b>Legplates of Mourning</b></a></td><td>Beine</td><td>Platte</td><td>65</td></tr>
-        <tr data-kat="mail" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278450" target="_blank" rel="noopener"><b>Phantomspeaker Mask</b></a></td><td>Kopf</td><td>Kette</td><td>65</td></tr>
-        <tr data-kat="cloth" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278463" target="_blank" rel="noopener"><b>Shriekstep Slippers</b></a></td><td>Füße</td><td>Stoff</td><td>65</td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278229" target="_blank" rel="noopener"><b>Soulrip Staff</b></a></td><td>Zweihand</td><td>Stab</td><td>65</td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278449" target="_blank" rel="noopener"><b>Tunic of the Restless</b></a></td><td>Brust</td><td>Leder</td><td>65</td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278445" target="_blank" rel="noopener"><b>Vambraces of Bound Spirit</b></a></td><td>Handgelenke</td><td>Platte</td><td>65</td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278453" target="_blank" rel="noopener"><b>Whisperchain Amulet</b></a></td><td>Hals</td><td>–</td><td>65</td></tr>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th><th class="du">Für dich</th></tr></thead><tbody>
+        <tr data-kat="cloth" data-gruppe="" data-id="278505" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <a class="wh-link" href="https://www.wowhead.com/forever/item=278505" target="_blank" rel="noopener"><b>Shackles of Lost Sisters</b></a></td><td>Handgelenke</td><td>Stoff</td><td>75</td><td class="du"></td></tr>
+        <tr data-kat="tier" data-gruppe="Harbinger" data-id="279030"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279030" target="_blank" rel="noopener"><b>Corrupted Pauldrons of the Harbinger</b></a></td><td>Schulter</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="tier" data-gruppe="Sentinel" data-id="279029"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279029" target="_blank" rel="noopener"><b>Corrupted Pauldrons of the Sentinel</b></a></td><td>Schulter</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="tier" data-gruppe="Warden" data-id="279028"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279028" target="_blank" rel="noopener"><b>Corrupted Pauldrons of the Warden</b></a></td><td>Schulter</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278474"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278474" target="_blank" rel="noopener"><b>Legplates of Mourning</b></a></td><td>Beine</td><td>Platte</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278450"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278450" target="_blank" rel="noopener"><b>Phantomspeaker Mask</b></a></td><td>Kopf</td><td>Kette</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278463"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278463" target="_blank" rel="noopener"><b>Shriekstep Slippers</b></a></td><td>Füße</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278229"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278229" target="_blank" rel="noopener"><b>Soulrip Staff</b></a></td><td>Zweihand</td><td>Stab</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278449"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278449" target="_blank" rel="noopener"><b>Tunic of the Restless</b></a></td><td>Brust</td><td>Leder</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278445"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278445" target="_blank" rel="noopener"><b>Vambraces of Bound Spirit</b></a></td><td>Handgelenke</td><td>Platte</td><td>65</td><td class="du"></td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278453"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278453" target="_blank" rel="noopener"><b>Whisperchain Amulet</b></a></td><td>Hals</td><td>–</td><td>65</td><td class="du"></td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
       <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
@@ -127,5 +144,6 @@
 </footer>
 <script src="../../effekte.js"></script>
 <script src="../../beute.js"></script>
+<script src="../../vergleich.js"></script>
 </body>
 </html>
