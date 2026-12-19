@@ -188,7 +188,7 @@
       speichern();
       specsFuellen();
       const k = KLASSEN[char.klasse];
-      $(".char-titel").textContent = `${char.name} · ${k ? k.de : char.klasse || "?"} · Stufe ${char.stufe || "?"}`;
+      $(".char-titel").textContent = `${char.name} · ${k ? k.de : char.klasse || "?"} · Stufe ${char.stufe || "?"}` + (char.regelsatz ? ` · ${char.regelsatz}` : "") + ` · ${(char.region || "eu").toUpperCase()}`;
       form.hidden = true; info.hidden = false;
       zeigeMeldung("");
       const filter = document.querySelector(".klasse-filter");
