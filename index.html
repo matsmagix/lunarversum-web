@@ -22,7 +22,7 @@
 <body>
 <span class="sternschnuppe"></span><span class="sternschnuppe"></span><span class="sternschnuppe"></span>
 <header>
-  <a class="logo" href="/"><span class="mini-mond"></span>Lunarversum</a>
+  <a class="logo" href="/"><span class="mini-mond" data-mondphase="klein"></span>Lunarversum</a>
   <nav>
     <a class="aktiv" href="/">Start</a>
     <a href="#projekte">Projekte</a>
@@ -34,7 +34,7 @@
 <main>
   <section class="held">
     <div class="mond-buehne">
-      <div class="mond" id="mond" role="button" tabindex="0" aria-label="Mondphase wechseln"><div class="oberflaeche"></div><div class="phase" id="phase"></div></div>
+      <div class="mond" id="mond" data-mondphase="gross" role="button" tabindex="0" aria-label="Mondphase wechseln"><div class="oberflaeche"></div></div>
       <div class="umlaufbahn"><span class="trabant"></span></div>
     </div>
     <div class="vorzeile">Mats' Projekte</div>
@@ -51,7 +51,7 @@
   <div class="kacheln">
     <!-- ===== Discord-Bot ===== -->
     <a class="kachel gross discord-kachel" href="https://bot.lunarversum.de">
-      <div class="deko"><img class="avatar" src="https://bot.lunarversum.de/avatar.png" alt="" onerror="this.style.display='none'"></div>
+      <div class="deko" data-mondphase="mittel"><img class="avatar" src="https://bot.lunarversum.de/avatar.png" alt="" onerror="this.style.display='none'"></div>
       <div class="inhalt">
         <h2>fuechslein <span class="pfeil">→</span></h2>
         <p>Mein Discord-Bot mit KI-Chat, vier Welten, Level &amp; Münzen, Spielen, Radio, Events und Dashboard.</p>

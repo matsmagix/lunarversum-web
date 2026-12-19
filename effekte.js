@@ -35,20 +35,61 @@
   const pille = document.getElementById("mondphase");
   if (pille) pille.textContent = `${heute[0]} Heute: ${heute[1]} · ${hell} % beleuchtet`;
 
-  // Dunkle Scheibe verschieben: t = 0..1 (0/1 = Neumond, 0.5 = Vollmond)
-  const phase = document.getElementById("phase");
-  function phaseZeigen(t) {
-    if (!phase) return;
-    const x = t <= 0.5 ? -t * 2 * 104 : (1 - t) * 2 * 104;     // Prozent der Mondbreite
-    phase.style.setProperty("--phase", (Math.abs(x) > 103 ? (x < 0 ? -140 : 140) : x) + "%");
+  // ---------- Mondschatten: echter Verlauf mit Sichel/Halbmond/Dreiviertelmond ----------
+  // t = 0..1 (0/1 = Neumond, 0.25 = erstes Viertel, 0.5 = Vollmond, 0.75 = letztes Viertel)
+  function schattenPfad(t) {
+    t = ((t % 1) + 1) % 1;
+    const rx = Math.abs(Math.cos(2 * Math.PI * t)) * 50;
+    if (Math.abs(t - 0.5) < 0.004) return "";                       // Vollmond: kein Schatten
+    if (t < 0.5) {                                                  // zunehmend: Schatten links
+      const s = t < 0.25 ? 0 : 1;
+      return `M50,0 A50,50 0 0 0 50,100 A${rx.toFixed(2)},50 0 0 ${s} 50,0 Z`;
+    }
+    const s = t < 0.75 ? 0 : 1;                                     // abnehmend: Schatten rechts
+    return `M50,0 A50,50 0 0 1 50,100 A${rx.toFixed(2)},50 0 0 ${s} 50,0 Z`;
   }
+  const NS = "http://www.w3.org/2000/svg";
+  const schatten = [];
+  document.querySelectorAll("[data-mondphase]").forEach((ziel, i) => {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("class", "mondschatten");
+    svg.setAttribute("aria-hidden", "true");
+    const weich = ziel.dataset.mondphase === "gross" ? 1.6 : 0.8;
+    svg.innerHTML = `<defs><filter id="weich${i}" x="-10%" y="-10%" width="120%" height="120%">` +
+      `<feGaussianBlur stdDeviation="${weich}"/></filter></defs>` +
+      `<path filter="url(#weich${i})" fill="rgba(6,9,24,.9)"/>`;
+    ziel.insertBefore(svg, ziel.firstChild);
+    schatten.push(svg.querySelector("path"));
+  });
+  let aktuellT = 0.5;
+  function phaseSetzen(t) {
+    const d = schattenPfad(t);
+    schatten.forEach((p) => p.setAttribute("d", d));
+    aktuellT = t;
+  }
+  function phaseZeigen(ziel, dauer = 1400) {
+    if (ruhig || !dauer) { phaseSetzen(ziel); return; }
+    const start = aktuellT, weg = ((ziel - start) % 1 + 1) % 1;     // immer vorwärts durch die Phasen
+    const t0 = performance.now();
+    function schritt(jetzt) {
+      const f = Math.min(1, (jetzt - t0) / dauer);
+      const glatt = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+      phaseSetzen(start + weg * glatt);
+      if (f < 1) requestAnimationFrame(schritt);
+    }
+    requestAnimationFrame(schritt);
+  }
+  phaseSetzen(0.5);
+  setTimeout(() => phaseZeigen(anteil, 2200), 600);                 // beim Laden: vom Vollmond zur echten Phase
+
   // Klick auf den Mond: durch die acht Phasen schalten
   const mond = document.getElementById("mond");
-  let schritt = 4;                                               // startet als Vollmond
+  let schritt = Math.round(anteil * 8) % 8;
   const gruss = document.getElementById("gruss");
   function weiter() {
     schritt = (schritt + 1) % 8;
-    phaseZeigen(schritt / 8);
+    phaseZeigen(schritt / 8, 900);
     if (gruss) gruss.textContent = PHASEN[schritt][0] + " " + PHASEN[schritt][1];
     funken(mond);
   }
@@ -58,7 +99,7 @@
   }
   if (pille) pille.addEventListener("click", () => {
     schritt = Math.round(anteil * 8) % 8;
-    phaseZeigen(anteil);
+    phaseZeigen(anteil, 1200);
     if (gruss) gruss.textContent = "So sieht der Mond heute aus ✨";
   });
 

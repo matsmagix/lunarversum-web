@@ -399,3 +399,9 @@ a.kachel:hover .ueber-foto { transform: scale(1.06) rotate(-3deg); }
   .profil .held-pillen { justify-content: center; margin-left: auto; margin-right: auto; }
   .profil-text p { margin: 0 auto; }
 }
+
+/* 🌗 Echte Mondphase (Schatten wird von effekte.js gezeichnet) */
+.mondschatten { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.mond .mondschatten { z-index: 1; }
+.logo .mini-mond { position: relative; overflow: hidden; }
+.deko .avatar { z-index: 2; }
