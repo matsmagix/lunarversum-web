@@ -583,3 +583,12 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .skizze .pw, .skizze .pr, .skizze .pg, .skizze .pl { fill: none; stroke-width: 2.4; stroke-dasharray: 6 4; }
 .skizze .pw { stroke: #e2e8f0; } .skizze .pr { stroke: #f87171; } .skizze .pg { stroke: #4ade80; } .skizze .pl { stroke: #a78bfa; }
 .skizze .bossmk { filter: drop-shadow(0 0 8px rgba(255, 255, 255, .35)); }
+/* Brotkrumen klickbar (lagen vorher unter dem Kopfbereich) + Zurück-Knopf */
+.brotkrumen-pfad, .brotkrumen { position: relative; z-index: 5; }
+.brotkrumen-pfad { gap: 12px; }
+.brotkrumen-pfad .krumen { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--leise); }
+.brotkrumen-pfad .krumen span { color: var(--gold); }
+.zurueck-knopf { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--rand);
+  background: rgba(18, 24, 46, .75); color: var(--text) !important; font-weight: 700; }
+.zurueck-knopf:hover { border-color: rgba(139, 125, 255, .6); background: rgba(139, 125, 255, .15); text-decoration: none; }
+@media (max-width: 600px) { .brotkrumen-pfad .krumen { display: none; } }
