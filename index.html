@@ -10,20 +10,30 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<span class="sternschnuppe"></span><span class="sternschnuppe"></span><span class="sternschnuppe"></span>
 <header>
   <a class="logo" href="/"><span class="mini-mond"></span>Lunarversum</a>
   <nav>
     <a class="aktiv" href="/">Start</a>
     <a href="#projekte">Projekte</a>
+    <a href="twitch.html">Twitch</a>
     <a href="ueber.html">Über mich</a>
   </nav>
 </header>
 
 <main>
   <section class="held">
+    <div class="mond-buehne">
+      <div class="mond" id="mond" role="button" tabindex="0" aria-label="Mondphase wechseln"><div class="oberflaeche"></div><div class="phase" id="phase"></div></div>
+      <div class="umlaufbahn"><span class="trabant"></span></div>
+    </div>
     <div class="vorzeile">Mats' Projekte</div>
     <h1>Willkommen im <span>Lunarversum</span></h1>
     <p>Hier findest du alles, woran ich gerade baue – vom Discord-Bot bis zu allem, was noch kommt.</p>
+    <div class="held-pillen">
+      <button class="pille knopf-pille" id="mondphase" type="button" title="Klick: heutige Mondphase auf dem großen Mond zeigen">🌙 Mondphase wird berechnet …</button>
+      <span class="pille" id="gruss">✨ Tipp: Klick auf den Mond</span>
+    </div>
   </section>
 
   <div class="abschnitt-titel" id="projekte">✨ Projekte</div>
@@ -58,10 +68,15 @@
            <div class="links"><span>Link 1</span><span>Link 2</span></div>
          </a>
     -->
-    <div class="kachel drittel bald">
-      <span class="etikett">Bald verfügbar</span>
-      <div><h2>🚀 Neues Projekt</h2><p>Hier landet bald das nächste Projekt.</p></div>
-    </div>
+    <!-- ===== Twitch-Empfehlungen ===== -->
+    <a class="kachel drittel twitch-kachel" href="twitch.html">
+      <div>
+        <span class="etikett live-etikett" id="twitch-etikett">📺 Empfehlungen</span>
+        <h2>Twitch <span class="pfeil">→</span></h2>
+        <p>Kanäle, die ich gerne schaue – mit Live-Anzeige.</p>
+      </div>
+      <div class="links"><span>Wer ist live?</span></div>
+    </a>
     <div class="kachel drittel bald">
       <span class="etikett">Bald verfügbar</span>
       <div><h2>🪐 Noch geheim</h2><p>Etwas Neues ist in Arbeit …</p></div>
@@ -79,5 +94,6 @@
 </footer>
 
 <script src="status.js"></script>
+<script src="effekte.js"></script>
 </body>
 </html>

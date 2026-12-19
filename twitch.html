@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch-Empfehlungen – Lunarversum</title>
+  <meta name="description" content="Twitch-Kanäle, die Mats empfiehlt – mit Live-Status.">
+  <meta name="theme-color" content="#050812">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<span class="sternschnuppe"></span><span class="sternschnuppe"></span><span class="sternschnuppe"></span>
+<header>
+  <a class="logo" href="/"><span class="mini-mond"></span>Lunarversum</a>
+  <nav><a href="/">Start</a><a href="/#projekte">Projekte</a><a class="aktiv" href="twitch.html">Twitch</a><a href="ueber.html">Über mich</a></nav>
+</header>
+
+<main>
+  <section class="held klein">
+    <div class="vorzeile">Empfehlungen</div>
+    <h1>📺 <span>Twitch</span>-Tipps</h1>
+    <p>Kanäle, die ich selbst gerne schaue. Wer gerade live ist, steht ganz oben.</p>
+    <p class="hinweis-klein">„▶ Hier ansehen“ lädt den Twitch-Player direkt hier auf der Seite – erst dann werden Daten an Twitch übertragen.</p>
+  </section>
+
+  <!-- Eingebetteter Player: lädt erst nach einem Klick (Datenschutz) -->
+  <section class="buehne" id="buehne" hidden>
+    <div class="buehne-kopf">
+      <b id="buehne-titel"></b>
+      <button class="knopf-leise" id="buehne-zu" type="button">✕ Schließen</button>
+    </div>
+    <div class="player" id="player"></div>
+  </section>
+
+  <div class="filter" role="tablist">
+    <button class="filter-knopf aktiv" data-filter="alle" type="button">Alle</button>
+    <button class="filter-knopf" data-filter="live" type="button">🔴 Nur live <span id="live-zahl"></span></button>
+    <span class="aktualisiert" id="aktualisiert"></span>
+  </div>
+
+  <div class="streamer-raster" id="streamer">
+    <div class="kachel streamer laedt"></div><div class="kachel streamer laedt"></div><div class="kachel streamer laedt"></div>
+  </div>
+  <p class="leer-hinweis" id="leer" hidden></p>
+</main>
+
+<footer>
+  <a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a>
+  <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
+</footer>
+
+<script src="twitch.js"></script>
+<script src="effekte.js"></script>
+</body>
+</html>

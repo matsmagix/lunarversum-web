@@ -66,17 +66,6 @@ main { max-width: 1160px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 40px
 
 /* ---------- Kopfbereich ---------- */
 .held { position: relative; isolation: isolate; padding: clamp(56px, 9vw, 110px) 0 44px; }
-.held::after { /* großer Mond rechts */
-  content: ""; position: absolute; right: -40px; top: 40px; width: clamp(220px, 32vw, 420px); aspect-ratio: 1; border-radius: 50%; z-index: -1;
-  background:
-    radial-gradient(circle at 30% 60%, rgba(110, 118, 165, .45) 0 7%, transparent 7.5%),
-    radial-gradient(circle at 62% 28%, rgba(110, 118, 165, .38) 0 5%, transparent 5.5%),
-    radial-gradient(circle at 68% 68%, rgba(110, 118, 165, .32) 0 4%, transparent 4.5%),
-    radial-gradient(circle at 45% 20%, rgba(110, 118, 165, .30) 0 3%, transparent 3.5%),
-    radial-gradient(circle at 35% 35%, #ffffff 0%, #e7ecff 32%, #c4ccef 60%, #8790c2 100%);
-  box-shadow: 0 0 80px 20px rgba(200, 210, 255, .25), 0 0 220px 60px rgba(139, 125, 255, .18), inset -30px -40px 70px rgba(60, 70, 120, .5);
-  opacity: .9;
-}
 .vorzeile { display: inline-flex; align-items: center; gap: 12px; color: var(--gold); font-weight: 700; font-size: .8rem; letter-spacing: .22em; text-transform: uppercase; }
 .vorzeile::before, .vorzeile::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .vorzeile::after { background: linear-gradient(90deg, var(--gold), transparent); }
@@ -165,7 +154,7 @@ footer a { color: var(--leise); margin: 0 10px; }
   .deko { width: 96px; height: 96px; right: 26px; top: 26px; }
   .deko .avatar { width: 56px; height: 56px; }
   .discord-kachel .inhalt { max-width: none; padding-top: 96px; }
-  .held::after { opacity: .35; right: -120px; }
+  .mond-buehne { opacity: .45; right: -110px; top: 30px; }
 }
 @media (max-width: 560px) {
   header { gap: 14px; }
@@ -176,3 +165,198 @@ footer a { color: var(--leise); margin: 0 10px; }
   .kachel { padding: 22px; }
   .kachel h2 { font-size: 1.6rem; }
 }
+
+/* ============================================================
+   ✨ Bewegung – Mond, Sterne, Sternschnuppen, Einblenden
+   ============================================================ */
+/* Zweite Sternenschicht, die ganz langsam wandert */
+body::after {
+  content: ""; position: fixed; inset: -50% 0 0 0; pointer-events: none; z-index: -1; opacity: .5;
+  background-image:
+    radial-gradient(1.3px 1.3px at 60px 80px, #fff, transparent),
+    radial-gradient(1px 1px at 260px 20px, #cfd8ff, transparent),
+    radial-gradient(1.6px 1.6px at 380px 150px, #e8f0ff, transparent),
+    radial-gradient(1px 1px at 520px 260px, #b9c4ff, transparent),
+    radial-gradient(1.2px 1.2px at 160px 330px, #fff, transparent);
+  background-size: 600px 420px;
+  animation: sterne-wandern 140s linear infinite, funkeln 5s ease-in-out infinite alternate-reverse;
+}
+@keyframes sterne-wandern { to { transform: translateY(420px); } }
+
+/* Großer Mond: schwebt, dreht sich langsam, leuchtet pulsierend */
+.mond-buehne {
+  position: absolute; right: -40px; top: 40px; width: clamp(220px, 32vw, 420px); aspect-ratio: 1; z-index: -1;
+  translate: var(--px, 0) var(--py, 0); transition: translate .6s ease-out;
+}
+.mond {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e7ecff 32%, #c4ccef 60%, #8790c2 100%);
+  animation: schweben 8s ease-in-out infinite, leuchten 6s ease-in-out infinite;
+}
+.mond .oberflaeche { /* Krater wandern einmal herum = Mond dreht sich */
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 15% 60%, rgba(110, 118, 165, .45) 0 3.5%, transparent 4%),
+    radial-gradient(circle at 31% 28%, rgba(110, 118, 165, .38) 0 2.5%, transparent 3%),
+    radial-gradient(circle at 34% 68%, rgba(110, 118, 165, .32) 0 2%, transparent 2.5%),
+    radial-gradient(circle at 22% 20%, rgba(110, 118, 165, .30) 0 1.5%, transparent 2%),
+    radial-gradient(circle at 42% 45%, rgba(110, 118, 165, .28) 0 2.8%, transparent 3.3%),
+    radial-gradient(circle at 5% 35%, rgba(110, 118, 165, .25) 0 1.6%, transparent 2.1%);
+  background-size: 200% 100%; background-repeat: repeat-x;
+  animation: drehen 70s linear infinite;
+}
+.mond::after { /* Schatten bleibt fest – nur die Oberfläche dreht sich */
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  box-shadow: inset -30px -40px 70px rgba(60, 70, 120, .55), inset 10px 10px 40px rgba(255, 255, 255, .25);
+}
+@keyframes drehen { to { background-position: -200% 0; } }
+@keyframes schweben { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
+@keyframes leuchten {
+  0%, 100% { box-shadow: 0 0 80px 20px rgba(200, 210, 255, .22), 0 0 220px 60px rgba(139, 125, 255, .16); }
+  50%      { box-shadow: 0 0 110px 30px rgba(200, 210, 255, .32), 0 0 280px 80px rgba(139, 125, 255, .24); }
+}
+/* Kleiner Trabant, der um den Mond kreist */
+.umlaufbahn {
+  position: absolute; inset: -14%; border-radius: 50%; border: 1px dashed rgba(160, 175, 255, .12);
+  animation: kreisen 26s linear infinite;
+}
+.trabant {
+  position: absolute; top: 50%; left: -7px; width: 14px; height: 14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #9ad9ff 60%, #5b7bd6);
+  box-shadow: 0 0 14px 4px rgba(95, 212, 255, .55);
+}
+@keyframes kreisen { to { transform: rotate(360deg); } }
+
+/* Sternschnuppen */
+.sternschnuppe {
+  position: fixed; top: 0; left: 0; width: 140px; height: 2px; pointer-events: none; z-index: -1; opacity: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .9), transparent); border-radius: 2px;
+  animation: schnuppe 11s linear infinite;
+}
+.sternschnuppe:nth-of-type(1) { top: 12vh; left: 55vw; animation-delay: 2s; }
+.sternschnuppe:nth-of-type(2) { top: 30vh; left: 85vw; animation-delay: 6.5s; animation-duration: 14s; }
+.sternschnuppe:nth-of-type(3) { top: 6vh;  left: 25vw; animation-delay: 9s;  animation-duration: 17s; }
+@keyframes schnuppe {
+  0%   { opacity: 0; transform: rotate(-35deg) translateX(0); }
+  2%   { opacity: 1; }
+  7%   { opacity: 0; transform: rotate(-35deg) translateX(-420px); }
+  100% { opacity: 0; transform: rotate(-35deg) translateX(-420px); }
+}
+
+/* Kachel-Mond schwebt mit */
+.deko { animation: schweben 7s ease-in-out infinite; }
+a.kachel:hover .deko { animation-play-state: paused; }
+
+/* Lichtschein, der der Maus über die Kachel folgt */
+.kachel::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(160, 150, 255, .16), transparent 60%);
+}
+.kachel:hover::after { opacity: 1; }
+
+/* Sanftes Einblenden beim Laden */
+.held > *, .abschnitt-titel, .kachel { animation: auftauchen .8s cubic-bezier(.2, .7, .2, 1) both; }
+.held h1 { animation-delay: .1s; }
+.held p { animation-delay: .2s; }
+.abschnitt-titel { animation-delay: .3s; }
+.kachel:nth-child(1) { animation-delay: .35s; } .kachel:nth-child(2) { animation-delay: .45s; }
+.kachel:nth-child(3) { animation-delay: .55s; } .kachel:nth-child(4) { animation-delay: .62s; } .kachel:nth-child(5) { animation-delay: .69s; }
+@keyframes auftauchen { from { opacity: 0; transform: translateY(18px); } }
+.bald { animation-name: auftauchen-bald; }
+@keyframes auftauchen-bald { from { opacity: 0; transform: translateY(18px); } to { opacity: .7; } }
+
+/* Wer in Windows/Handy "Bewegung reduzieren" eingestellt hat, bekommt eine ruhige Seite */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .sternschnuppe, .umlaufbahn { display: none; }
+}
+
+/* ============================================================
+   🎮 Interaktiv – Mondphasen, Sternschnuppen per Klick, Twitch
+   ============================================================ */
+.mond-buehne { pointer-events: none; }
+.mond { pointer-events: auto; cursor: pointer; outline: none; }
+.mond:focus-visible { box-shadow: 0 0 0 3px var(--akzent2); }
+.mond:active { scale: .97; }
+.mond .phase { /* dunkle Scheibe, die über den Mond wandert */
+  position: absolute; inset: -2%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(6, 9, 22, .93) 62%, rgba(6, 9, 22, .75) 70%, transparent 72%);
+  transform: translateX(var(--phase, 140%)); transition: transform 1.2s cubic-bezier(.4, .1, .2, 1);
+}
+.held-pillen { max-width: 560px; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.knopf-pille { font: inherit; font-size: .9rem; cursor: pointer; color: var(--text); transition: border-color .2s, background .2s; }
+.knopf-pille:hover { border-color: rgba(139, 125, 255, .6); background: rgba(139, 125, 255, .12); }
+.held.klein { padding-bottom: 20px; }
+.held.klein h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.hinweis-klein { font-size: .85rem !important; opacity: .7; margin-top: 10px !important; }
+
+/* Klick-Sternschnuppe */
+.klick-stern {
+  position: fixed; width: 120px; height: 2px; pointer-events: none; z-index: 50; border-radius: 2px;
+  background: linear-gradient(90deg, #fff, rgba(160, 200, 255, .6) 30%, transparent);
+  transform-origin: left center; animation: klick-flug .9s ease-out forwards;
+}
+@keyframes klick-flug {
+  from { opacity: 1; transform: rotate(var(--w)) translateX(0) scaleX(.2); }
+  to   { opacity: 0; transform: rotate(var(--w)) translateX(-260px) scaleX(1); }
+}
+.funke { position: fixed; width: 4px; height: 4px; border-radius: 50%; background: #fff; pointer-events: none; z-index: 50;
+  box-shadow: 0 0 8px #bcd; animation: funke .7s ease-out forwards; }
+@keyframes funke { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); } }
+
+/* Fuchs-Überraschung */
+.renn-fuchs { position: fixed; bottom: 18px; left: -80px; font-size: 54px; z-index: 60; pointer-events: none;
+  animation: fuchs-rennt 4.5s linear forwards; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+@keyframes fuchs-rennt { 0% { left: -80px; transform: scaleX(-1) translateY(0); } 25% { transform: scaleX(-1) translateY(-14px); }
+  50% { transform: scaleX(-1) translateY(0); } 75% { transform: scaleX(-1) translateY(-14px); } 100% { left: calc(100vw + 80px); transform: scaleX(-1) translateY(0); } }
+
+/* Twitch-Kachel auf der Startseite */
+.twitch-kachel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(380px 240px at 100% 0%, rgba(145, 70, 255, .28), transparent 70%), linear-gradient(160deg, #19123a, #0c0d24);
+}
+.twitch-kachel .links span { color: #c4a5ff; }
+.live-etikett { display: inline-block; margin-bottom: 14px; }
+.live-etikett.an { color: #fff; background: rgba(239, 68, 68, .22); border-color: rgba(239, 68, 68, .6); animation: live-puls 2s ease-in-out infinite; }
+@keyframes live-puls { 50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); background: rgba(239, 68, 68, .35); } }
+
+/* Twitch-Seite */
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 20px; }
+.filter-knopf, .knopf-leise, .knopf-haupt {
+  font: inherit; font-weight: 600; font-size: .92rem; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--rand); background: rgba(18, 24, 46, .6); color: var(--leise); transition: all .2s;
+}
+.filter-knopf:hover, .knopf-leise:hover { color: var(--text); border-color: rgba(139, 125, 255, .5); text-decoration: none; }
+.filter-knopf.aktiv { color: #fff; background: linear-gradient(100deg, #6d5dfc, #8b7dff); border-color: transparent; }
+.knopf-haupt { color: #fff; border: 0; background: linear-gradient(100deg, #9146ff, #6d5dfc); box-shadow: 0 6px 20px rgba(145, 70, 255, .35); }
+.knopf-haupt:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(145, 70, 255, .5); }
+.aktualisiert { margin-left: auto; color: var(--leise); font-size: .85rem; opacity: .7; }
+.streamer-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.kachel.streamer { padding: 0; min-height: 0; justify-content: flex-start; gap: 0; }
+.kachel.streamer.laedt { min-height: 320px; background: linear-gradient(100deg, rgba(18,24,46,.6) 30%, rgba(40,48,90,.6) 50%, rgba(18,24,46,.6) 70%); background-size: 300% 100%; animation: laden 1.4s linear infinite; }
+@keyframes laden { to { background-position: -150% 0; } }
+.kachel.streamer:hover { transform: translateY(-4px); border-color: rgba(145, 70, 255, .5); }
+.kachel.streamer.ist-live { border-color: rgba(239, 68, 68, .35); }
+.streamer-bild { position: relative; aspect-ratio: 16 / 9; background: #0b1026; overflow: hidden; }
+.streamer-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.kachel.streamer:hover .streamer-bild img { transform: scale(1.05); }
+.streamer-bild.offline { display: grid; place-items: center; background: radial-gradient(260px 160px at 70% 20%, rgba(139, 125, 255, .18), transparent 70%), linear-gradient(160deg, #121735, #090c1e); }
+.offline-text { color: var(--leise); font-weight: 600; }
+.live-abzeichen { position: absolute; top: 12px; left: 12px; padding: 3px 10px; border-radius: 6px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; color: #fff; background: #ef4444; animation: live-puls 2s ease-in-out infinite; }
+.zuschauer { position: absolute; top: 12px; right: 12px; padding: 2px 9px; border-radius: 6px; font-size: .82rem; color: #fff; background: rgba(0, 0, 0, .65); }
+.streamer-kopf { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 16px 20px 0; }
+.streamer-avatar { flex: none; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; background: linear-gradient(135deg, #6d5dfc, #5fd4ff); border: 2px solid rgba(160, 175, 255, .25); margin-top: -34px; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.ist-live .streamer-avatar { border-color: #ef4444; }
+.streamer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.streamer h3 { margin: 0; font-size: 1.2rem; }
+.spiel { color: #c4a5ff; font-size: .88rem; font-weight: 600; }
+.stream-titel { color: var(--text) !important; font-weight: 600; margin: 12px 20px 0 !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.streamer-text { margin: 8px 20px 0 !important; font-size: .92rem; }
+.streamer-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px 20px; margin-top: auto; }
+.leer-hinweis { text-align: center; color: var(--leise); padding: 40px 0; }
+.buehne { margin-bottom: 26px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(145, 70, 255, .45); background: #000; box-shadow: 0 20px 60px rgba(60, 20, 140, .45); animation: auftauchen .5s both; scroll-margin-top: 80px; }
+.buehne-kopf { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: rgba(18, 24, 46, .9); }
+.buehne-kopf b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player { aspect-ratio: 16 / 9; }
+.player iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 560px) { .aktualisiert { width: 100%; margin-left: 0; } nav a[href="/#projekte"] { display: none; } }

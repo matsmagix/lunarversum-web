@@ -22,3 +22,15 @@
     text.textContent = "Status gerade nicht erreichbar";
   }
 })();
+
+// Twitch-Kachel: zeigen, wie viele Empfehlungen gerade live sind
+(async function () {
+  const etikett = document.getElementById("twitch-etikett");
+  if (!etikett) return;
+  try {
+    const r = await fetch("https://bot.lunarversum.de/twitch.json", { cache: "no-store" });
+    const j = await r.json();
+    const live = (j.kanaele || []).filter((k) => k.live).length;
+    if (live) { etikett.textContent = "🔴 " + live + " live"; etikett.classList.add("an"); }
+  } catch (e) { /* Kachel bleibt einfach wie sie ist */ }
+})();
