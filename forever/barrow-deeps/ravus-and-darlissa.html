@@ -75,40 +75,22 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
-      <div class="char-box">
-        <form class="char-form">
-          <span class="char-label">⚔️ Vergleich mit deinem Charakter:</span>
-          <input id="char-name" placeholder="Vorname" maxlength="12" autocomplete="off" aria-label="Vorname">
-          <input id="char-nachname" placeholder="Nachname" maxlength="12" autocomplete="off" aria-label="Nachname">
-          <select id="char-regelsatz" aria-label="Regelsatz"><option value="Normal">Normal</option><option value="PvP">PvP</option><option value="Rollenspiel">Rollenspiel</option><option value="RP-PvP">RP-PvP</option><option value="Hardcore">Hardcore</option></select>
-          <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
-          <button type="submit" class="knopf-haupt klein">Vergleichen</button>
-        </form>
-        <div class="char-info" hidden>
-          <span class="char-titel"></span>
-          <label>Spezialisierung: <select id="char-spec"></select></label>
-          <button type="button" class="knopf-leise klein" id="char-neu" title="Ausrüstung neu laden">↻</button>
-          <button type="button" class="knopf-leise klein" id="char-weg" title="Charakter entfernen">✕</button>
-          <p class="char-erklaerung">Spalte „Für dich“: Schätzung nach den Werten deiner Spezialisierung, kein Simulator. Verzauberungen und Set-Boni zählen nicht. Tipp: Klick auf eine Zeile zeigt den Vergleich im Detail.</p>
-        </div>
-        <p class="char-meldung" hidden></p>
-      </div>
       <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
         <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
-      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th><th class="du">Für dich</th></tr></thead><tbody>
-        <tr data-kat="tier" data-gruppe="Harbinger"><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Corrupted%20Gloves%20of%20the%20Harbinger" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Corrupted Gloves of the Harbinger</b></a></td><td>Hände</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="tier" data-gruppe="Sentinel"><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Corrupted%20Gloves%20of%20the%20Sentinel" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Corrupted Gloves of the Sentinel</b></a></td><td>Hände</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="tier" data-gruppe="Warden"><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Corrupted%20Gloves%20of%20the%20Warden" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Corrupted Gloves of the Warden</b></a></td><td>Hände</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="cloth" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Darlissa%27s%20Embrace" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Darlissa&#x27;s Embrace</b></a></td><td>–</td><td>Stoff</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Edge%20of%20Obsession" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Edge of Obsession</b></a></td><td>Einhand</td><td>–</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Footpads%20of%20Secret%20Trysts" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Footpads of Secret Trysts</b></a></td><td>Füße</td><td>Leder</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="waffe" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Idol%20of%20Primal%20Attraction" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Idol of Primal Attraction</b></a></td><td>Relikt</td><td>Götze</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Kilt%20of%20Eternal%20Devotion" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Kilt of Eternal Devotion</b></a></td><td>Beine</td><td>Kette</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="schmuck" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Locket%20of%20Forbidden%20Love" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Locket of Forbidden Love</b></a></td><td>Hals</td><td>–</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="leather" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Lover%27s%20Guile" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Lover&#x27;s Guile</b></a></td><td>Taille</td><td>Leder</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Mantle%20of%20Desire" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Mantle of Desire</b></a></td><td>Schulter</td><td>Platte</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="sonst" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Sayaadstep%20Sandals" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Sayaadstep Sandals</b></a></td><td>Füße</td><td>–</td><td>–</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe=""><td><a class="wh-suche" href="https://www.wowhead.com/forever/search?q=Waistguard%20of%20Hidden%20Splendor" target="_blank" rel="noopener" title="Auf Wowhead suchen"><b>Waistguard of Hidden Splendor</b></a></td><td>Taille</td><td>Platte</td><td>–</td><td class="du"></td></tr>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="tier" data-gruppe="Harbinger" data-id="279036"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279036" target="_blank" rel="noopener"><b>Corrupted Gloves of the Harbinger</b></a></td><td>Hände</td><td>Tier-Marke · Krieger, Schamane, Hexenmeister</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Sentinel" data-id="279035"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279035" target="_blank" rel="noopener"><b>Corrupted Gloves of the Sentinel</b></a></td><td>Hände</td><td>Tier-Marke · Paladin, Schurke, Priester</td><td>–</td></tr>
+        <tr data-kat="tier" data-gruppe="Warden" data-id="279034"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279034" target="_blank" rel="noopener"><b>Corrupted Gloves of the Warden</b></a></td><td>Hände</td><td>Tier-Marke · Jäger, Magier, Druide</td><td>–</td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278964"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278964" target="_blank" rel="noopener"><b>Darlissa&#x27;s Embrace</b></a></td><td>–</td><td>Stoff</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278670"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278670" target="_blank" rel="noopener"><b>Edge of Obsession</b></a></td><td>Einhand</td><td>–</td><td>–</td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278966"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278966" target="_blank" rel="noopener"><b>Footpads of Secret Trysts</b></a></td><td>Füße</td><td>Leder</td><td>–</td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278969"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278969" target="_blank" rel="noopener"><b>Idol of Primal Attraction</b></a></td><td>Relikt</td><td>Götze</td><td>–</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278967"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278967" target="_blank" rel="noopener"><b>Kilt of Eternal Devotion</b></a></td><td>Beine</td><td>Kette</td><td>–</td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="279498"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279498" target="_blank" rel="noopener"><b>Locket of Forbidden Love</b></a></td><td>Hals</td><td>–</td><td>–</td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278965"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278965" target="_blank" rel="noopener"><b>Lover&#x27;s Guile</b></a></td><td>Taille</td><td>Leder</td><td>–</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278968"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278968" target="_blank" rel="noopener"><b>Mantle of Desire</b></a></td><td>Schulter</td><td>Platte</td><td>–</td></tr>
+        <tr data-kat="sonst" data-gruppe="" data-id="278556"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278556" target="_blank" rel="noopener"><b>Sayaadstep Sandals</b></a></td><td>Füße</td><td>–</td><td>–</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278916"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278916" target="_blank" rel="noopener"><b>Waistguard of Hidden Splendor</b></a></td><td>Taille</td><td>Platte</td><td>–</td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
       <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
@@ -138,6 +120,5 @@
 </footer>
 <script src="../../effekte.js"></script>
 <script src="../../beute.js"></script>
-<script src="../../vergleich.js"></script>
 </body>
 </html>

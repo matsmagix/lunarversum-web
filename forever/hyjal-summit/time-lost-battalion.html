@@ -76,45 +76,27 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
-      <div class="char-box">
-        <form class="char-form">
-          <span class="char-label">⚔️ Vergleich mit deinem Charakter:</span>
-          <input id="char-name" placeholder="Vorname" maxlength="12" autocomplete="off" aria-label="Vorname">
-          <input id="char-nachname" placeholder="Nachname" maxlength="12" autocomplete="off" aria-label="Nachname">
-          <select id="char-regelsatz" aria-label="Regelsatz"><option value="Normal">Normal</option><option value="PvP">PvP</option><option value="Rollenspiel">Rollenspiel</option><option value="RP-PvP">RP-PvP</option><option value="Hardcore">Hardcore</option></select>
-          <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
-          <button type="submit" class="knopf-haupt klein">Vergleichen</button>
-        </form>
-        <div class="char-info" hidden>
-          <span class="char-titel"></span>
-          <label>Spezialisierung: <select id="char-spec"></select></label>
-          <button type="button" class="knopf-leise klein" id="char-neu" title="Ausrüstung neu laden">↻</button>
-          <button type="button" class="knopf-leise klein" id="char-weg" title="Charakter entfernen">✕</button>
-          <p class="char-erklaerung">Spalte „Für dich“: Schätzung nach den Werten deiner Spezialisierung, kein Simulator. Verzauberungen und Set-Boni zählen nicht. Tipp: Klick auf eine Zeile zeigt den Vergleich im Detail.</p>
-        </div>
-        <p class="char-meldung" hidden></p>
-      </div>
       <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
         <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
-      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th><th class="du">Für dich</th></tr></thead><tbody>
-        <tr data-kat="schmuck" data-gruppe="" data-id="278539"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278539" target="_blank" rel="noopener"><b>Astral Veil</b></a></td><td>Rücken</td><td>–</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="schmuck" data-gruppe="" data-id="278269"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278269" target="_blank" rel="noopener"><b>Basaltus&#x27; Seal</b></a></td><td>Finger</td><td>–</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="278256"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278256" target="_blank" rel="noopener"><b>Belt of Endless Marches</b></a></td><td>Taille</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="leather" data-gruppe="" data-id="278255"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278255" target="_blank" rel="noopener"><b>Echoesworn Brigandine</b></a></td><td>Brust</td><td>Leder</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="cloth" data-gruppe="" data-id="278254"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278254" target="_blank" rel="noopener"><b>Footwraps of the Fallen Watch</b></a></td><td>Füße</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe="" data-id="278268"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278268" target="_blank" rel="noopener"><b>Girdle of Living Granite</b></a></td><td>Taille</td><td>Platte</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe="" data-id="278258"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278258" target="_blank" rel="noopener"><b>Greathelm of the Colossus</b></a></td><td>Kopf</td><td>Platte</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe="" data-id="278267"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278267" target="_blank" rel="noopener"><b>Legguards of the Last Stand</b></a></td><td>Beine</td><td>Platte</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="278266"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278266" target="_blank" rel="noopener"><b>Legionstriders</b></a></td><td>Füße</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="cloth" data-gruppe="" data-id="278520"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278520" target="_blank" rel="noopener"><b>Moonscribe Trousers</b></a></td><td>Beine</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe="" data-id="278526"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278526" target="_blank" rel="noopener"><b>Pauldrons of Zin-Azshari</b></a></td><td>Schulter</td><td>Platte</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="schmuck" data-gruppe="" data-id="278259"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278259" target="_blank" rel="noopener"><b>Phantom Commander Cloak</b></a></td><td>Rücken</td><td>–</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="waffe" data-gruppe="" data-id="278218"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278218" target="_blank" rel="noopener"><b>Rumination</b></a></td><td>Einhand</td><td>Schwert</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="278257"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278257" target="_blank" rel="noopener"><b>Spiritbound Wristguards</b></a></td><td>Handgelenke</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="cloth" data-gruppe="" data-id="278263"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278263" target="_blank" rel="noopener"><b>Spritewing Mantle</b></a></td><td>Schulter</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="279489"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279489" target="_blank" rel="noopener"><b>Starcaller Cord</b></a></td><td>Taille</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="leather" data-gruppe="" data-id="278264"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278264" target="_blank" rel="noopener"><b>Vaelorian&#x27;s Clutches</b></a></td><td>Hände</td><td>Leder</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="waffe" data-gruppe="" data-id="278260"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278260" target="_blank" rel="noopener"><b>Wraithfang Knives</b></a></td><td>Wurfwaffe</td><td>–</td><td>65</td><td class="du"></td></tr>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278539"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278539" target="_blank" rel="noopener"><b>Astral Veil</b></a></td><td>Rücken</td><td>–</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278269"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278269" target="_blank" rel="noopener"><b>Basaltus&#x27; Seal</b></a></td><td>Finger</td><td>–</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278256"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278256" target="_blank" rel="noopener"><b>Belt of Endless Marches</b></a></td><td>Taille</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278255"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278255" target="_blank" rel="noopener"><b>Echoesworn Brigandine</b></a></td><td>Brust</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278254"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278254" target="_blank" rel="noopener"><b>Footwraps of the Fallen Watch</b></a></td><td>Füße</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278268"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278268" target="_blank" rel="noopener"><b>Girdle of Living Granite</b></a></td><td>Taille</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278258"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278258" target="_blank" rel="noopener"><b>Greathelm of the Colossus</b></a></td><td>Kopf</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278267"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278267" target="_blank" rel="noopener"><b>Legguards of the Last Stand</b></a></td><td>Beine</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278266"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278266" target="_blank" rel="noopener"><b>Legionstriders</b></a></td><td>Füße</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278520"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278520" target="_blank" rel="noopener"><b>Moonscribe Trousers</b></a></td><td>Beine</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278526"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278526" target="_blank" rel="noopener"><b>Pauldrons of Zin-Azshari</b></a></td><td>Schulter</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278259"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278259" target="_blank" rel="noopener"><b>Phantom Commander Cloak</b></a></td><td>Rücken</td><td>–</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278218"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278218" target="_blank" rel="noopener"><b>Rumination</b></a></td><td>Einhand</td><td>Schwert</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278257"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278257" target="_blank" rel="noopener"><b>Spiritbound Wristguards</b></a></td><td>Handgelenke</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278263"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278263" target="_blank" rel="noopener"><b>Spritewing Mantle</b></a></td><td>Schulter</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="279489"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=279489" target="_blank" rel="noopener"><b>Starcaller Cord</b></a></td><td>Taille</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278264"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278264" target="_blank" rel="noopener"><b>Vaelorian&#x27;s Clutches</b></a></td><td>Hände</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278260"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278260" target="_blank" rel="noopener"><b>Wraithfang Knives</b></a></td><td>Wurfwaffe</td><td>–</td><td>65</td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
       <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
@@ -150,6 +132,5 @@
 </footer>
 <script src="../../effekte.js"></script>
 <script src="../../beute.js"></script>
-<script src="../../vergleich.js"></script>
 </body>
 </html>

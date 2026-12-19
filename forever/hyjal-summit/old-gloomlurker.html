@@ -73,45 +73,27 @@
           <option value="">alle Klassen</option><option value="plate|Harbinger">Krieger</option><option value="plate|Sentinel">Paladin</option><option value="mail|Warden">Jäger</option><option value="mail|Harbinger">Schamane</option><option value="leather|Sentinel">Schurke</option><option value="leather|Warden">Druide</option><option value="cloth|Warden">Magier</option><option value="cloth|Sentinel">Priester</option><option value="cloth|Harbinger">Hexenmeister</option>
         </select></label>
       </div>
-      <div class="char-box">
-        <form class="char-form">
-          <span class="char-label">⚔️ Vergleich mit deinem Charakter:</span>
-          <input id="char-name" placeholder="Vorname" maxlength="12" autocomplete="off" aria-label="Vorname">
-          <input id="char-nachname" placeholder="Nachname" maxlength="12" autocomplete="off" aria-label="Nachname">
-          <select id="char-regelsatz" aria-label="Regelsatz"><option value="Normal">Normal</option><option value="PvP">PvP</option><option value="Rollenspiel">Rollenspiel</option><option value="RP-PvP">RP-PvP</option><option value="Hardcore">Hardcore</option></select>
-          <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
-          <button type="submit" class="knopf-haupt klein">Vergleichen</button>
-        </form>
-        <div class="char-info" hidden>
-          <span class="char-titel"></span>
-          <label>Spezialisierung: <select id="char-spec"></select></label>
-          <button type="button" class="knopf-leise klein" id="char-neu" title="Ausrüstung neu laden">↻</button>
-          <button type="button" class="knopf-leise klein" id="char-weg" title="Charakter entfernen">✕</button>
-          <p class="char-erklaerung">Spalte „Für dich“: Schätzung nach den Werten deiner Spezialisierung, kein Simulator. Verzauberungen und Set-Boni zählen nicht. Tipp: Klick auf eine Zeile zeigt den Vergleich im Detail.</p>
-        </div>
-        <p class="char-meldung" hidden></p>
-      </div>
       <div class="wh-hinweis" hidden><span>🔍 Item-Vorschau beim Drüberfahren mit der Maus – geladen von Wowhead.</span>
         <button type="button" class="knopf-leise klein" id="wh-an">Aktivieren</button></div>
-      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th><th class="du">Für dich</th></tr></thead><tbody>
-        <tr data-kat="leather" data-gruppe="" data-id="278503" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <a class="wh-link" href="https://www.wowhead.com/forever/item=278503" target="_blank" rel="noopener"><b>Boots of Hidden Tracks</b></a></td><td>Füße</td><td>Leder</td><td>75</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="278416"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278416" target="_blank" rel="noopener"><b>Belt of Faded Steps</b></a></td><td>Taille</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="waffe" data-gruppe="" data-id="278227"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278227" target="_blank" rel="noopener"><b>Dreadmire Hatchet</b></a></td><td>Einhand</td><td>Axt</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe="" data-id="278424"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278424" target="_blank" rel="noopener"><b>Girdle of the Drowned</b></a></td><td>Taille</td><td>Platte</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="278422"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278422" target="_blank" rel="noopener"><b>Gloomhide Chestguard</b></a></td><td>Brust</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="schmuck" data-gruppe="" data-id="278426"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278426" target="_blank" rel="noopener"><b>Gloomrunner&#x27;s Ring</b></a></td><td>Finger</td><td>–</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="278417"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278417" target="_blank" rel="noopener"><b>Helm of the Murkwatch</b></a></td><td>Kopf</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="cloth" data-gruppe="" data-id="278508"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278508" target="_blank" rel="noopener"><b>Last Seer&#x27;s Handwraps</b></a></td><td>Hände</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="cloth" data-gruppe="" data-id="278413"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278413" target="_blank" rel="noopener"><b>Mirewoven Mitts</b></a></td><td>Hände</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="leather" data-gruppe="" data-id="278414"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278414" target="_blank" rel="noopener"><b>Miststalker Leggings</b></a></td><td>Beine</td><td>Leder</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="schmuck" data-gruppe="" data-id="278419"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278419" target="_blank" rel="noopener"><b>Old Gloomlurker Eye</b></a></td><td>Schmuckstück</td><td>–</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe="" data-id="278425"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278425" target="_blank" rel="noopener"><b>Patient Terror Pauldrons</b></a></td><td>Schulter</td><td>Platte</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="cloth" data-gruppe="" data-id="278420"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278420" target="_blank" rel="noopener"><b>Robe of Unseen Whispers</b></a></td><td>Brust</td><td>Stoff</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="schmuck" data-gruppe="" data-id="278514"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278514" target="_blank" rel="noopener"><b>Shroud of Bygone Thrones</b></a></td><td>Rücken</td><td>–</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="leather" data-gruppe="" data-id="278421"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278421" target="_blank" rel="noopener"><b>Spaulders of Lost Paths</b></a></td><td>Schulter</td><td>Leder</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="plate" data-gruppe="" data-id="278418"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278418" target="_blank" rel="noopener"><b>Suffocating Gauntlets</b></a></td><td>Hände</td><td>Platte</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="mail" data-gruppe="" data-id="278510"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278510" target="_blank" rel="noopener"><b>Thunderwake Handguards</b></a></td><td>Hände</td><td>Kette</td><td>65</td><td class="du"></td></tr>
-        <tr data-kat="waffe" data-gruppe="" data-id="278226"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278226" target="_blank" rel="noopener"><b>Wand of Forgotten Wails</b></a></td><td>Distanz</td><td>Zauberstab</td><td>65</td><td class="du"></td></tr>
+      <div class="tabelle-huelle"><table class="beute-tabelle"><thead><tr><th>Gegenstand</th><th>Platz</th><th>Typ</th><th>Stufe</th></tr></thead><tbody>
+        <tr data-kat="leather" data-gruppe="" data-id="278503" class=chase><td><span class="selten" title="Seltenes Extra, ca. 3 % Chance">★ selten</span> <a class="wh-link" href="https://www.wowhead.com/forever/item=278503" target="_blank" rel="noopener"><b>Boots of Hidden Tracks</b></a></td><td>Füße</td><td>Leder</td><td>75</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278416"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278416" target="_blank" rel="noopener"><b>Belt of Faded Steps</b></a></td><td>Taille</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278227"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278227" target="_blank" rel="noopener"><b>Dreadmire Hatchet</b></a></td><td>Einhand</td><td>Axt</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278424"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278424" target="_blank" rel="noopener"><b>Girdle of the Drowned</b></a></td><td>Taille</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278422"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278422" target="_blank" rel="noopener"><b>Gloomhide Chestguard</b></a></td><td>Brust</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278426"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278426" target="_blank" rel="noopener"><b>Gloomrunner&#x27;s Ring</b></a></td><td>Finger</td><td>–</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278417"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278417" target="_blank" rel="noopener"><b>Helm of the Murkwatch</b></a></td><td>Kopf</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278508"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278508" target="_blank" rel="noopener"><b>Last Seer&#x27;s Handwraps</b></a></td><td>Hände</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278413"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278413" target="_blank" rel="noopener"><b>Mirewoven Mitts</b></a></td><td>Hände</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278414"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278414" target="_blank" rel="noopener"><b>Miststalker Leggings</b></a></td><td>Beine</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278419"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278419" target="_blank" rel="noopener"><b>Old Gloomlurker Eye</b></a></td><td>Schmuckstück</td><td>–</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278425"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278425" target="_blank" rel="noopener"><b>Patient Terror Pauldrons</b></a></td><td>Schulter</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="cloth" data-gruppe="" data-id="278420"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278420" target="_blank" rel="noopener"><b>Robe of Unseen Whispers</b></a></td><td>Brust</td><td>Stoff</td><td>65</td></tr>
+        <tr data-kat="schmuck" data-gruppe="" data-id="278514"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278514" target="_blank" rel="noopener"><b>Shroud of Bygone Thrones</b></a></td><td>Rücken</td><td>–</td><td>65</td></tr>
+        <tr data-kat="leather" data-gruppe="" data-id="278421"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278421" target="_blank" rel="noopener"><b>Spaulders of Lost Paths</b></a></td><td>Schulter</td><td>Leder</td><td>65</td></tr>
+        <tr data-kat="plate" data-gruppe="" data-id="278418"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278418" target="_blank" rel="noopener"><b>Suffocating Gauntlets</b></a></td><td>Hände</td><td>Platte</td><td>65</td></tr>
+        <tr data-kat="mail" data-gruppe="" data-id="278510"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278510" target="_blank" rel="noopener"><b>Thunderwake Handguards</b></a></td><td>Hände</td><td>Kette</td><td>65</td></tr>
+        <tr data-kat="waffe" data-gruppe="" data-id="278226"><td><a class="wh-link" href="https://www.wowhead.com/forever/item=278226" target="_blank" rel="noopener"><b>Wand of Forgotten Wails</b></a></td><td>Distanz</td><td>Zauberstab</td><td>65</td></tr>
       </tbody></table></div>
       <p class="beute-leer" hidden>Für diese Auswahl ist bei diesem Boss nichts bekannt.</p>
       <p class="hinweis-klein">Beute in WoW Forever wird erst sichtbar, wenn sie jemand erbeutet hat – die Liste kann also noch wachsen. ★ = seltenes Extra (ca. 3 % Chance). Namen wie im Spiel (englisch) – ein Klick öffnet das Item auf Wowhead.</p>
@@ -147,6 +129,5 @@
 </footer>
 <script src="../../effekte.js"></script>
 <script src="../../beute.js"></script>
-<script src="../../vergleich.js"></script>
 </body>
 </html>
