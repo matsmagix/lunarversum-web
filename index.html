@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunarversum – Mats' Projekte</title>
+  <meta name="description" content="Willkommen im Lunarversum – die Startseite für alle Projekte von Mats, darunter der Discord-Bot fuechslein.">
+  <meta name="theme-color" content="#050812">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/"><span class="mini-mond"></span>Lunarversum</a>
+  <nav>
+    <a class="aktiv" href="/">Start</a>
+    <a href="#projekte">Projekte</a>
+    <a href="ueber.html">Über mich</a>
+  </nav>
+</header>
+
+<main>
+  <section class="held">
+    <div class="vorzeile">Mats' Projekte</div>
+    <h1>Willkommen im <span>Lunarversum</span></h1>
+    <p>Hier findest du alles, woran ich gerade baue – vom Discord-Bot bis zu allem, was noch kommt.</p>
+  </section>
+
+  <div class="abschnitt-titel" id="projekte">✨ Projekte</div>
+
+  <div class="kacheln">
+    <!-- ===== Discord-Bot ===== -->
+    <a class="kachel gross discord-kachel" href="https://bot.lunarversum.de">
+      <div class="deko"><img class="avatar" src="https://bot.lunarversum.de/avatar.png" alt="" onerror="this.style.display='none'"></div>
+      <div class="inhalt">
+        <h2>fuechslein <span class="pfeil">→</span></h2>
+        <p>Mein Discord-Bot mit KI-Chat, vier Welten, Level &amp; Münzen, Spielen, Radio, Events und Dashboard.</p>
+        <div class="status" id="bot-status">
+          <span class="pille"><span class="punkt" id="bot-punkt"></span><b id="bot-online">Status wird geladen …</b></span>
+        </div>
+      </div>
+      <div class="links"><span>Bot-Seite</span><span>Dashboard</span><span>Befehle</span></div>
+    </a>
+
+    <!-- ===== Über mich ===== -->
+    <a class="kachel mittel ueber-kachel" href="ueber.html">
+      <div>
+        <h2>Über mich <span class="pfeil">→</span></h2>
+        <p>Wer hinter dem Lunarversum steckt und wie du mich erreichst.</p>
+      </div>
+      <div class="links"><span>Profil</span><span>Kontakt</span></div>
+    </a>
+
+    <!-- ===== Platzhalter – später durch echte Projekte ersetzen =====
+         Vorlage für ein neues Projekt:
+         <a class="kachel drittel" href="https://NAME.lunarversum.de">
+           <div><h2>Projektname <span class="pfeil">→</span></h2><p>Kurze Beschreibung.</p></div>
+           <div class="links"><span>Link 1</span><span>Link 2</span></div>
+         </a>
+    -->
+    <div class="kachel drittel bald">
+      <span class="etikett">Bald verfügbar</span>
+      <div><h2>🚀 Neues Projekt</h2><p>Hier landet bald das nächste Projekt.</p></div>
+    </div>
+    <div class="kachel drittel bald">
+      <span class="etikett">Bald verfügbar</span>
+      <div><h2>🪐 Noch geheim</h2><p>Etwas Neues ist in Arbeit …</p></div>
+    </div>
+    <div class="kachel drittel bald">
+      <span class="etikett">Bald verfügbar</span>
+      <div><h2>☄️ Ideen-Labor</h2><p>Kleine Tools und Experimente.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a>
+  <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
+</footer>
+
+<script src="status.js"></script>
+</body>
+</html>
