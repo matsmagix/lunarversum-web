@@ -466,3 +466,99 @@ a.spiel-kachel:hover .spiel-deko span { display: inline-block; animation: schwin
   filter: drop-shadow(0 0 30px rgba(109, 93, 252, .45)); animation: schweben 7s ease-in-out infinite; transition: transform .4s; }
 a.spiel-kachel:hover .spiel-symbol { transform: rotate(-6deg) scale(1.05); }
 @media (max-width: 860px) { .spiel-symbol { width: 92px; height: 92px; right: 22px; top: 20px; } }
+
+/* ============================================================
+   📚 Guides (WoW Forever)
+   ============================================================ */
+.brotkrumen-pfad { margin: 26px 0 -34px; font-size: .9rem; color: var(--leise); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.brotkrumen-pfad a { color: var(--leise); font-weight: 600; }
+.brotkrumen-pfad a:hover { color: var(--text); }
+.brotkrumen-pfad i { font-style: normal; opacity: .5; }
+.brotkrumen-pfad span { color: var(--gold); font-weight: 600; }
+.forever-kachel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(600px 300px at 100% 0%, rgba(139, 125, 255, .32), transparent 70%),
+              radial-gradient(500px 280px at 0% 100%, rgba(232, 201, 143, .16), transparent 70%), linear-gradient(160deg, #1b1840, #0a0d22 70%);
+}
+.forever-kachel { min-height: 280px; border-color: rgba(184, 169, 255, .3); }
+/* Farbwelten der Raids */
+.thema-barrow { --t1: rgba(95, 212, 255, .26); --t2: rgba(109, 93, 252, .25); --tr: rgba(95, 212, 255, .5); }
+.thema-hyjal  { --t1: rgba(74, 222, 128, .22); --t2: rgba(232, 201, 143, .18); --tr: rgba(74, 222, 128, .5); }
+.thema-onyxia { --t1: rgba(249, 115, 22, .26); --t2: rgba(185, 28, 28, .22); --tr: rgba(249, 115, 22, .55); }
+.raid-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.raid-kachel { min-height: 300px; justify-content: flex-start; gap: 16px; }
+.raid-kachel::before, .boss-kachel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(420px 260px at 100% 0%, var(--t1), transparent 70%), radial-gradient(360px 240px at 0% 100%, var(--t2), transparent 70%), linear-gradient(160deg, #161736, #0a0c20);
+}
+a.raid-kachel:hover, a.boss-kachel:hover { border-color: var(--tr); }
+.raid-kachel .raid-wappen { width: 96px; height: 96px; filter: drop-shadow(0 0 22px var(--t1)); transition: transform .35s; }
+a.raid-kachel:hover .raid-wappen { transform: translateY(-4px) rotate(-4deg) scale(1.05); }
+.raid-kachel .etikett { display: inline-block; margin-bottom: 10px; }
+.raid-kachel .links { margin-top: auto; }
+.raid-held .held-pillen { max-width: none; }
+.raid-infos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 6px 0 10px; }
+.raid-info { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--rand); background: var(--karte); }
+.raid-info > b { display: block; margin-bottom: 4px; }
+.raid-info p { margin: 0; color: var(--leise); font-size: .93rem; }
+.boss-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.boss-kachel { flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; min-height: 0; padding: 16px 18px; }
+.boss-kachel img { width: 72px; height: 72px; flex: none; filter: drop-shadow(0 0 14px var(--t1)); transition: transform .3s; }
+a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
+.boss-kachel h3 { margin: 2px 0 4px; font-family: Georgia, serif; font-size: 1.15rem; }
+.boss-nr { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.boss-meta { display: block; font-size: .82rem; color: var(--leise); margin-top: 2px; }
+.sterne { color: #f4d99b; letter-spacing: 2px; font-size: .95rem; }
+.sterne b { color: rgba(160, 175, 255, .22); font-weight: 400; }
+.sterne.leer { color: var(--leise); letter-spacing: 0; font-size: .85rem; }
+/* Boss-Seite */
+.boss-held { display: flex; align-items: center; gap: clamp(20px, 4vw, 44px); padding: clamp(56px, 8vw, 90px) 0 26px; }
+.boss-held .boss-wappen { width: clamp(100px, 14vw, 140px); height: auto; flex: none; filter: drop-shadow(0 0 30px var(--t1)); animation: schweben 8s ease-in-out infinite; }
+.boss-held h1 { font-family: Georgia, serif; font-size: clamp(2.1rem, 5.5vw, 3.4rem); line-height: 1.05; margin: 12px 0 10px; }
+.boss-held p { color: var(--leise); font-size: 1.05rem; max-width: 640px; margin: 0; }
+.boss-held .held-pillen { max-width: none; }
+.guide-raster { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 26px; align-items: start; }
+.guide-titel { font-family: Georgia, serif; font-size: 1.45rem; margin: 30px 0 12px; }
+.blick-box { padding: 20px 24px; border-radius: 16px; border: 1px solid rgba(232, 201, 143, .4);
+  background: radial-gradient(400px 200px at 100% 0%, rgba(232, 201, 143, .12), transparent 70%), var(--karte); }
+.blick-box h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.blick-box ul, .rolle ul, .wipe-liste { margin: 0; padding-left: 20px; }
+.blick-box li, .rolle li, .wipe-liste li { margin: 5px 0; }
+.hinweis-box { padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(250, 204, 21, .45); background: rgba(250, 204, 21, .08); margin-bottom: 14px; font-size: .95rem; }
+.faehigkeiten { display: grid; gap: 12px; }
+.faehigkeit { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--rand); background: var(--karte); border-left: 3px solid var(--akzent); }
+.faehigkeit h3 { margin: 0 0 4px; font-size: 1.02rem; color: #d8d2ff; }
+.faehigkeit p { margin: 0; color: var(--leise); font-size: .95rem; }
+.faehigkeit .tipp { margin-top: 8px; color: var(--text); }
+.faehigkeit .tipp b { color: var(--gold); }
+.phasen { display: grid; gap: 10px; }
+.phase-zeile { padding: 12px 16px; border-radius: 12px; background: rgba(139, 125, 255, .08); border: 1px solid var(--rand); }
+.phase-zeile p { margin: 4px 0 0; color: var(--leise); font-size: .95rem; }
+.rollen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rolle { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--rand); background: var(--karte); font-size: .94rem; }
+.rolle h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.rolle-tank { border-top: 3px solid #60a5fa; } .rolle-heiler { border-top: 3px solid #4ade80; } .rolle-dps { border-top: 3px solid #f87171; }
+.wipe-liste li::marker { color: #f87171; }
+.boss-navi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+.boss-navi .kachel { min-height: 0; padding: 16px 18px; justify-content: center; }
+.boss-navi .kachel span { font-size: .82rem; color: var(--leise); }
+.boss-navi .kachel b { font-family: Georgia, serif; font-size: 1.1rem; }
+.boss-navi .rechts { text-align: right; }
+.boss-liste { position: sticky; top: 84px; padding: 16px; border-radius: 16px; border: 1px solid var(--rand); background: var(--karte); }
+.boss-liste h3 { margin: 0 0 8px; font-family: Georgia, serif; }
+.boss-liste h3 a { color: var(--text); }
+.liste-titel { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin: 12px 0 4px; }
+.boss-liste a:not(h3 a) { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; color: var(--leise); font-size: .92rem; font-weight: 600; }
+.boss-liste a:not(h3 a):hover { background: rgba(139, 125, 255, .12); color: var(--text); text-decoration: none; }
+.boss-liste a.aktiv { background: rgba(139, 125, 255, .2); color: var(--text); }
+.boss-liste img { width: 30px; height: 30px; flex: none; }
+@media (max-width: 960px) {
+  .guide-raster { grid-template-columns: 1fr; }
+  .boss-liste { position: static; }
+  .rollen { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .boss-held { flex-direction: column; align-items: flex-start; }
+  .boss-navi { grid-template-columns: 1fr; }
+  .brotkrumen-pfad { margin-bottom: -40px; }
+}

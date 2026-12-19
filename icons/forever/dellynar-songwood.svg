@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+<defs>
+<linearGradient id="bdellynarR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8a9ff"/><stop offset=".55" stop-color="#6d5dfc"/><stop offset="1" stop-color="#5fd4ff"/></linearGradient>
+<radialGradient id="bdellynarG" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#2a2763"/><stop offset=".6" stop-color="#151638"/><stop offset="1" stop-color="#0a0c22"/></radialGradient>
+<linearGradient id="bdellynarL" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="72"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d4f3ff"/><stop offset="1" stop-color="#7fd0ff"/></linearGradient>
+<filter id="bdellynarF" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M48 4 L84 18 Q88 20 88 25 L88 60 Q88 72 76 80 L52 93 Q48 95 44 93 L20 80 Q8 72 8 60 L8 25 Q8 20 12 18 Z" fill="url(#bdellynarG)" stroke="url(#bdellynarR)" stroke-width="2.4"/>
+<path d="M48 10 L80 22.5 Q82.5 23.5 82.5 26.5 L82.5 59 Q82.5 69 72.5 75.5 L50.5 87.5 Q48 89 45.5 87.5 L23.5 75.5 Q13.5 69 13.5 59 L13.5 26.5 Q13.5 23.5 16 22.5 Z" stroke="#b8a9ff" stroke-opacity=".25" stroke-width="1"/>
+<g filter="url(#bdellynarF)" stroke="url(#bdellynarL)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 28 L60 28 M36 68 L60 68"/><path d="M38 28 Q38 44 48 48 Q58 44 58 28 M38 68 Q38 52 48 48 Q58 52 58 68"/><path d="M43 64 L53 64 L48 56 Z" fill="url(#bdellynarL)" stroke="none"/><circle cx="48" cy="36" r="1.5" fill="url(#bdellynarL)" stroke="none"/>
+</g>
+<path d="M26 24.4 L26.728 26.272 L28.6 27 L26.728 27.728 L26 29.6 L25.272 27.728 L23.4 27 L25.272 26.272 Z" fill="#e8c98f"/>
+<path d="M71 68.9 L71.588 70.412 L73.1 71 L71.588 71.588 L71 73.1 L70.412 71.588 L68.9 71 L70.412 70.412 Z" fill="#cfd8ff"/>
+</svg>
