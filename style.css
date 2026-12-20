@@ -762,3 +762,21 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .viertel p { font-size: .92rem; }
 .cm-version { display: inline-block; margin-right: 10px; padding: 2px 9px; border-radius: 999px; background: rgba(139, 125, 255, .2);
   color: var(--akzent2); font-size: .78rem; }
+
+/* 💬 Discord beitreten */
+.discord-beitreten { grid-column: span 12; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  background: linear-gradient(110deg, rgba(88, 101, 242, .32), rgba(139, 125, 255, .14) 55%, rgba(95, 212, 255, .08)), var(--karte);
+  border-color: rgba(88, 101, 242, .5); min-height: 0; }
+.db-inhalt { display: flex; gap: 18px; align-items: center; flex: 1 1 420px; }
+.db-icon { font-size: 2.6rem; width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; flex: none;
+  background: rgba(88, 101, 242, .35); box-shadow: 0 8px 26px rgba(88, 101, 242, .35); }
+.discord-beitreten h2 { font-size: 1.6rem; }
+.discord-beitreten p { margin: 6px 0 0; color: var(--leise); }
+.db-knopf { padding: 12px 22px; border-radius: 999px; font-weight: 800; color: #fff; background: #5865f2; box-shadow: 0 6px 20px rgba(88, 101, 242, .45);
+  white-space: nowrap; transition: transform .2s; }
+.discord-beitreten:hover .db-knopf { transform: translateY(-2px); }
+.held a, .cm-fuss a { color: var(--akzent2); }
+@media (max-width: 640px) { .db-inhalt { align-items: flex-start; } .db-icon { width: 48px; height: 48px; font-size: 1.9rem; } .db-knopf { width: 100%; text-align: center; } .discord-beitreten h2 { font-size: 1.3rem; } }
+.kachel.discord-beitreten { flex-direction: row; align-items: center; min-height: 0; padding-top: 26px; padding-bottom: 26px; }
+@media (max-width: 640px) { .kachel.discord-beitreten { flex-direction: column; align-items: stretch; } }
+@media (max-width: 640px) { .kachel.discord-beitreten .db-inhalt { flex: none; } .kachel.discord-beitreten h2 { display: block; } }
