@@ -704,3 +704,59 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
   .schritt-karte::before { left: 18px; top: 16px; }
   .befehl-liste div { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* 🌙 Community-Seiten: Stream-Plan, Roadmap, Neu, Clips */
+.cm-laden, .cm-leer { text-align: center; color: var(--leise); padding: 30px 10px; }
+.cm-leer.klein { padding: 12px; font-size: .9rem; }
+.cm-fuss { text-align: center; color: var(--leise); font-size: .88rem; margin: 26px auto 0; max-width: 720px; }
+.cm-fuss a, .cm-leer a { color: var(--akzent2); }
+.cm-unter { margin: 34px 0 14px; font-size: 1.35rem; }
+.cm-etikett { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 6px; }
+.cm-box { max-width: 900px; margin: 0 auto 22px; padding: 24px 26px; border-radius: 20px; border: 1px solid rgba(145, 70, 255, .45);
+  background: linear-gradient(120deg, rgba(145, 70, 255, .2), rgba(95, 212, 255, .06)), var(--karte); }
+.cm-box h2 { margin: 2px 0 6px; font-size: 1.6rem; }
+.cm-box p { margin: 4px 0; }
+.cm-zeit { color: var(--mond); font-weight: 600; margin: 8px 0 14px !important; }
+.cm-box .knopf-haupt { display: inline-block; padding: 10px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.cm-liste { max-width: 900px; margin: 0 auto; display: grid; gap: 14px; }
+.cm-tag { padding: 16px 20px; border-radius: 16px; border: 1px solid var(--rand); background: var(--karte); }
+.cm-tag h3 { margin: 0 0 8px; font-size: 1rem; color: var(--gold); }
+.cm-stream { display: flex; gap: 16px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--rand); }
+.cm-stream:first-of-type { border-top: 0; }
+.cm-uhr { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--akzent2); min-width: 54px; }
+.cm-stream small { display: block; color: var(--leise); }
+.cm-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cm-spalte { padding: 16px; border-radius: 18px; border: 1px solid var(--rand); background: var(--karte); align-self: start; }
+.cm-spalte h3 { margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+.cm-spalte h3 span { font-size: .8rem; padding: 2px 9px; border-radius: 999px; background: rgba(139, 125, 255, .18); color: var(--mond); }
+.cm-idee { padding: 12px 14px; border-radius: 12px; background: rgba(139, 125, 255, .07); border: 1px solid var(--rand); margin-bottom: 10px; }
+.cm-idee p { margin: 0 0 8px; line-height: 1.5; }
+.cm-antwort { font-size: .9rem; color: var(--gold); }
+.cm-stimmen { font-size: .85rem; color: var(--leise); display: flex; justify-content: space-between; }
+.cm-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.cm-updates { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+.cm-update { padding: 22px 24px; border-radius: 18px; border: 1px solid var(--rand); background: var(--karte); }
+.cm-update h2 { margin: 2px 0 10px; font-size: 1.3rem; }
+.cm-update ul { margin: 0; padding-left: 20px; line-height: 1.7; }
+.cm-update li { margin: 5px 0; }
+.cm-datum { font-size: .8rem; color: var(--gold); font-weight: 700; }
+.cm-update code, .held code { background: rgba(160, 175, 255, .12); padding: 1px 6px; border-radius: 6px; font-size: .9em; color: var(--mond); }
+.cm-clip { display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid var(--rand);
+  background: var(--karte); color: var(--text); text-decoration: none; transition: transform .2s, border-color .2s; }
+.cm-clip:hover { transform: translateY(-3px); border-color: rgba(145, 70, 255, .6); }
+.cm-clip.gross { max-width: 760px; margin: 0 auto; }
+.cm-bild { position: relative; aspect-ratio: 16 / 9; background: #0c1024; }
+.cm-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-kein-bild { display: grid; place-items: center; height: 100%; font-size: 2.4rem; }
+.cm-sterne { position: absolute; right: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(5, 8, 18, .75); font-weight: 700; }
+.cm-text { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.cm-text small { color: var(--leise); }
+.cm-clip.gross .cm-text b { font-size: 1.2rem; }
+.viertel { grid-column: span 3; }
+@media (max-width: 900px) { .cm-spalten { grid-template-columns: 1fr; } .viertel { grid-column: span 6; } }
+@media (max-width: 640px) { .viertel { grid-column: span 12; } }
+.viertel h2 { font-size: 1.45rem; display: block; line-height: 1.25; }
+.viertel h2 .pfeil { display: inline-block; margin-left: 6px; font-size: 1.1rem; }
+@media (max-width: 1100px) { .viertel { grid-column: span 6; } }
+.viertel p { font-size: .92rem; }
