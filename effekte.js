@@ -1,3 +1,13 @@
+// 🔍 Suche nachladen (suche.js liegt im selben Ordner wie diese Datei)
+(function () {
+  const s = document.currentScript;
+  if (!s || document.querySelector("script[data-suche]")) return;
+  const t = document.createElement("script");
+  t.src = s.src.replace(/effekte\.js(\?.*)?$/, "suche.js");
+  t.dataset.suche = "1";
+  document.head.appendChild(t);
+})();
+
 // ✨ Effekte & kleine Spielereien im Lunarversum
 (function () {
   const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

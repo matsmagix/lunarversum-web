@@ -780,3 +780,43 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .kachel.discord-beitreten { flex-direction: row; align-items: center; min-height: 0; padding-top: 26px; padding-bottom: 26px; }
 @media (max-width: 640px) { .kachel.discord-beitreten { flex-direction: column; align-items: stretch; } }
 @media (max-width: 640px) { .kachel.discord-beitreten .db-inhalt { flex: none; } .kachel.discord-beitreten h2 { display: block; } }
+
+/* 🔍 Suche */
+.such-knopf { display: flex; align-items: center; gap: 8px; margin-left: 18px; padding: 7px 10px 7px 12px; border-radius: 999px;
+  border: 1px solid var(--rand); background: rgba(139, 125, 255, .08); color: var(--leise); font: inherit; font-size: .9rem; cursor: pointer;
+  transition: border-color .2s, color .2s; }
+.such-knopf:hover { border-color: rgba(139, 125, 255, .55); color: var(--text); }
+.such-knopf svg, .such-zeile svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; flex: none; }
+.such-knopf kbd { font: 600 .75rem/1 ui-monospace, monospace; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--rand); color: var(--leise); }
+.such-offen, .such-offen body { overflow: hidden; }
+.such-fenster { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: flex-start; padding: 9vh 16px 16px; }
+.such-fenster[hidden] { display: none; }
+.such-hintergrund { position: absolute; inset: 0; background: rgba(3, 5, 12, .72); backdrop-filter: blur(6px); }
+.such-box { position: relative; width: min(680px, 100%); max-height: 78vh; display: flex; flex-direction: column; border-radius: 18px;
+  border: 1px solid rgba(139, 125, 255, .4); background: #0b1022; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); overflow: hidden;
+  animation: such-rein .18s ease-out; }
+@keyframes such-rein { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+.such-zeile { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--rand); color: var(--leise); }
+.such-zeile input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 1.1rem; }
+.such-zeile input::-webkit-search-cancel-button { display: none; }
+.such-zu { font: 600 .75rem/1 ui-monospace, monospace; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--rand); background: none;
+  color: var(--leise); cursor: pointer; }
+.such-liste { overflow-y: auto; padding: 6px 8px 10px; }
+.such-gruppe { padding: 12px 10px 6px; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+.such-treffer { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 12px; border-radius: 12px; color: var(--text);
+  text-decoration: none !important; border: 1px solid transparent; }
+.such-treffer.aktiv { background: rgba(139, 125, 255, .14); border-color: rgba(139, 125, 255, .4); }
+.such-titel { font-weight: 700; }
+.such-titel small { color: var(--leise); font-weight: 400; }
+.such-ort { font-size: .78rem; color: var(--leise); white-space: nowrap; align-self: center; }
+.such-text { grid-column: 1 / -1; font-size: .86rem; color: var(--leise); line-height: 1.45; overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.such-treffer mark { background: rgba(232, 201, 143, .28); color: var(--text); border-radius: 3px; padding: 0 1px; }
+.such-leer, .such-start p { text-align: center; color: var(--leise); padding: 26px 10px 8px; margin: 0; }
+.such-vorschlaege { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 10px 20px; }
+.such-vorschlaege button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rand); background: rgba(139, 125, 255, .08);
+  color: var(--text); font: inherit; font-size: .88rem; cursor: pointer; }
+.such-vorschlaege button:hover { border-color: rgba(139, 125, 255, .55); }
+.such-fuss { padding: 9px 16px; border-top: 1px solid var(--rand); font-size: .76rem; color: var(--leise); }
+@media (max-width: 860px) { .such-knopf .such-tipp, .such-knopf kbd { display: none; } .such-knopf { margin-left: 8px; padding: 8px; } }
+@media (max-width: 560px) { .such-fenster { padding: 10px; } .such-box { max-height: 88vh; } .such-fuss { display: none; } .such-ort { display: none; } }
