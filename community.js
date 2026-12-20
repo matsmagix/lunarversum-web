@@ -85,9 +85,12 @@
   // ---------- 📢 Neu bei fuechslein ----------
   async function neu() {
     const d = await laden("/patchnotes.json");
+    const held = document.querySelector(".held p");
+    if (held && d.version) held.insertAdjacentHTML("beforeend", ` <br><b>Aktuelle Version: ${esc(d.version)}</b>`);
     ziel.innerHTML = d.updates.map((u) => {
       const datum = /^\d{4}-\d{2}-\d{2}/.test(u.id) ? new Date(u.id.slice(0, 10)).toLocaleDateString("de-DE") : esc(u.id);
-      return `<article class="cm-update"><div class="cm-datum">${datum}</div><h2>${esc(u.titel)}</h2>
+      const version = u.version ? `<span class="cm-version">v${esc(u.version)}</span>` : "";
+      return `<article class="cm-update"><div class="cm-datum">${version}${datum}</div><h2>${esc(u.titel)}</h2>
         <ul>${u.punkte.map((p) => `<li>${md(p)}</li>`).join("")}</ul></article>`;
     }).join("") || '<p class="cm-leer">Noch keine Neuigkeiten.</p>';
   }
