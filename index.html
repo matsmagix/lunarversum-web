@@ -3,91 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Barrow Deeps – WoW Forever Guide – Lunarversum</title>
-  <meta name="description" content="Alle Bosse aus Barrow Deeps in WoW Forever – Taktiken auf Deutsch.">
+  <title>Lunarversum – Mats' Projekte</title>
+  <meta name="description" content="Willkommen im Lunarversum – die Startseite für alle Projekte von Mats, darunter der Discord-Bot fuechslein.">
   <meta name="theme-color" content="#8b7dff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lunarversum">
-  <meta property="og:title" content="Barrow Deeps – WoW Forever Guide – Lunarversum">
-  <meta property="og:description" content="Alle Bosse aus Barrow Deeps in WoW Forever – Taktiken auf Deutsch.">
-  <meta property="og:url" content="https://lunarversum.de/forever/barrow-deeps/">
+  <meta property="og:title" content="Lunarversum – Mats' Projekte">
+  <meta property="og:description" content="Willkommen im Lunarversum – Discord-Bot fuechslein, Twitch-Tipps und alles, was noch kommt.">
+  <meta property="og:url" content="https://lunarversum.de/">
   <meta property="og:image" content="https://lunarversum.de/vorschau.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <span class="sternschnuppe"></span><span class="sternschnuppe"></span><span class="sternschnuppe"></span>
 <header>
   <a class="logo" href="/"><span class="mini-mond" data-mondphase="klein"></span>Lunarversum</a>
-  <nav><a href="/">Start</a><a href="/#projekte">Projekte</a><a href="../../news.html">News</a><a class="aktiv" href="../../gaming.html">Gaming</a><a href="../../twitch.html">Twitch</a><a href="../../ueber.html">Über mich</a></nav>
+  <nav>
+    <a class="aktiv" href="/">Start</a>
+    <a href="#projekte">Projekte</a>
+    <a href="news.html">News</a><a href="gaming.html">Gaming</a><a href="twitch.html">Twitch</a>
+    <a href="ueber.html">Über mich</a>
+  </nav>
 </header>
+
 <main>
-  <nav class="brotkrumen-pfad" aria-label="Pfad"><a class="zurueck-knopf" href="../index.html">← WoW Forever</a><span class="krumen"><a href="../../gaming.html">Gaming</a> <i>›</i> <a href="../../wow.html">WoW</a> <i>›</i> <a href="../../guides.html">Guides</a> <i>›</i> <a href="../index.html">WoW Forever</a> <i>›</i> <span>Barrow Deeps</span></span></nav>
-  <section class="held klein raid-held thema-barrow">
-    <div class="vorzeile">WoW Forever · 10 Spieler</div>
-    <h1><img class="titel-symbol" src="../../icons/forever/barrow-deeps.svg" alt="" width="64" height="64"> <span class="gold">Barrow Deeps</span></h1>
-    <p>Die Barrow Deeps sind das Gefängnis der Wächterinnen, in dem Illidan zehntausend Jahre gefangen war. Der Raid hat drei Eingänge, die jeweils in einen anderen Teil führen. Die ersten fünf Bosse sind sofort offen, der Rest liegt hinter der Tür zum Vord&#x27;anaar-Gefängnis.</p>
-    <div class="held-pillen"><span class="pille">👥 <b>10 Spieler</b></span><span class="pille">📍 Hyjal · Winterquell · Blackmaw Hold</span>
-      <span class="pille">💀 <b>9</b> Bosse</span><span class="pille">🔑 Keine Einstimmung – letzte drei Bosse hinter einer Tür</span></div>
+  <section class="held">
+    <div class="mond-buehne">
+      <div class="mond" id="mond" data-mondphase="gross" role="button" tabindex="0" aria-label="Mondphase wechseln"><div class="oberflaeche"></div></div>
+      <div class="umlaufbahn"><span class="trabant"></span></div>
+    </div>
+    <div class="vorzeile">Mats' Projekte</div>
+    <h1>Willkommen im <span>Lunarversum</span></h1>
+    <p>Hier findest du alles, woran ich gerade baue – vom Discord-Bot bis zu allem, was noch kommt.</p>
+    <div class="held-pillen">
+      <button class="pille knopf-pille" id="mondphase" type="button" title="Klick: heutige Mondphase auf dem großen Mond zeigen">🌙 Mondphase wird berechnet …</button>
+      <span class="pille" id="gruss">✨ Tipp: Klick auf den Mond</span>
+    </div>
   </section>
-  <div class="raid-infos"><div class="raid-info"><b>🚪 Eingänge</b><p>Mount Hyjal (nördliche Tainted Foothills), Winterquell (Ruine südlich des Kel'Theril-Sees) und hinter dem Endboss des Dungeons Blackmaw Hold.</p></div><div class="raid-info"><b>🗝️ Die verschlossene Tür</b><p>Die ersten fünf Bosse lassen je einen Splitter fallen. Daraus baut ihr die <b>Brosche der Wächterinnen</b> – zusammen mit Ruf bei den Watchers öffnet sie den letzten Abschnitt.</p></div><div class="raid-info"><b>👻 Versteckter Boss</b><p>Nach Sonya Darkhallow lässt sich ihr Leichnam wiederbeleben – das öffnet den Weg zu Umbrinoth.</p></div><div class="raid-info"><b>🧑‍🤝‍🧑 Aufstellung</b><p>Meist 2 Tanks, 2 Heiler, 6 DPS. Bei reinen DPS-Checks wie Well of Sorrow lohnt sich ein Tank weniger.</p></div></div>
-  <div class="abschnitt-titel">Offener Bereich</div>
-  <div class="boss-raster">
-    <a class="kachel boss-kachel thema-barrow" href="chillhowl.html">
-      <img src="../../icons/forever/chillhowl.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 1</span><h3>Chillhowl</h3><span class="sterne" title="Schwierigkeit 1 von 5">★<b>★★★★</b></span><span class="boss-meta">⏱ 3–5 Min.</span></div>
+
+  <div class="abschnitt-titel" id="projekte">✨ Projekte</div>
+
+  <div class="kacheln">
+    <!-- ===== Discord-Bot ===== -->
+    <a class="kachel gross discord-kachel" href="https://bot.lunarversum.de">
+      <div class="deko" data-mondphase="mittel"><img class="avatar" src="https://bot.lunarversum.de/avatar.png" alt="" onerror="this.style.display='none'"></div>
+      <div class="inhalt">
+        <h2>fuechslein <span class="pfeil">→</span></h2>
+        <p>Mein Discord-Bot mit KI-Chat, fünf Welten, Level &amp; Münzen, Spielen, Twitch-Clips, Events und Dashboard.</p>
+        <div class="status" id="bot-status">
+          <span class="pille"><span class="punkt" id="bot-punkt"></span><b id="bot-online">Status wird geladen …</b></span>
+        </div>
+      </div>
+      <div class="links"><span>Bot-Seite</span><span>Dashboard</span><span>Befehle</span></div>
     </a>
-    <a class="kachel boss-kachel thema-barrow" href="elder-tangleclaw.html">
-      <img src="../../icons/forever/elder-tangleclaw.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 2</span><h3>Elder Tangleclaw</h3><span class="sterne" title="Schwierigkeit 3 von 5">★★★<b>★★</b></span><span class="boss-meta">⏱ 4–6 Min.</span></div>
+
+    <!-- ===== Über mich ===== -->
+    <a class="kachel mittel ueber-kachel" href="ueber.html">
+      <img class="ueber-foto" src="mats.jpg" alt="">
+      <div>
+        <h2>Über mich <span class="pfeil">→</span></h2>
+        <p>Wer hinter dem Lunarversum steckt und wie du mich erreichst.</p>
+      </div>
+      <div class="links"><span>Profil</span><span>Kontakt</span></div>
     </a>
-    <a class="kachel boss-kachel thema-barrow" href="khalith-the-dreadspinner.html">
-      <img src="../../icons/forever/khalith-the-dreadspinner.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 3</span><h3>Khalith the Dreadspinner</h3><span class="sterne" title="Schwierigkeit 3 von 5">★★★<b>★★</b></span><span class="boss-meta">⏱ ca. 4 Min.</span></div>
+
+    <!-- ===== Platzhalter – später durch echte Projekte ersetzen =====
+         Vorlage für ein neues Projekt:
+         <a class="kachel drittel" href="https://NAME.lunarversum.de">
+           <div><h2>Projektname <span class="pfeil">→</span></h2><p>Kurze Beschreibung.</p></div>
+           <div class="links"><span>Link 1</span><span>Link 2</span></div>
+         </a>
+    -->
+    <!-- ===== Twitch-Empfehlungen ===== -->
+    <a class="kachel drittel twitch-kachel" href="twitch.html">
+      <div>
+        <span class="etikett live-etikett" id="twitch-etikett">📺 Empfehlungen</span>
+        <h2>Twitch <span class="pfeil">→</span></h2>
+        <p>Kanäle, die ich gerne schaue – mit Live-Anzeige.</p>
+      </div>
+      <div class="links"><span>Wer ist live?</span></div>
     </a>
-    <a class="kachel boss-kachel thema-barrow" href="well-of-sorrow.html">
-      <img src="../../icons/forever/well-of-sorrow.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 4</span><h3>Well of Sorrow</h3><span class="sterne" title="Schwierigkeit 4 von 5">★★★★<b>★</b></span><span class="boss-meta">⏱ 3–4 Min.</span></div>
+    <!-- ===== Gaming ===== -->
+    <a class="kachel drittel gaming-kachel" href="gaming.html">
+      <div>
+        <span class="etikett gold-etikett">Spieleprojekte</span>
+        <h2>Gaming <span class="pfeil">→</span></h2>
+        <p>Meine Projekte rund um Spiele – den Anfang macht World of Warcraft.</p>
+      </div>
+      <div class="links"><span>World of Warcraft</span><span>Bald mehr</span></div>
     </a>
-    <a class="kachel boss-kachel thema-barrow" href="amethrax.html">
-      <img src="../../icons/forever/amethrax.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 5</span><h3>Amethrax</h3><span class="sterne" title="Schwierigkeit 3 von 5">★★★<b>★★</b></span><span class="boss-meta">⏱ 3–5 Min.</span></div>
+    <!-- ===== Bot-Anleitung ===== -->
+    <a class="kachel drittel anleitung-kachel" href="bot-anleitung.html">
+      <div>
+        <span class="etikett">🧭 Anleitung</span>
+        <h2>Bot-Anleitung <span class="pfeil">→</span></h2>
+        <p>fuechslein in 5 Minuten auf deinem Discord-Server – Schritt für Schritt.</p>
+      </div>
+      <div class="links"><span>Einrichtung</span><span>Hilfe</span></div>
+    </a>
+    <!-- ===== Discord-Server ===== -->
+    <a class="kachel discord-beitreten" href="https://discord.gg/sMYVt65pnc" target="_blank" rel="noopener">
+      <div class="db-inhalt">
+        <span class="db-icon" aria-hidden="true">💬</span>
+        <div><span class="etikett">Community</span><h2>Komm auf den Lunarversum-Discord <span class="pfeil">→</span></h2>
+          <p>Updates zu allen Projekten, Ideen einreichen, Bot ausprobieren, Stream-Erinnerungen – und einfach quatschen.</p></div>
+      </div>
+      <span class="db-knopf">Discord beitreten</span>
+    </a>
+    <!-- ===== News ===== -->
+    <div class="kachel news-kachel">
+      <div class="news-kachel-kopf">
+        <div><span class="etikett">📰 Neuigkeiten</span><h2><a href="news.html">News <span class="pfeil">→</span></a></h2>
+          <p>Tipps, Empfehlungen und Neues rund um WoW, Addons, Gaming und das Lunarversum.</p></div>
+        <a class="db-knopf news-alle" href="news.html">Alle News</a>
+      </div>
+      <div class="start-news" id="start-news"><a class="start-news-punkt" href="news.html"><b>Zu den News →</b></a></div>
+    </div>
+    <!-- ===== Community: Stream-Plan, Clips, Roadmap, Neu ===== -->
+    <a class="kachel viertel" href="stream-plan.html">
+      <div><span class="etikett live-etikett">📅 Twitch</span><h2>Stream-Plan <span class="pfeil">→</span></h2>
+        <p>Wann wird gestreamt? Immer aktuell aus Discord.</p></div>
+    </a>
+    <a class="kachel viertel" href="clips.html">
+      <div><span class="etikett gold-etikett">🏆 Community</span><h2>Clip des Monats <span class="pfeil">→</span></h2>
+        <p>Die besten Clips – gewählt mit ⭐ auf Discord.</p></div>
+    </a>
+    <a class="kachel viertel" href="roadmap.html">
+      <div><span class="etikett">💡 Ideen</span><h2>Roadmap <span class="pfeil">→</span></h2>
+        <p>Was geplant ist, was gerade entsteht, was fertig ist.</p></div>
+    </a>
+    <a class="kachel viertel" href="neu.html">
+      <div><span class="etikett">📢 fuechslein</span><h2>Neu <span class="pfeil">→</span></h2>
+        <p>Neue Funktionen und Änderungen des Bots.</p></div>
     </a>
   </div>
-  <div class="abschnitt-titel">Vord&#x27;anaar-Gefängnis (Brosche nötig)</div>
-  <div class="boss-raster">
-    <a class="kachel boss-kachel thema-barrow" href="dellynar-songwood.html">
-      <img src="../../icons/forever/dellynar-songwood.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 6</span><h3>Del&#x27;lynar Songwood</h3><span class="sterne" title="Schwierigkeit 2 von 5">★★<b>★★★</b></span><span class="boss-meta">⏱ 3–5 Min.</span></div>
-    </a>
-    <a class="kachel boss-kachel thema-barrow" href="ravus-and-darlissa.html">
-      <img src="../../icons/forever/ravus-and-darlissa.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 7</span><h3>Ravus und Darlissa</h3><span class="sterne" title="Schwierigkeit 4 von 5">★★★★<b>★</b></span><span class="boss-meta">⏱ 4–5 Min.</span></div>
-    </a>
-    <a class="kachel boss-kachel thema-barrow" href="sonya-darkhallow.html">
-      <img src="../../icons/forever/sonya-darkhallow.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 8</span><h3>Sonya Darkhallow</h3><span class="sterne" title="Schwierigkeit 4 von 5">★★★★<b>★</b></span><span class="boss-meta">⏱ 4–6 Min.</span></div>
-    </a>
-  </div>
-  <div class="abschnitt-titel">Versteckt</div>
-  <div class="boss-raster">
-    <a class="kachel boss-kachel thema-barrow" href="umbrinoth.html">
-      <img src="../../icons/forever/umbrinoth.svg" alt="" width="72" height="72">
-      <div><span class="boss-nr">Boss 9</span><h3>Umbrinoth</h3><span class="sterne leer">noch unbekannt</span><span class="boss-meta">⏱ unbekannt</span></div>
-    </a>
-  </div>
-  <p class="hinweis-klein marken-hinweis">Stand: 19.12.2026. Hotfixes können Werte und Abläufe ändern. Eigene Zusammenfassung auf Basis von <a href="https://www.method.gg/wow-forever" target="_blank" rel="noopener">Method.gg</a> · <a href="https://www.warcrafttavern.com/forever/guides/raids/" target="_blank" rel="noopener">Warcraft Tavern</a> · <a href="https://www.icy-veins.com/wow-forever/raid-overview" target="_blank" rel="noopener">Icy Veins</a> · <a href="https://kami-labs.fr/en/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/" target="_blank" rel="noopener">Kami Labs</a> · <a href="https://mobalytics.gg/wow-forever/raids" target="_blank" rel="noopener">Mobalytics</a>.<br>
-    World of Warcraft ist eine Marke von Blizzard Entertainment. Dies ist ein privates Fanprojekt ohne Verbindung zu Blizzard.</p>
 </main>
+
 <footer>
-  <a href="../../impressum.html">Impressum</a>·<a href="../../datenschutz.html">Datenschutz</a>
+  <a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a>
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
-<script src="../../effekte.js"></script>
-<script src="../../beute.js"></script>
+
+<script src="status.js"></script>
+<script src="community.js"></script>
+<script src="effekte.js"></script>
 </body>
 </html>
