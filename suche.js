@@ -3,8 +3,8 @@
 (function () {
   const skript = document.currentScript;
   const BASIS = skript ? skript.src.replace(/suche\.js(\?.*)?$/, "") : "/";
-  const ARTEN = { seite: "📄 Seiten", guide: "⚔️ Guides", boss: "🐉 Bosse", item: "💰 Beute", befehl: "🦊 Bot-Befehle" };
-  const REIHENFOLGE = ["seite", "guide", "boss", "item", "befehl"];
+  const ARTEN = { news: "📰 News", seite: "📄 Seiten", guide: "⚔️ Guides", boss: "🐉 Bosse", item: "💰 Beute", befehl: "🦊 Bot-Befehle" };
+  const REIHENFOLGE = ["seite", "news", "guide", "boss", "item", "befehl"];
   let index = null, ladeVersprechen = null, treffer = [], auswahl = 0;
 
   const norm = (s) => String(s || "").toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -45,6 +45,15 @@
         .then((r) => r.json())
         .then((d) => {
           index = d.eintraege.map((e) => ({ ...e, _t: norm(e.t), _h: norm(e.h), _s: norm(e.s), _x: norm(e.x), _b: norm(e.b) }));
+          // News kommen live vom Bot dazu (wenn er erreichbar ist)
+          return fetch("https://bot.lunarversum.de/webseite/news.json", { cache: "no-store" }).then((r) => r.json()).then((n) => {
+            const text = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+            (n.beitraege || []).forEach((b) => {
+              const e = { t: b.titel, u: "/news.html#" + encodeURIComponent(b.id), b: "📰 " + b.thema_name, s: b.anriss || "",
+                          h: "", x: text(b.html).slice(0, 4000), a: "news" };
+              index.push({ ...e, _t: norm(e.t), _h: "", _s: norm(e.s), _x: norm(e.x), _b: norm(e.b) });
+            });
+          }).catch(() => {});
         })
         .catch(() => { ladeVersprechen = null; liste.innerHTML = '<p class="such-leer">😴 Die Suche konnte nicht geladen werden.</p>'; });
     }

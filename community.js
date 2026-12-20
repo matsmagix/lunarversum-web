@@ -4,7 +4,6 @@
   const BOT = "https://bot.lunarversum.de";
   const seite = document.body.dataset.seite;
   const ziel = document.getElementById("cm-inhalt");
-  if (!seite || !ziel) return;
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
@@ -120,6 +119,92 @@
     ziel.innerHTML = html || (d.gewinner.length ? "" : '<p class="cm-leer">🎬 Noch kein Clip des Monats – die Abstimmung läuft auf Discord!</p>');
   }
 
-  const aktionen = { streamplan, roadmap, neu, clips };
-  (aktionen[seite] || (() => {}))().catch(() => fehler());
+  // ---------- 📰 News ----------
+  const DATUM = { day: "2-digit", month: "long", year: "numeric" };
+  function newsKarte(b, offen) {
+    const datum = new Date(b.datum).toLocaleDateString("de-DE", DATUM);
+    const geaendert = b.geaendert ? ` · aktualisiert ${new Date(b.geaendert).toLocaleDateString("de-DE", DATUM)}` : "";
+    const knoepfe = (b.links || []).map((l, i) =>
+      `<a class="${i === 0 ? "knopf-haupt" : "news-knopf"}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`).join("");
+    return `<article class="news-beitrag${offen ? " offen" : ""}${b.angeheftet ? " angeheftet" : ""}" id="${esc(b.id)}" data-thema="${esc(b.thema)}">
+      <div class="news-kopf">
+        <span class="news-thema">${esc(b.thema_emoji)} ${esc(b.thema_name)}</span>${b.angeheftet ? '<span class="news-pin">📌 Angeheftet</span>' : ""}
+        <span class="news-datum">${datum}${geaendert}</span>
+      </div>
+      <h2><a href="#${esc(b.id)}">${esc(b.titel)}</a></h2>
+      ${b.anriss ? `<p class="news-anriss">${esc(b.anriss)}</p>` : ""}
+      <div class="news-text">${b.html}${knoepfe ? `<div class="news-knoepfe">${knoepfe}</div>` : ""}</div>
+      <div class="news-fuss">
+        <button type="button" class="news-mehr" aria-expanded="${offen}">${offen ? "Weniger anzeigen ▲" : "Weiterlesen ▼"}</button>
+        <button type="button" class="news-teilen" title="Link kopieren">🔗 Link kopieren</button>
+      </div>
+    </article>`;
+  }
+  async function news() {
+    const d = await laden("/webseite/news.json");
+    const liste = d.beitraege || [];
+    if (!liste.length) {
+      ziel.innerHTML = '<p class="cm-leer">📭 Noch keine News – schau bald wieder vorbei!</p>';
+      return;
+    }
+    const ziel_id = decodeURIComponent(location.hash.slice(1));
+    ziel.innerHTML = liste.map((b, i) => newsKarte(b, b.id === ziel_id || (!ziel_id && i === 0))).join("");
+
+    // Filter nach Thema (nur Themen, die es auch gibt)
+    const vorhanden = [...new Set(liste.map((b) => b.thema))];
+    const filter = document.getElementById("news-filter");
+    if (filter && vorhanden.length > 1) {
+      filter.hidden = false;
+      filter.innerHTML = `<button type="button" class="aktiv" data-thema="">Alle</button>` + vorhanden.map((t) =>
+        `<button type="button" data-thema="${esc(t)}">${esc(d.themen[t]?.emoji || "")} ${esc(d.themen[t]?.name || t)}</button>`).join("");
+      filter.addEventListener("click", (ev) => {
+        const k = ev.target.closest("button");
+        if (!k) return;
+        filter.querySelectorAll("button").forEach((x) => x.classList.toggle("aktiv", x === k));
+        ziel.querySelectorAll(".news-beitrag").forEach((a) => { a.hidden = !!k.dataset.thema && a.dataset.thema !== k.dataset.thema; });
+      });
+    }
+    ziel.addEventListener("click", async (ev) => {
+      const artikel = ev.target.closest(".news-beitrag");
+      if (!artikel) return;
+      if (ev.target.closest(".news-mehr")) {
+        const offen = artikel.classList.toggle("offen");
+        const k = artikel.querySelector(".news-mehr");
+        k.textContent = offen ? "Weniger anzeigen ▲" : "Weiterlesen ▼";
+        k.setAttribute("aria-expanded", offen);
+        if (!offen) artikel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } else if (ev.target.closest(".news-teilen")) {
+        const k = ev.target.closest(".news-teilen");
+        const url = location.href.split("#")[0] + "#" + artikel.id;
+        try { await navigator.clipboard.writeText(url); k.textContent = "✅ Kopiert!"; }
+        catch (e) { prompt("Link zum Beitrag:", url); }
+        setTimeout(() => { k.textContent = "🔗 Link kopieren"; }, 2000);
+      } else if (ev.target.closest("h2 a")) {
+        artikel.classList.add("offen");
+        artikel.querySelector(".news-mehr").textContent = "Weniger anzeigen ▲";
+      }
+    });
+    if (ziel_id) {
+      const a = document.getElementById(ziel_id);
+      if (a) setTimeout(() => a.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
+    }
+  }
+
+  // ---------- 📰 Neueste News auf der Startseite ----------
+  async function startNews() {
+    const box = document.getElementById("start-news");
+    if (!box) return;
+    try {
+      const d = await laden("/webseite/news.json");
+      const liste = (d.beitraege || []).slice(0, 3);
+      if (!liste.length) return;
+      box.innerHTML = liste.map((b) => `<a class="start-news-punkt" href="news.html#${encodeURIComponent(b.id)}">
+        <span class="news-thema">${esc(b.thema_emoji)} ${esc(b.thema_name)}</span><b>${esc(b.titel)}</b>
+        <small>${new Date(b.datum).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })}</small></a>`).join("");
+    } catch (e) { /* Startseite bleibt mit Standardtext */ }
+  }
+
+  const aktionen = { streamplan, roadmap, neu, clips, news };
+  if (document.getElementById("start-news")) startNews();
+  if (seite && ziel) (aktionen[seite] || (() => Promise.resolve()))().catch(() => fehler());
 })();

@@ -820,3 +820,57 @@ a.boss-kachel:hover img { transform: scale(1.08) rotate(-4deg); }
 .such-fuss { padding: 9px 16px; border-top: 1px solid var(--rand); font-size: .76rem; color: var(--leise); }
 @media (max-width: 860px) { .such-knopf .such-tipp, .such-knopf kbd { display: none; } .such-knopf { margin-left: 8px; padding: 8px; } }
 @media (max-width: 560px) { .such-fenster { padding: 10px; } .such-box { max-height: 88vh; } .such-fuss { display: none; } .such-ort { display: none; } }
+
+/* 📰 News */
+.news-filter { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 900px; margin: 0 auto 22px; }
+.news-filter button { font: inherit; font-size: .9rem; color: var(--text); background: var(--karte); border: 1px solid var(--rand);
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+.news-filter button:hover { border-color: rgba(139, 125, 255, .5); }
+.news-filter button.aktiv { background: rgba(139, 125, 255, .25); border-color: var(--akzent); }
+.news-liste { display: grid; gap: 20px; max-width: 900px; margin: 0 auto; }
+.news-beitrag { position: relative; padding: 24px 26px 18px; border-radius: 20px; border: 1px solid var(--rand); background: var(--karte);
+  backdrop-filter: blur(6px); scroll-margin-top: 90px; }
+.news-beitrag.angeheftet { border-color: rgba(232, 201, 143, .45); }
+.news-kopf { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: .82rem; }
+.news-thema { display: inline-block; font-weight: 700; color: var(--akzent2); background: rgba(95, 212, 255, .1);
+  border: 1px solid rgba(95, 212, 255, .25); border-radius: 999px; padding: 2px 10px; font-size: .78rem; }
+.news-pin { color: var(--gold); font-weight: 700; }
+.news-datum { color: var(--leise); margin-left: auto; }
+.news-beitrag h2 { margin: 10px 0 6px; font-size: 1.45rem; line-height: 1.3; }
+.news-beitrag h2 a { color: inherit; text-decoration: none; }
+.news-beitrag h2 a:hover { color: var(--akzent2); }
+.news-anriss { margin: 0 0 6px; color: var(--mond); font-size: 1.02rem; }
+.news-text { display: none; margin-top: 14px; line-height: 1.7; }
+.news-beitrag.offen .news-text { display: block; animation: news-auf .35s ease; }
+@keyframes news-auf { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.news-text h3 { margin: 22px 0 8px; font-size: 1.12rem; }
+.news-text ul { padding-left: 22px; margin: 8px 0; }
+.news-text li { margin: 6px 0; }
+.news-text a { color: var(--akzent2); }
+.news-text code { background: rgba(255, 255, 255, .08); padding: 1px 6px; border-radius: 6px; }
+.news-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px; }
+.news-knopf { display: inline-block; padding: 10px 18px; border-radius: 12px; border: 1px solid var(--rand); color: var(--text);
+  text-decoration: none; background: rgba(255, 255, 255, .04); }
+.news-knopf:hover { border-color: var(--akzent); }
+.news-knoepfe .knopf-haupt { margin: 0; }
+.news-fuss { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rand); }
+.news-fuss button { font: inherit; font-size: .88rem; background: none; border: 0; color: var(--akzent2); cursor: pointer; padding: 4px 0; }
+.news-fuss .news-teilen { color: var(--leise); }
+.news-fuss button:hover { text-decoration: underline; }
+/* Startseite */
+.news-kachel { grid-column: 1 / -1; display: block; }
+.news-kachel-kopf { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.news-kachel h2 a { color: inherit; text-decoration: none; }
+.news-alle { text-decoration: none; background: linear-gradient(135deg, #8b7dff, #6a5cff); box-shadow: 0 6px 20px rgba(139, 125, 255, .4); }
+.start-news { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.start-news-punkt { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--rand);
+  background: rgba(255, 255, 255, .03); color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
+.start-news-punkt:hover { border-color: rgba(139, 125, 255, .55); transform: translateY(-2px); }
+.start-news-punkt .news-thema { align-self: flex-start; }
+.start-news-punkt small { color: var(--leise); }
+@media (max-width: 640px) {
+  .news-beitrag { padding: 20px 18px 14px; }
+  .news-datum { margin-left: 0; width: 100%; }
+  .news-beitrag h2 { font-size: 1.25rem; }
+}
+.news-text .knopf-haupt, .news-text .news-knopf { color: #fff; text-decoration: none; }
