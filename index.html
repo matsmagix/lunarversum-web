@@ -3,154 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lunarversum – Mats' Projekte</title>
-  <meta name="description" content="Willkommen im Lunarversum – die Startseite für alle Projekte von Mats, darunter der Discord-Bot fuechslein.">
+  <title>WoW Forever – Raid-Guides – Lunarversum</title>
+  <meta name="description" content="Deutsche Raid-Guides für WoW Forever: Barrow Deeps, Hyjal Summit und Onyxias Hort.">
   <meta name="theme-color" content="#8b7dff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lunarversum">
-  <meta property="og:title" content="Lunarversum – Mats' Projekte">
-  <meta property="og:description" content="Willkommen im Lunarversum – Discord-Bot fuechslein, Twitch-Tipps und alles, was noch kommt.">
-  <meta property="og:url" content="https://lunarversum.de/">
+  <meta property="og:title" content="WoW Forever – Raid-Guides – Lunarversum">
+  <meta property="og:description" content="Deutsche Raid-Guides für WoW Forever: Barrow Deeps, Hyjal Summit und Onyxias Hort.">
+  <meta property="og:url" content="https://lunarversum.de/forever/">
   <meta property="og:image" content="https://lunarversum.de/vorschau.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="de_DE">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌙%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <span class="sternschnuppe"></span><span class="sternschnuppe"></span><span class="sternschnuppe"></span>
 <header>
   <a class="logo" href="/"><span class="mini-mond" data-mondphase="klein"></span>Lunarversum</a>
-  <nav>
-    <a class="aktiv" href="/">Start</a>
-    <a href="#projekte">Projekte</a>
-    <a href="news.html">News</a><a href="gaming.html">Gaming</a><a href="twitch.html">Twitch</a>
-    <a href="ueber.html">Über mich</a>
-  </nav>
+  <nav><a href="/">Start</a><a href="/#projekte">Projekte</a><a href="../news.html">News</a><a class="aktiv" href="../gaming.html">Gaming</a><a href="../twitch.html">Twitch</a><a href="../ueber.html">Über mich</a></nav>
 </header>
-
 <main>
-  <section class="held">
-    <div class="mond-buehne">
-      <div class="mond" id="mond" data-mondphase="gross" role="button" tabindex="0" aria-label="Mondphase wechseln"><div class="oberflaeche"></div></div>
-      <div class="umlaufbahn"><span class="trabant"></span></div>
-    </div>
-    <div class="vorzeile">Mats' Projekte</div>
-    <h1>Willkommen im <span>Lunarversum</span></h1>
-    <p>Hier findest du alles, woran ich gerade baue – vom Discord-Bot bis zu allem, was noch kommt.</p>
-    <div class="held-pillen">
-      <button class="pille knopf-pille" id="mondphase" type="button" title="Klick: heutige Mondphase auf dem großen Mond zeigen">🌙 Mondphase wird berechnet …</button>
-      <span class="pille" id="gruss">✨ Tipp: Klick auf den Mond</span>
-    </div>
+  <nav class="brotkrumen-pfad" aria-label="Pfad"><a class="zurueck-knopf" href="../guides.html">← Guides</a><span class="krumen"><a href="../gaming.html">Gaming</a> <i>›</i> <a href="../wow.html">WoW</a> <i>›</i> <a href="../guides.html">Guides</a> <i>›</i> <span>WoW Forever</span></span></nav>
+  <section class="held klein">
+    <div class="vorzeile">Guides · Raids</div>
+    <h1><img class="titel-symbol" src="../icons/forever/forever.svg" alt="" width="64" height="64"> <span class="gold">WoW Forever</span></h1>
+    <p>Die erste Raid-Stufe von WoW Forever: zwei neue Raids und die Rückkehr von Onyxia – alle für Stufe 60. Wähle einen Raid.</p>
   </section>
-
-  <div class="abschnitt-titel" id="projekte">✨ Projekte</div>
-
-  <div class="kacheln">
-    <!-- ===== Discord-Bot ===== -->
-    <a class="kachel gross discord-kachel" href="https://bot.lunarversum.de">
-      <div class="deko" data-mondphase="mittel"><img class="avatar" src="https://bot.lunarversum.de/avatar.png" alt="" onerror="this.style.display='none'"></div>
-      <div class="inhalt">
-        <h2>fuechslein <span class="pfeil">→</span></h2>
-        <p>Mein Discord-Bot mit KI-Chat, fünf Welten, Level &amp; Münzen, Spielen, Twitch-Clips, Events und Dashboard.</p>
-        <div class="status" id="bot-status">
-          <span class="pille"><span class="punkt" id="bot-punkt"></span><b id="bot-online">Status wird geladen …</b></span>
-        </div>
-      </div>
-      <div class="links"><span>Bot-Seite</span><span>Dashboard</span><span>Befehle</span></div>
-    </a>
-
-    <!-- ===== Über mich ===== -->
-    <a class="kachel mittel ueber-kachel" href="ueber.html">
-      <img class="ueber-foto" src="mats.jpg" alt="">
+  <div class="abschnitt-titel">⚔️ Raids</div>
+  <div class="raid-raster">
+    <a class="kachel raid-kachel thema-barrow" href="barrow-deeps/index.html">
+      <img class="raid-wappen" src="../icons/forever/barrow-deeps.svg" alt="" width="96" height="96">
       <div>
-        <h2>Über mich <span class="pfeil">→</span></h2>
-        <p>Wer hinter dem Lunarversum steckt und wie du mich erreichst.</p>
+        <span class="etikett gold-etikett">10 Spieler</span>
+        <h2>Barrow Deeps <span class="pfeil">→</span></h2>
+        <p>Das uralte Gefängnis unter dem Hyjal</p>
       </div>
-      <div class="links"><span>Profil</span><span>Kontakt</span></div>
+      <div class="links"><span>9 Bosse</span><span>Hyjal</span></div>
     </a>
-
-    <!-- ===== Platzhalter – später durch echte Projekte ersetzen =====
-         Vorlage für ein neues Projekt:
-         <a class="kachel drittel" href="https://NAME.lunarversum.de">
-           <div><h2>Projektname <span class="pfeil">→</span></h2><p>Kurze Beschreibung.</p></div>
-           <div class="links"><span>Link 1</span><span>Link 2</span></div>
-         </a>
-    -->
-    <!-- ===== Twitch-Empfehlungen ===== -->
-    <a class="kachel drittel twitch-kachel" href="twitch.html">
+    <a class="kachel raid-kachel thema-hyjal" href="hyjal-summit/index.html">
+      <img class="raid-wappen" src="../icons/forever/hyjal-summit.svg" alt="" width="96" height="96">
       <div>
-        <span class="etikett live-etikett" id="twitch-etikett">📺 Empfehlungen</span>
-        <h2>Twitch <span class="pfeil">→</span></h2>
-        <p>Kanäle, die ich gerne schaue – mit Live-Anzeige.</p>
+        <span class="etikett gold-etikett">20 Spieler</span>
+        <h2>Hyjal Summit <span class="pfeil">→</span></h2>
+        <p>Der Gipfel nach Archimondes Fall</p>
       </div>
-      <div class="links"><span>Wer ist live?</span></div>
+      <div class="links"><span>13 Bosse</span><span>Mount Hyjal</span></div>
     </a>
-    <!-- ===== Gaming ===== -->
-    <a class="kachel drittel gaming-kachel" href="gaming.html">
+    <a class="kachel raid-kachel thema-onyxia" href="onyxias-lair/index.html">
+      <img class="raid-wappen" src="../icons/forever/onyxias-lair.svg" alt="" width="96" height="96">
       <div>
-        <span class="etikett gold-etikett">Spieleprojekte</span>
-        <h2>Gaming <span class="pfeil">→</span></h2>
-        <p>Meine Projekte rund um Spiele – den Anfang macht World of Warcraft.</p>
+        <span class="etikett gold-etikett">40 Spieler</span>
+        <h2>Onyxias Hort <span class="pfeil">→</span></h2>
+        <p>Die Schwarze Drachin kehrt zurück</p>
       </div>
-      <div class="links"><span>World of Warcraft</span><span>Bald mehr</span></div>
-    </a>
-    <!-- ===== Bot-Anleitung ===== -->
-    <a class="kachel drittel anleitung-kachel" href="bot-anleitung.html">
-      <div>
-        <span class="etikett">🧭 Anleitung</span>
-        <h2>Bot-Anleitung <span class="pfeil">→</span></h2>
-        <p>fuechslein in 5 Minuten auf deinem Discord-Server – Schritt für Schritt.</p>
-      </div>
-      <div class="links"><span>Einrichtung</span><span>Hilfe</span></div>
-    </a>
-    <!-- ===== Discord-Server ===== -->
-    <a class="kachel discord-beitreten" href="https://discord.gg/sMYVt65pnc" target="_blank" rel="noopener">
-      <div class="db-inhalt">
-        <span class="db-icon" aria-hidden="true">💬</span>
-        <div><span class="etikett">Community</span><h2>Komm auf den Lunarversum-Discord <span class="pfeil">→</span></h2>
-          <p>Updates zu allen Projekten, Ideen einreichen, Bot ausprobieren, Stream-Erinnerungen – und einfach quatschen.</p></div>
-      </div>
-      <span class="db-knopf">Discord beitreten</span>
-    </a>
-    <!-- ===== News ===== -->
-    <div class="kachel news-kachel">
-      <div class="news-kachel-kopf">
-        <div><span class="etikett">📰 Neuigkeiten</span><h2><a href="news.html">News <span class="pfeil">→</span></a></h2>
-          <p>Tipps, Empfehlungen und Neues rund um WoW, Addons, Gaming und das Lunarversum.</p></div>
-        <a class="db-knopf news-alle" href="news.html">Alle News</a>
-      </div>
-      <div class="start-news" id="start-news"><a class="start-news-punkt" href="news.html"><b>Zu den News →</b></a></div>
-    </div>
-    <!-- ===== Community: Stream-Plan, Clips, Roadmap, Neu ===== -->
-    <a class="kachel viertel" href="stream-plan.html">
-      <div><span class="etikett live-etikett">📅 Twitch</span><h2>Stream-Plan <span class="pfeil">→</span></h2>
-        <p>Wann wird gestreamt? Immer aktuell aus Discord.</p></div>
-    </a>
-    <a class="kachel viertel" href="clips.html">
-      <div><span class="etikett gold-etikett">🏆 Community</span><h2>Clip des Monats <span class="pfeil">→</span></h2>
-        <p>Die besten Clips – gewählt mit ⭐ auf Discord.</p></div>
-    </a>
-    <a class="kachel viertel" href="roadmap.html">
-      <div><span class="etikett">💡 Ideen</span><h2>Roadmap <span class="pfeil">→</span></h2>
-        <p>Was geplant ist, was gerade entsteht, was fertig ist.</p></div>
-    </a>
-    <a class="kachel viertel" href="neu.html">
-      <div><span class="etikett">📢 fuechslein</span><h2>Neu <span class="pfeil">→</span></h2>
-        <p>Neue Funktionen und Änderungen des Bots.</p></div>
+      <div class="links"><span>1 Boss</span><span>Düstermarschen</span></div>
     </a>
   </div>
+  <div class="abschnitt-titel">🛠️ Werkzeuge</div>
+  <div class="kacheln">
+    <a class="kachel gross spiel-kachel symbol-kachel" href="raidplaner.html">
+      <img class="symbol" src="../icons/planung.svg" alt="" width="76" height="76">
+      <div><span class="etikett gold-etikett">✨ Neu</span><h2>Raidplaner <span class="pfeil">→</span></h2>
+        <p>Kader eintragen, Aufgaben je Boss verteilen, Gruppen bilden – als Link oder direkt für Discord teilen.</p></div>
+    </a>
+  </div>
+  <p class="hinweis-klein marken-hinweis">Stand: 19.12.2026. Hotfixes können Werte und Abläufe ändern. Eigene Zusammenfassung auf Basis von <a href="https://www.method.gg/wow-forever" target="_blank" rel="noopener">Method.gg</a> · <a href="https://www.warcrafttavern.com/forever/guides/raids/" target="_blank" rel="noopener">Warcraft Tavern</a> · <a href="https://www.icy-veins.com/wow-forever/raid-overview" target="_blank" rel="noopener">Icy Veins</a> · <a href="https://kami-labs.fr/en/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/" target="_blank" rel="noopener">Kami Labs</a> · <a href="https://mobalytics.gg/wow-forever/raids" target="_blank" rel="noopener">Mobalytics</a>.<br>
+    World of Warcraft ist eine Marke von Blizzard Entertainment. Dies ist ein privates Fanprojekt ohne Verbindung zu Blizzard.</p>
 </main>
-
 <footer>
-  <a href="impressum.html">Impressum</a>·<a href="datenschutz.html">Datenschutz</a>
+  <a href="../impressum.html">Impressum</a>·<a href="../datenschutz.html">Datenschutz</a>
   <div style="margin-top:6px;opacity:.7">🌙 Lunarversum</div>
 </footer>
-
-<script src="status.js"></script>
-<script src="community.js"></script>
-<script src="effekte.js"></script>
+<script src="../effekte.js"></script>
+<script src="../beute.js"></script>
 </body>
 </html>
