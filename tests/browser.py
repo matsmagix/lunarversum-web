@@ -154,6 +154,11 @@ def pruefen(browser, breite):
     page.evaluate("spaet()")
     assert page.evaluate("localStorage.getItem('lv-char')") is None
     expect(l(".char-info")).to_be_hidden()
+    page.goto(URL + "/twitch.html#konto")
+    expect(l("#konto .knopf-haupt")).to_have_attribute("href", "https://bot.lunarversum.de/dashboard/profil")
+    l("#konto summary").click()
+    expect(l("#konto details")).to_contain_text("!annehmen")
+    layout()
     for pfad in ("roadmap.html", "neu.html", "clips.html", "news.html", "datenschutz.html", "forever/index.html"):
         page.goto(URL + "/" + pfad)
     assert not fehler, fehler

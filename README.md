@@ -2,6 +2,8 @@
 
 [Lunarversum.de](https://lunarversum.de) verbindet den Discord-Bot **fuechslein**, Twitch, Community-News und WoW-Forever-Guides. Das Portal besteht aus statischem HTML, CSS, JavaScript und JSON. Es benötigt keinen Build-Schritt. Für Live-Inhalte fragt der Browser den separaten Webserver auf [bot.lunarversum.de](https://bot.lunarversum.de) ab.
 
+[Twitch → Mein Profil](twitch.html#konto) führt zur freiwilligen Kontoverknüpfung auf `bot.lunarversum.de/dashboard/profil`. Discord-Bot 1.07.00 übernimmt Anmeldung, Bestätigung und Trennung. Twitch-Bot 1.10.00 meldet Live-Chat-Aktivität und Spielaktionen über die lokale Schnittstelle. Der Portalcode erhält keine OAuth-Tokens, IDs oder Kontostände. Vor der Veröffentlichung den Profilzugang im Discord-Dashboard bereitstellen und die OAuth-Rückleitung gemäß Discord-Serveranleitung konfigurieren. Die Hinweise in [Datenschutz](datenschutz.html#twitch-konto) und die Spielregeln bei Änderungen mitprüfen.
+
 **Entwicklungsstand vom 26.12.2026** – 42 HTML-Seiten, 23 Boss-Guides und 426 statische Sucheinträge. Der Git-Verlauf auf `main` dokumentiert den Stand des Portals. Die Versionsnummer auf [Neu bei fuechslein](neu.html) gehört zum Bot. Auf der WoW-Seite sind Addons als Ausblick gekennzeichnet.
 
 ## Lokal ansehen
