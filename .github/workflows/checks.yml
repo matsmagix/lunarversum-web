@@ -1,0 +1,50 @@
+name: Prüfungen und Freigabe
+"on":
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      freigabe:
+        description: Nach erfolgreichen Prüfungen einen Release-Tag auf main setzen
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tests/requirements.txt
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m pip check
+      - run: python -B -X utf8 tests/portal.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python -B -X utf8 tests/browser.py
+
+  release:
+    needs: tests
+    if: github.event_name == 'workflow_dispatch' && inputs.freigabe && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Geprüften Commit markieren
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          tag="web-$(date -u +%F)-${GITHUB_SHA:0:8}"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" tag -a "$tag" -m "Freigabe $tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"

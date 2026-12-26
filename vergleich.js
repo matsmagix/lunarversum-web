@@ -4,6 +4,25 @@
   const tabelle = document.querySelector(".beute-tabelle");
   const box = document.querySelector(".char-box");
   if (!tabelle || !box) return;
+  box.insertAdjacentHTML("beforeend", `
+    <p class="char-erklaerung">Erst beim Vergleichen fragt der Bot Blizzard ab. Eingaben bleiben in diesem Browser.
+    <a href="../../datenschutz.html#vergleich">Datenschutz</a> · Schätzwerte je Spezialisierung</p>
+    <form class="char-form">
+      <input id="char-name" placeholder="Vorname" aria-label="Vorname" required>
+      <input id="char-nachname" placeholder="Nachname" aria-label="Nachname" required>
+      <select id="char-region" aria-label="Region"><option value="eu">EU</option><option value="us">US</option></select>
+      <select id="char-regelsatz" aria-label="Regelsatz"><option value="">Alle Regelsätze</option>
+        <option>Normal</option><option>PvP</option><option>Rollenspiel</option><option>RP-PvP</option><option>Hardcore</option></select>
+      <button class="knopf-haupt">Vergleichen</button>
+    </form>
+    <div class="char-info" hidden><span class="char-titel"></span>
+      <label>Spezialisierung <select id="char-spec"></select></label>
+      <button class="knopf-leise" id="char-neu">Aktualisieren</button>
+    </div>
+    <p class="char-meldung" role="status" hidden></p>
+    <button class="knopf-leise" id="char-weg">Eingaben löschen</button>`);
+  tabelle.querySelector("thead tr").insertAdjacentHTML("beforeend", '<th class="du">Vergleich</th>');
+  tabelle.querySelectorAll("tbody tr[data-kat]").forEach(tr => tr.insertAdjacentHTML("beforeend", '<td class="du"></td>'));
   const QUELLE = "https://bot.lunarversum.de";
 
   // Gewichte pro Punkt (Schätzwerte im Stil von Classic, 1 = Hauptwert der Rolle)
@@ -52,8 +71,12 @@
   const $ = (s) => box.querySelector(s);
   const form = $(".char-form"), info = $(".char-info"), meldung = $(".char-meldung");
   const eName = $("#char-name"), eNach = $("#char-nachname"), eRegion = $("#char-region"), eRegel = $("#char-regelsatz"), eSpec = $("#char-spec");
+  const cache = new Map();
+  let anfrage;
   let char = null, itemWerte = {}, gespeichert = {};
   try { gespeichert = JSON.parse(localStorage.getItem("lv-char") || "{}"); } catch (e) {}
+
+  if (!gespeichert || typeof gespeichert !== "object" || Array.isArray(gespeichert)) gespeichert = {};
 
   function zeigeMeldung(text, fehler) {
     meldung.textContent = text || "";
@@ -149,19 +172,27 @@
     const v = tr._vergleich, item = tr._item;
     const d = document.createElement("tr");
     d.className = "du-detail";
-    const alt = v.alt ? `<b>${esc(v.alt.name)}</b> (Stufe ${v.alt.stufe || "?"})` : "<i>leerer Platz</i>";
+    const alt = v.alt ? `<b>${esc(v.alt.name)}</b> (Stufe ${esc(v.alt.stufe || "?")})` : "<i>leerer Platz</i>";
     d.innerHTML = `<td colspan="5"><div>🔁 Ersetzt bei dir: ${alt}</div>
       <div>📊 Wertung: ${Math.round(v.altW)} → <b>${Math.round(v.neuW)}</b></div>
       <div>📋 ${unterschiede(item, v.alt)}</div></td>`;
     tr.after(d);
   });
 
-  async function itemsLaden(region) {
+  async function itemsLaden(region, signal) {
+    const werte = cache.get(region) || {};
     const ids = [...new Set([...tabelle.querySelectorAll("tr[data-id]")].map((t) => t.dataset.id))];
-    const fehlen = ids.filter((i) => !(i in itemWerte));
-    if (!fehlen.length) return;
-    const r = await fetch(`${QUELLE}/wow/items?region=${region}&ids=${fehlen.join(",")}`);
-    if (r.ok) Object.assign(itemWerte, await r.json());
+    const fehlen = ids.filter(i => !(i in werte));
+    for (let i = 0; i < fehlen.length; i += 60) {
+      const gruppe = fehlen.slice(i, i + 60);
+      const r = await fetch(`${QUELLE}/wow/items?region=${region}&ids=${gruppe.join(",")}`, { signal });
+      if (!r.ok) throw Error("Gegenstände konnten nicht geladen werden.");
+      const daten = await r.json();
+      signal.throwIfAborted();
+      for (const id of gruppe) if (daten[id]) werte[id] = daten[id];
+    }
+    cache.set(region, werte);
+    return werte;
   }
 
   function specsFuellen() {
@@ -176,14 +207,21 @@
   }
 
   async function laden(name, nachname, region, regelsatz) {
+    anfrage?.abort();
+    const aktuell = anfrage = new AbortController();
+    const signal = AbortSignal.any([aktuell.signal, AbortSignal.timeout(20000)]);
     zeigeMeldung("⏳ Hole deinen Charakter von Blizzard …");
     try {
-      const r = await fetch(`${QUELLE}/wow/charakter?name=${encodeURIComponent(name)}&nachname=${encodeURIComponent(nachname)}&region=${region}&regelsatz=${encodeURIComponent(regelsatz || "")}`);
+      const r = await fetch(`${QUELLE}/wow/charakter?name=${encodeURIComponent(name)}&nachname=${encodeURIComponent(nachname)}&region=${region}&regelsatz=${encodeURIComponent(regelsatz || "")}`, { signal });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.fehler || "Das hat leider nicht geklappt.");
+      signal.throwIfAborted();
+      if (!d.name || !Array.isArray(d.ausruestung)) throw Error("Unvollständige Charakterdaten.");
+      const werte = await itemsLaden(region, signal);
+      signal.throwIfAborted();
+      itemWerte = werte;
       char = d;
-      await itemsLaden(region);
-      if (gespeichert.name !== name || gespeichert.nachname !== nachname) delete gespeichert.spec;
+      if (gespeichert.name !== name || gespeichert.nachname !== nachname || gespeichert.region !== region || gespeichert.regelsatz !== regelsatz) delete gespeichert.spec;
       Object.assign(gespeichert, { name, nachname, region, regelsatz });
       speichern();
       specsFuellen();
@@ -195,9 +233,10 @@
       if (k && filter && !filter.value) { filter.value = k.filter; filter.dispatchEvent(new Event("change")); }
       zeichnen();
     } catch (e) {
+      if (aktuell.signal.aborted) return;
       char = null; zeichnen();
       form.hidden = false; info.hidden = true;
-      zeigeMeldung(e.message === "Failed to fetch" ? "Der Bot ist gerade nicht erreichbar – bitte später nochmal." : e.message, true);
+      zeigeMeldung(e.name === "TimeoutError" || e.message === "Failed to fetch" ? "Der Bot ist gerade nicht erreichbar – bitte später nochmal." : e.message, true);
     }
   }
 
@@ -209,7 +248,11 @@
   });
   eSpec.addEventListener("change", () => { gespeichert.spec = eSpec.value; speichern(); zeichnen(); });
   $("#char-weg").addEventListener("click", () => {
-    char = null; gespeichert = {}; speichern();
+    anfrage?.abort();
+    char = null; gespeichert = {}; form.reset();
+    $(".char-titel").textContent = "";
+    eSpec.replaceChildren();
+    try { localStorage.removeItem("lv-char"); } catch { /* Speicher blockiert */ }
     form.hidden = false; info.hidden = true; zeigeMeldung(""); zeichnen();
   });
   $("#char-neu").addEventListener("click", () => {
@@ -217,7 +260,6 @@
   });
 
   if (gespeichert.name && gespeichert.nachname) {
-    eName.value = gespeichert.name; eNach.value = gespeichert.nachname; eRegion.value = gespeichert.region || "eu"; eRegel.value = gespeichert.regelsatz || "Normal";
-    laden(gespeichert.name, gespeichert.nachname, gespeichert.region || "eu", gespeichert.regelsatz);
+    eName.value = gespeichert.name; eNach.value = gespeichert.nachname; eRegion.value = gespeichert.region || "eu"; eRegel.value = gespeichert.regelsatz || "";
   }
 })();

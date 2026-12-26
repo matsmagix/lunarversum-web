@@ -34,6 +34,15 @@
   </section>
 
   <div class="planer">
+    <section class="planer-karte" id="p-vorschau" hidden aria-labelledby="p-vorschau-titel">
+      <h2 id="p-vorschau-titel">Geteilter Raidplan · Vorschau</h2>
+      <p>Du kannst den Plan hier bearbeiten und teilen. Dein eigener Plan bleibt erhalten, bis du die Vorschau übernimmst.</p>
+      <div class="planer-aktionen">
+        <button type="button" class="knopf-haupt" id="p-uebernehmen">Als eigenen Plan übernehmen</button>
+        <button type="button" class="knopf-leise" id="p-zurueck">Zurück zu meinem Plan</button>
+      </div>
+    </section>
+    <p class="hinweis-klein" id="p-hinweis" role="status" hidden></p>
     <section class="planer-karte planer-kopf">
       <label>Raid <select id="p-raid"></select></label>
       <label>Boss <select id="p-boss"></select></label>
@@ -76,7 +85,7 @@
         <button type="button" class="knopf-leise" id="p-discord">💬 Für Discord kopieren</button>
         <span id="p-meldung" class="planer-meldung"></span>
       </div>
-      <p class="hinweis-klein">Der Plan wird automatisch in deinem Browser gespeichert. Der Link enthält den kompletten Plan – wer ihn öffnet, sieht genau deine Einteilung.</p>
+      <p class="hinweis-klein">Dein eigener Plan wird in diesem Browser gespeichert. Ein geteilter Link enthält den gesamten Kader und alle Zuweisungen. <a href="../datenschutz.html#raidplaner">Mehr zum Datenschutz</a></p>
     </section>
   </div>
   <p class="hinweis-klein marken-hinweis">Stand: 19.12.2026. Hotfixes können Werte und Abläufe ändern. Eigene Zusammenfassung auf Basis von <a href="https://www.method.gg/wow-forever" target="_blank" rel="noopener">Method.gg</a> · <a href="https://www.warcrafttavern.com/forever/guides/raids/" target="_blank" rel="noopener">Warcraft Tavern</a> · <a href="https://www.icy-veins.com/wow-forever/raid-overview" target="_blank" rel="noopener">Icy Veins</a> · <a href="https://kami-labs.fr/en/wow-forever/derniers-boss-des-profondeurs-des-saisons-wow-forever/" target="_blank" rel="noopener">Kami Labs</a> · <a href="https://mobalytics.gg/wow-forever/raids" target="_blank" rel="noopener">Mobalytics</a>.<br>

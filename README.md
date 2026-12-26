@@ -2,7 +2,7 @@
 
 [Lunarversum.de](https://lunarversum.de) verbindet den Discord-Bot **fuechslein**, Twitch, Community-News und WoW-Forever-Guides. Das Portal besteht aus statischem HTML, CSS, JavaScript und JSON. Es benötigt keinen Build-Schritt. Für Live-Inhalte fragt der Browser den separaten Webserver auf [bot.lunarversum.de](https://bot.lunarversum.de) ab.
 
-**Entwicklungsstand vom 21.12.2026** – 42 HTML-Seiten, 23 Boss-Guides und 419 statische Sucheinträge. Der Git-Verlauf auf `main` dokumentiert den Stand des Portals. Die Versionsnummer auf [Neu bei fuechslein](neu.html) gehört zum Bot. Auf der WoW-Seite sind Addons als Ausblick gekennzeichnet.
+**Entwicklungsstand vom 26.12.2026** – 42 HTML-Seiten, 23 Boss-Guides und 426 statische Sucheinträge. Der Git-Verlauf auf `main` dokumentiert den Stand des Portals. Die Versionsnummer auf [Neu bei fuechslein](neu.html) gehört zum Bot. Auf der WoW-Seite sind Addons als Ausblick gekennzeichnet.
 
 ## Lokal ansehen
 
@@ -28,13 +28,15 @@ Die Skripte verwenden die produktive Bot-Adresse. Bei lokaler Vorschau können d
 | [Gaming](gaming.html) → [World of Warcraft](wow.html) → [Guides](guides.html) | Einstieg in die Raid-Übersichten, Bossstrategien und den Raidplaner |
 | [Über mich](ueber.html) · [Impressum](impressum.html) · [Datenschutz](datenschutz.html) | Vorstellung, Kontakt und rechtliche Angaben |
 
+Der sichtbare Stream-Plan lädt jede Minute und bei Rückkehr zum Tab neu. Alle Zeiten gelten für Berlin. Der Countdown wechselt alle 30 Sekunden zum jeweils nächsten zukünftigen Termin. Nach dem geplanten Start bleibt ein Eintrag bis zu drei Stunden sichtbar. Die API liefert keine Endzeit. „Live“ erscheint nur bei bestätigtem Twitch-Status des Kanals. Bei Ausfall bleibt der letzte Plan mit einem Hinweis sichtbar.
+
 ### WoW Forever
 
 Die [Raid-Übersicht](forever/index.html) führt zu [Barrow Deeps](forever/barrow-deeps/index.html) mit neun Bossen, [Hyjal Summit](forever/hyjal-summit/index.html) mit 13 Bossen und [Onyxias Hort](forever/onyxias-lair/index.html) mit einem Boss.
 
 - **Bossseiten** enthalten Strategien, Aufgaben nach Rolle und Beute. [beute.js](beute.js) filtert nach Klasse. Die externe Wowhead-Vorschau wird erst nach Zustimmung geladen.
-- **Ausrüstungsvergleich** – [vergleich.js](vergleich.js) lädt Charakter- und Gegenstandsdaten über die Bot-API. Die Bewertung verwendet geschätzte Gewichtungen je Rollenprofil und dient als Orientierung.
-- **[Raidplaner](forever/raidplaner.html)** – Kader zusammenstellen, Gruppen verteilen und Aufgaben pro Boss zuweisen. [raidplaner.js](forever/raidplaner.js) speichert den Plan lokal. Zum Teilen lässt sich der Plan als Discord-Text oder als Link mit dem Plan im URL-Fragment `#plan=` kopieren. Wer den Link erhält, kann den enthaltenen Kader lesen.
+- **Ausrüstungsvergleich** – [vergleich.js](vergleich.js) wird beim Aufklappen auf einer Bossseite geladen. Erst „Vergleichen“ oder „Aktualisieren“ fragt die Bot-API ab. Gespeicherte Eingaben füllen das Formular vor. „Eingaben löschen“ bricht laufende Anfragen ab. Gegenstandsdaten bleiben je Region getrennt. Die Bewertung verwendet geschätzte Gewichtungen je Rollenprofil und dient als Orientierung.
+- **[Raidplaner](forever/raidplaner.html)** – Kader zusammenstellen, Gruppen verteilen und Aufgaben pro Boss zuweisen. [raidplaner.js](forever/raidplaner.js) speichert den Plan lokal. Zum Teilen lässt sich der Plan als Discord-Text oder als Link mit dem Plan im URL-Fragment `#plan=` kopieren. Wer den Link erhält, kann den enthaltenen Kader lesen. Der Link öffnet eine bearbeitbare Vorschau. Erst „Als eigenen Plan übernehmen“ mit Bestätigung ersetzt den eigenen Plan. Bei ungültigem Link oder fehlendem Speicherplatz bleibt der alte Plan erhalten.
 - **Discord** – Der Bot lädt für `/guide` die [Bossdaten](forever/guides.json) von dieser Website. Beim Bearbeiten einer Strategie die HTML-Seite und die Kurzfassung im JSON gemeinsam prüfen.
 
 Der Browser merkt sich Raidplan, Charakterauswahl, Klasse und Wowhead-Einwilligung in `localStorage` unter `lv-raidplan`, `lv-char`, `lv-klasse` und `lv-wowhead`. Beim Wechsel des Browsers oder der Domain stehen diese Werte dort nicht automatisch zur Verfügung.
@@ -45,7 +47,9 @@ Der Browser merkt sich Raidplan, Charakterauswahl, Klasse und Wowhead-Einwilligu
 
 | Art im Index | Seiten | Guides | Bosse | Beute | Bot-Befehle |
 |---|---:|---:|---:|---:|---:|
-| Einträge am 20.12.2026 | 16 | 5 | 23 | 316 | 59 |
+| Einträge am 26.12.2026 | 16 | 5 | 23 | 316 | 66 |
+
+Die 66 Befehlseinträge enthalten alle 82 registrierten Hauptbefehle. Zusammengehörige Befehle teilen sich teilweise einen Treffer.
 
 [style.css](style.css) enthält das gemeinsame Design. Symbole liegen in [icons/](icons/), Raidbilder in [forever/bilder/](forever/bilder/). Die Startseite verwendet ein Raster mit zwölf Spalten. `gross` belegt sieben, `mittel` fünf und `drittel` vier Spalten.
 
@@ -76,7 +80,8 @@ Alle folgenden Pfade liegen unter `https://bot.lunarversum.de`. Der Bot verwalte
 |---|---|---|
 | [status.js](status.js) | `/status.json`, `/twitch.json` | Live-Status auf der Startseite |
 | [twitch.js](twitch.js) | `/twitch.json`, `/twitch-bild` für Bilder | Empfehlungen und Vorschaubilder |
-| [community.js](community.js) | `/webseite/streamplan.json`, `/webseite/ideen.json`, `/webseite/clips.json` | Termine, Roadmap und Clips |
+| [streamplan.js](streamplan.js) | `/webseite/streamplan.json`, `/twitch.json` | Termine und bestätigter Kanalstatus |
+| [community.js](community.js) | `/webseite/ideen.json`, `/webseite/clips.json` | Roadmap und Clips |
 | [community.js](community.js) und [suche.js](suche.js) | `/webseite/news.json` | Beiträge und Suchtreffer |
 | [community.js](community.js) | `/patchnotes.json` | Version und Patchnotes des Bots |
 | [vergleich.js](vergleich.js) | `/wow/charakter`, `/wow/items` | Blizzard-Daten für den Beutevergleich |
@@ -85,14 +90,22 @@ Bei Änderungen am Datenformat zuerst eine kompatible API bereitstellen. Auch le
 
 ## Prüfen und veröffentlichen
 
-Beide JSON-Dateien lassen sich im Repository ohne zusätzliche Pakete in PowerShell prüfen.
+[tests/portal.py](tests/portal.py) prüft lokale Links, Menü- und Footerziele sowie die Übereinstimmung von Suchindex und Bossdaten. Mit `--bot ../discord-bot` vergleicht es zusätzlich die registrierten Hauptbefehle. Dafür die Bot-Abhängigkeiten in derselben Testumgebung installieren. Bei geändertem Befehlsumfang die Sollzahl in `tests/portal.py` nach dem Abgleich aktualisieren.
+
+[tests/browser.py](tests/browser.py) prüft die Suche, Vorschau, Speicherung, Zeitwechsel und WoW-Abfragen auf Desktop- und Mobilbreite. Playwright liefert lokale Dateien und simulierte API-Antworten aus. Beispiel für PowerShell mit Python 3.12 oder neuer
 
 ```powershell
-py -B -m json.tool suche.json > $null
-py -B -m json.tool forever/guides.json > $null
+py -m venv ..\.venv-portal
+$python = "..\.venv-portal\Scripts\python.exe"
+& $python -m pip install -r tests/requirements.txt
+& $python -m playwright install chromium
+& $python -B -X utf8 tests/portal.py
+& $python -B -X utf8 tests/browser.py
 git diff --check
 git status -sb
 ```
+
+[GitHub Actions](.github/workflows/checks.yml) prüft Branch-Pushes und Pull Requests. Für eine Freigabe den Workflow „Prüfungen und Freigabe“ manuell auf `main` starten und `freigabe` aktivieren. Nach grünen Tests markiert er den geprüften Stand mit `web-JJJJ-MM-TT-<8 Zeichen der Commit-ID>` (UTC). Der Tag ist unabhängig vom Server-Timer.
 
 1. Lokal die geänderten Seiten aufrufen. Einen Suchtreffer öffnen, bei Änderungen an WoW den Beutefilter und einen geteilten Raidplan prüfen.
 2. Änderungen mit Git oder GitHub Desktop prüfen, committen und auf `main` pushen. **Dieses Repository ist öffentlich.** Keine Zugangsdaten, privaten Serverdaten oder persönlichen Testpläne einchecken.

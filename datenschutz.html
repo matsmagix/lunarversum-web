@@ -44,7 +44,7 @@
       Über „Auf Twitch öffnen“ verlässt du lunarversum.de.</p>
     <p>Genauso funktionieren die Seiten <b>Stream-Plan</b>, <b>Clip des Monats</b>, <b>Roadmap</b> und
       <b>Neu bei fuechslein</b> sowie die <b>News</b> (auch die Vorschau auf der Startseite): Die Inhalte (Termine, Clip-Titel und Vorschaubilder, eingereichte Ideen ohne Namen,
-      Neuigkeiten des Bots, News-Beiträge) kommen über bot.lunarversum.de. Links in den News führen auf andere Webseiten – dort gilt deren Datenschutz. Erst ein Klick auf einen Clip öffnet Twitch.</p>
+      Neuigkeiten des Bots, News-Beiträge, Stream-Plan und Live-Status) kommen über bot.lunarversum.de. Links in den News führen auf andere Webseiten – dort gilt deren Datenschutz. Der geöffnete Stream-Plan aktualisiert sich jede Minute. Erst ein Klick auf einen Clip öffnet Twitch.</p>
 
     <h2>6. Item-Vorschau von Wowhead (WoW-Guides)</h2>
     <p>In den Beute-Tabellen der WoW-Forever-Guides sind die Items mit Wowhead verlinkt. Die Vorschau beim
@@ -54,19 +54,23 @@
       (Art. 6 Abs. 1 lit. a DSGVO). Deine Wahl wird nur lokal in deinem Browser gespeichert (localStorage) und
       lässt sich durch Löschen der Website-Daten widerrufen. Ein Klick auf ein Item öffnet wowhead.com.</p>
 
-    <!-- Ausrüstungs-Vergleich (vorerst abgeschaltet) – beim Wiedereinschalten einkommentieren und Nummern anpassen:
-    <h2>7. Ausrüstungs-Vergleich (WoW-Guides)</h2>
-    <p>Auf den Boss-Seiten kannst du den Namen deines WoW-Forever-Charakters eingeben. Der Name und die Region
-      gehen an bot.lunarversum.de; der Server fragt damit die öffentlichen Charakterdaten (Klasse, Stufe,
-      Ausrüstung) bei der Battle.net-Schnittstelle von Blizzard (Blizzard Entertainment, Inc., USA) ab. Dein Browser
-      selbst nimmt dabei keinen Kontakt zu Blizzard auf. Die Antwort wird höchstens 10 Minuten zwischengespeichert,
-      damit nicht jede Seite neu fragt; es wird nichts dauerhaft gespeichert. Deine Eingabe merkt sich nur dein
-      Browser (localStorage) – mit „✕“ ist sie wieder gelöscht. Rechtsgrundlage ist deine Anfrage durch die Eingabe
-      (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>
-
-    -->
-
-    <h2>7. Deine Rechte</h2>
+    <h2 id="raidplaner">7. Lokale Daten und geteilte Raidpläne</h2>
+    <p>Der Browser merkt sich den Klassenfilter (lv-klasse), die Wowhead-Auswahl (lv-wowhead) und
+      deinen Raidplan mit Namen, Gruppen und Aufgaben (lv-raidplan) im localStorage. Du kannst diese Daten
+      über die Website-Daten deines Browsers entfernen. Sie haben kein festes Ablaufdatum.</p>
+    <p>Ein geteilter Link enthält den Plan vollständig und unverschlüsselt im Teil ab #plan=.
+      Diesen Teil sendet der Browser beim Seitenabruf nicht an den Webserver. Wer den Link hat, kann den
+      Plan lesen und weitergeben. Auch der Browserverlauf kann ihn enthalten. Verwende Spielnamen und
+      teile keine privaten Angaben. Ein Link öffnet eine Vorschau. Erst nach Bestätigung ersetzt sie deinen Plan.
+      Bereits geteilte Kopien bleiben auch nach dem Löschen erhalten.</p>
+    <h2 id="vergleich">8. Ausrüstungsvergleich</h2>
+    <p>Bei „Vergleichen“ oder „Aktualisieren“ erhält bot.lunarversum.de Vor- und Nachname des Spielcharakters,
+      Region, Regelsatz und Gegenstandsnummern. Der Bot fragt öffentliche Profildaten und Ausrüstung bei
+      Blizzard (Battle.net) ab. Er verwendet Charakterdaten zehn Minuten und Gegenstandsdaten bis zu
+      24 Stunden aus seinem Arbeitsspeicher erneut. Dies sind Aktualisierungsintervalle.</p>
+    <p>Der Browser speichert erfolgreiche Eingaben und die gewählte Spezialisierung lokal (lv-char).
+      „Eingaben löschen“ entfernt sie. Ein erneuter Seitenaufruf fragt den Charakter nicht automatisch ab.</p>
+    <h2>9. Deine Rechte</h2>
     <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten sowie
       auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Schreib dazu einfach an
       <a href="mailto:kontakt@lunarversum.de">kontakt@lunarversum.de</a>.</p>

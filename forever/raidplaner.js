@@ -8,19 +8,77 @@
   };
   const ROLLEN = { T: "🛡️", H: "💚", M: "⚔️", R: "🏹" };
   const $ = (id) => document.getElementById(id);
-  let plan = { raid: D.raids[0].slug, boss: D.raids[0].bosse[0].slug, kader: [], aufgaben: {}, gruppen: [] };
+  const leer = () => ({ raid: D.raids[0].slug, boss: D.raids[0].bosse[0].slug, kader: [], aufgaben: {}, gruppen: [] });
+  let plan, vorschau = false;
 
   // ---------- Speichern / Laden ----------
   const kodieren = (o) => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   const dekodieren = (s) => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/")))));
-  function laden() {
-    try {
-      if (location.hash.startsWith("#plan=")) { plan = Object.assign(plan, dekodieren(location.hash.slice(6))); return; }
-      const g = localStorage.getItem("lv-raidplan");
-      if (g) plan = Object.assign(plan, JSON.parse(g));
-    } catch (e) { /* kaputter Link – mit leerem Plan starten */ }
+  function hinweis(text) {
+    $("p-hinweis").textContent = text;
+    $("p-hinweis").hidden = !text;
   }
-  function speichern() { try { localStorage.setItem("lv-raidplan", JSON.stringify(plan)); } catch (e) {} }
+
+  function lesen(d) {
+    const raid = D.raids.find((r) => r.slug === d?.raid);
+    if (!raid || !Array.isArray(d.kader) || d.kader.length > 40 ||
+        !d.kader.every((s) => typeof s?.id === "string" && typeof s.name === "string" &&
+          Object.hasOwn(KLASSEN, s.klasse) && Object.hasOwn(ROLLEN, s.rolle)) ||
+        new Set(d.kader.map(s => s.id)).size !== d.kader.length) throw Error("Ungültiger Kader");
+    const gruppen = d.gruppen ?? [];
+    const aufgaben = d.aufgaben ?? {};
+    const objekt = (v) => v && typeof v === "object" && !Array.isArray(v);
+    if (!Array.isArray(gruppen) || !gruppen.every(Array.isArray) ||
+        !objekt(aufgaben) || !Object.values(aufgaben).every(objekt)) throw Error("Ungültiger Plan");
+    const boss = raid.bosse.find(b => b.slug === d.boss) || raid.bosse[0];
+    return { raid: raid.slug, boss: boss.slug, kader: d.kader, gruppen, aufgaben };
+  }
+
+  function laden() {
+    hinweis("");
+    plan = leer();
+    vorschau = false;
+    if (location.hash.startsWith("#plan=")) {
+      try {
+        plan = lesen(dekodieren(location.hash.slice(6)));
+        vorschau = true;
+      } catch {
+        hinweis("Der Link ist ungültig. Dein eigener Plan bleibt erhalten.");
+        history.replaceState(null, "", location.href.split("#")[0]);
+      }
+    }
+    if (!vorschau) {
+      try {
+        const lokal = localStorage.getItem("lv-raidplan");
+        if (lokal) plan = lesen(JSON.parse(lokal));
+      } catch { hinweis("Der eigene Plan konnte nicht geladen werden. Prüfe den Browserspeicher."); }
+    }
+    $("p-vorschau").hidden = !vorschau;
+    aufraeumen();
+    alles(false);
+  }
+
+  function speichern() {
+    if (vorschau) return;
+    try {
+      localStorage.setItem("lv-raidplan", JSON.stringify(plan));
+      return true;
+    } catch { hinweis("Speichern nicht möglich. Sichere deinen Plan über „Link kopieren“."); }
+  }
+
+  $("p-uebernehmen").onclick = () => {
+    if (!vorschau || !confirm("Den eigenen Plan in diesem Browser durch diese Vorschau ersetzen?")) return;
+    vorschau = false;
+    if (!speichern()) { vorschau = true; return; }
+    history.replaceState(null, "", location.href.split("#")[0]);
+    $("p-vorschau").hidden = true;
+    hinweis("Dein neuer Plan ist gespeichert.");
+  };
+  $("p-zurueck").onclick = () => {
+    history.replaceState(null, "", location.href.split("#")[0]);
+    laden();
+  };
+  window.addEventListener("hashchange", laden);
 
   const raid = () => D.raids.find((r) => r.slug === plan.raid) || D.raids[0];
   const boss = () => raid().bosse.find((b) => b.slug === plan.boss) || raid().bosse[0];
@@ -91,7 +149,7 @@
     Object.values(plan.aufgaben).forEach((z) => Object.keys(z).forEach((k) => { if (!ids.has(z[k])) delete z[k]; }));
     plan.gruppen = plan.gruppen.map((g) => g.filter((id) => ids.has(id))).filter((g) => g.length);
   }
-  function alles() { kopf(); kader(); aufgaben(); gruppen(); speichern(); }
+  function alles(aenderung = true) { kopf(); kader(); aufgaben(); gruppen(); if (aenderung) speichern(); }
 
   // ---------- Aktionen ----------
   $("p-klasse").replaceChildren(...Object.entries(KLASSEN).map(([k, [n]]) => el("option", { value: k }, n)));
@@ -140,6 +198,4 @@
   };
 
   laden();
-  if (!D.raids.some((r) => r.slug === plan.raid)) plan.raid = D.raids[0].slug;
-  alles();
 })();

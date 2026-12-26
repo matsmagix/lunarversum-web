@@ -1,4 +1,4 @@
-// 🌙 Community-Seiten: Stream-Plan, Roadmap, Neu bei fuechslein, Clip des Monats
+// 🌙 Community-Seiten: Roadmap, Neu bei fuechslein, Clip des Monats
 // Die Daten kommen live vom Bot (bot.lunarversum.de).
 (function () {
   const BOT = "https://bot.lunarversum.de";
@@ -7,7 +7,6 @@
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
-  const TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
 
   async function laden(pfad) {
     const r = await fetch(BOT + pfad, { cache: "no-store" });
@@ -19,47 +18,6 @@
   }
   function nichtVerbunden() {
     fehler("🔌 Hier ist noch kein Discord-Server verbunden.");
-  }
-
-  // ---------- 📅 Stream-Plan ----------
-  function dauerText(ms) {
-    const min = Math.round(ms / 60000);
-    if (min < 1) return "jetzt";
-    if (min < 60) return `in ${min} Min.`;
-    const h = Math.floor(min / 60), t = Math.floor(h / 24);
-    if (t >= 1) return `in ${t} ${t === 1 ? "Tag" : "Tagen"}`;
-    return `in ${h} Std. ${min % 60} Min.`;
-  }
-  async function streamplan() {
-    const d = await laden("/webseite/streamplan.json");
-    if (!d.verbunden) return nichtVerbunden();
-    const twitch = d.twitch ? `https://twitch.tv/${encodeURIComponent(d.twitch)}` : "";
-    if (!d.streams.length) {
-      ziel.innerHTML = `<p class="cm-leer">📭 Gerade ist kein Stream geplant.${twitch ? ` Schau trotzdem mal auf <a href="${twitch}" target="_blank" rel="noopener">Twitch</a> vorbei!` : ""}</p>`;
-      return;
-    }
-    const naechster = d.streams[0], wann = new Date(naechster.wann);
-    const box = document.getElementById("cm-naechster");
-    box.hidden = false;
-    const zeichnen = () => {
-      box.innerHTML = `<div class="cm-etikett">⏰ Nächster Stream ${dauerText(wann - new Date())}</div>
-        <h2>🎮 ${esc(naechster.spiel)}</h2>${naechster.titel ? `<p>${esc(naechster.titel)}</p>` : ""}
-        <p class="cm-zeit">${TAGE[wann.getDay()]}, ${wann.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" })} · ${wann.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr</p>
-        ${twitch ? `<a class="knopf-haupt" href="${twitch}" target="_blank" rel="noopener">🟣 Zum Kanal</a>` : ""}`;
-    };
-    zeichnen();
-    setInterval(zeichnen, 30000);
-    const tage = {};
-    d.streams.forEach((s) => {
-      const w = new Date(s.wann);
-      const k = `${TAGE[w.getDay()]}, ${w.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" })}`;
-      (tage[k] = tage[k] || []).push(s);
-    });
-    ziel.innerHTML = Object.entries(tage).map(([tag, liste]) => `
-      <div class="cm-tag"><h3>${tag}</h3>${liste.map((s) => `
-        <div class="cm-stream"><span class="cm-uhr">${new Date(s.wann).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
-          <div><b>${esc(s.spiel)}</b>${s.woechentlich ? ' <span title="jede Woche">🔁</span>' : ""}${s.titel ? `<small>${esc(s.titel)}</small>` : ""}</div></div>`).join("")}
-      </div>`).join("");
   }
 
   // ---------- 💡 Roadmap ----------
@@ -204,7 +162,7 @@
     } catch (e) { /* Startseite bleibt mit Standardtext */ }
   }
 
-  const aktionen = { streamplan, roadmap, neu, clips, news };
+  const aktionen = { roadmap, neu, clips, news };
   if (document.getElementById("start-news")) startNews();
   if (seite && ziel) (aktionen[seite] || (() => Promise.resolve()))().catch(() => fehler());
 })();

@@ -2,6 +2,23 @@
 (function () {
   const tabelle = document.querySelector(".beute-tabelle");
   if (!tabelle) return;
+
+  const quelle = new URL("vergleich.js", document.currentScript.src);
+  const box = document.createElement("details");
+  box.className = "char-box";
+  box.innerHTML = "<summary>⚔️ Beute mit meinem Charakter vergleichen</summary>";
+  tabelle.closest(".tabelle-huelle").before(box);
+  box.addEventListener("toggle", () => {
+    if (!box.open || box.dataset.geladen) return;
+    box.dataset.geladen = "1";
+    const skript = document.createElement("script");
+    skript.src = quelle;
+    skript.onerror = () => {
+      delete box.dataset.geladen;
+      box.querySelector("summary").textContent = "Vergleich nicht geladen – schließen und erneut öffnen";
+    };
+    document.head.append(skript);
+  });
   const knoepfe = document.querySelectorAll(".filter-knopf[data-kat]");
   const klasse = document.querySelector(".klasse-filter");
   const leer = document.querySelector(".beute-leer");
@@ -9,7 +26,8 @@
   function filtern() {
     const [ruestung, gruppe] = (klasse.value || "|").split("|");
     let sichtbar = 0;
-    tabelle.querySelectorAll("tbody tr").forEach((tr) => {
+    tabelle.querySelectorAll("tr.du-detail").forEach(tr => tr.remove());
+    tabelle.querySelectorAll("tbody tr[data-kat]").forEach((tr) => {
       const k = tr.dataset.kat, g = tr.dataset.gruppe;
       let ok = kat === "alle" || k === kat;
       if (ok && klasse.value) {
