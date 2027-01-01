@@ -1,6 +1,6 @@
 # 🌙 Lunarversum – Community- und Gaming-Portal
 
-**Stand 01.01.2027** · Das Twitch-Profil erklärt den gemeinsamen Titelshop, LunarCoins und das Mondrätsel. Benötigt Discord 1.09.00 und Twitch 1.12.00. Der Shop und die Kontoverwaltung laufen im Discord-Dashboard. Das Portal speichert keine Käufe oder Spielstände.
+**Stand 01.01.2027** · Das Twitch-Profil erklärt den gemeinsamen Titelshop, LunarCoins und das Mondrätsel. Der Shop und die Kontoverwaltung laufen im Discord-Dashboard. Das Portal speichert keine Käufe oder Spielstände. Die Twitch-Seite und der Datenschutz erläutern die direkte KI-Ansprache und das Löschen des Gesprächskontexts ab Twitch 1.13.00.
 
 [Lunarversum.de](https://lunarversum.de) verbindet den Discord-Bot **fuechslein**, Twitch, Community-News und WoW-Forever-Guides. Das Portal besteht aus statischem HTML, CSS, JavaScript und JSON. Es benötigt keinen Build-Schritt. Für Live-Inhalte fragt der Browser den separaten Webserver auf [bot.lunarversum.de](https://bot.lunarversum.de) ab.
 
