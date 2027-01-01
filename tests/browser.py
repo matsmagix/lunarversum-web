@@ -157,7 +157,8 @@ def pruefen(browser, breite):
     page.goto(URL + "/twitch.html#konto")
     expect(l("#konto .knopf-haupt")).to_have_attribute("href", "https://bot.lunarversum.de/dashboard/profil")
     l("#konto summary").click()
-    expect(l("#konto details")).to_contain_text("!annehmen")
+    for begriff in ("!annehmen", "LunarCoins", "!kaufen 1", "!tipp 42"):
+        expect(l("#konto details")).to_contain_text(begriff)
     layout()
     for pfad in ("roadmap.html", "neu.html", "clips.html", "news.html", "datenschutz.html", "forever/index.html"):
         page.goto(URL + "/" + pfad)
